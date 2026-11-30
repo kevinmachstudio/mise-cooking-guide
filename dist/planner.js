@@ -1,6 +1,7 @@
 import { matchInventory, matchesText } from "./ingredient-match.js";
 import { estimatedNutrition, summarizeMeals, weeklyTemplates } from "./meal-templates.js";
 import { groceryTotals, grocerySignature, groceryQuantity, groceryChanges, groceryText, renderWeeklyGroceries } from "./weekly-groceries.js";
+import { groceryStoreLinks } from "./grocery-guide.js";
 
 const meals = {breakfast:"Breakfast", lunch:"Lunch", dinner:"Dinner"};
 const shortDay = new Intl.DateTimeFormat("en-US", {weekday:"short"});
@@ -15,11 +16,16 @@ const weeklyPicks = [
   ["shrimp-fried-rice","beef-broccoli","shanghai-scallion-oil-noodles"]
 ];
 
-export function recommendedRecipeIds(week) {
+export function recommendedRecipeIds(week, available, tried) {
   // Use calendar dates so crossing a daylight-saving boundary preserves the rotation.
   const date = Date.UTC(week.getFullYear(),week.getMonth(),week.getDate());
   const offset = Math.floor((date - Date.UTC(2026,10,23)) / 604800000);
-  return weeklyPicks[((offset % weeklyPicks.length) + weeklyPicks.length) % weeklyPicks.length];
+  const first = ((offset % weeklyPicks.length) + weeklyPicks.length) % weeklyPicks.length;
+  const curated = [...weeklyPicks.slice(first), ...weeklyPicks.slice(0,first)].flat();
+  const remaining = [...available.keys()].filter(id => !curated.includes(id));
+  const rotation = remaining.length ? ((offset * 3 % remaining.length) + remaining.length) % remaining.length : 0;
+  const ordered = [...curated.filter(id => available.has(id)), ...remaining.slice(rotation), ...remaining.slice(0,rotation)];
+  return [...ordered.filter(id => !tried.has(id)), ...ordered.filter(id => tried.has(id))].slice(0,3);
 }
 
 export function shiftDay(date, amount) {
@@ -110,7 +116,7 @@ export function plannerPage(icon) {
   </section></div>`;
 }
 
-export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIngredients, recipeRoute, dishPhoto, duration, recipeContext, weekRecipes, numberLabel, measure, copyText, favoriteIds}) {
+export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIngredients, recipeRoute, dishPhoto, duration, recipeContext, weekRecipes, numberLabel, measure, copyText, favoriteIds, triedIds}) {
   const grid = root.querySelector("#calendar-grid");
   const picks = root.querySelector("#weekly-picks-list");
   const shelf = root.querySelector("#shelf-results");
@@ -138,6 +144,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   const defaultMeals = new Map();
   let start = weekStart(new Date());
   let calendar = read(storageKey, {});
+  let previousPicks = "";
   let lastChange = [];
   let favoritesOnly = false;
   let drag;
@@ -186,16 +193,26 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   const groceryItems = data => groceryTotals(weekCooks(data).values(),recipeIndex,recipeIngredients);
 
   function renderWeeklyPicks() {
-    const week = dateKey(start);
-    if (picks.dataset.week === week) return;
-    picks.dataset.week = week;
-    picks.innerHTML = recommendedRecipeIds(start).map(id => {
+    const tried = triedIds();
+    const ids = recommendedRecipeIds(start,recipeIndex,tried);
+    const signature = ids.map(id => id + ":" + tried.has(id)).join("|");
+    if (signature === previousPicks) return;
+    previousPicks = signature;
+    const expanded = new Set([...picks.querySelectorAll("details[open]")].map(detail => detail.dataset.shopping));
+    picks.innerHTML = ids.map(id => {
       const recipe = recipeIndex.get(id);
-      return `<li><a class="weekly-pick" href="${recipeRoute(recipe)}">
+      const items = groceryTotals([{id,servings:recipe.servings ?? 1}],recipeIndex,recipeIngredients);
+      return `<li class="weekly-pick-card"><a class="weekly-pick" href="${recipeRoute(recipe)}">
         ${dishPhoto(recipe,true,"")}
-        <span><strong>${recipe.name}</strong><small>${duration(recipe.time)} · ${recipe.cuisine}</small></span>
+        <span><strong>${recipe.name}</strong><small>${duration(recipe.time)} · ${recipe.cuisine} · ${tried.has(id) ? "Tried" : "To try"}</small></span>
         ${icon("arrow",16)}
-      </a></li>`;
+      </a><details class="weekly-pick-shopping" data-shopping="${id}"${expanded.has(id) ? " open" : ""}>
+        <summary>Ingredients &amp; where to shop</summary>
+        <p>For ${recipe.servings ?? 1} ${(recipe.servings ?? 1) === 1 ? "serving" : "servings"}. Check your local store for stock.</p>
+        <ul>${items.map(item => `<li><strong>${item.name}</strong> <span>${groceryQuantity(item,measure)}</span>
+          <small>${groceryStoreLinks(item).slice(0,2).map(([name,url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(" · ")}</small></li>`).join("")}</ul>
+        <a href="#pantry/groceries">Open grocery guide</a>
+      </details></li>`;
     }).join("");
   }
 
@@ -952,5 +969,8 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   renderWeek();
   renderShelf();
   renderMatches();
-  return () => { if (favoritesOnly) renderShelf(); };
+  return {
+    favorites() { if (favoritesOnly) renderShelf(); },
+    recommendations:renderWeeklyPicks
+  };
 }

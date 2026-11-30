@@ -233,6 +233,9 @@ export const groceryGuide = [
     ["Mirin","Japanese","mitsuwa ranch","Check the label for hon mirin or the sweetened seasoning style."],
     ["Shaoxing wine","Chinese|Cantonese & Hong Kong|Taiwanese","ranch","Check whether a cooking wine is salted before seasoning the dish.","unsalted shaoxing wine"],
     ["Fish sauce","Vietnamese|Thai|Lao|Filipino","lion ranch seafood","Check the ingredients for the fish and salt base. Adjust brand to taste."],
+    ["Rice paper wrappers","Vietnamese","lion ranch","Look for round wrappers in the dried noodle aisle.","rice paper wrappers about 8½ inches"],
+    ["Mung bean glass noodles","Vietnamese|Chinese|Thai","lion ranch hmart","Sold dry as bean threads or cellophane noodles.","dry mung bean glass noodles|bean threads"],
+    ["Dried wood ear mushrooms","Vietnamese|Chinese","lion ranch","Look for packages labeled wood ear or black fungus.","wood ear mushrooms|black fungus"],
     ["Rice vinegar","Chinese|Japanese|Korean|Vietnamese","ranch mitsuwa hmart","Buy unseasoned when a recipe gives its own salt and sugar amounts."],
     ["Toasted sesame oil","Chinese|Korean|Japanese","ranch hmart mitsuwa","Look for toasted oil for finishing or marinades."],
     ["Cornstarch","Chinese|Cantonese & Hong Kong|Chinese American","ranch costco","Use to velvet meat, thicken a sauce, or crisp a coating."],
@@ -276,11 +279,15 @@ const specialtyMarkets = {
   Japanese:["mitsuwa","ranch"], Korean:["hmart","ranch"], Vietnamese:["lion","ranch"], Thai:["lion","ranch"], Mexican:["chavez","joes"]
 };
 
-export function groceryStores(item) {
+export function groceryStoreLinks(item) {
   const known = ingredientIndex.get(item.key);
   const specialty = item.cuisines.length === 1 && specialtyMarkets[item.cuisines[0]];
   const shops = known?.shops ?? (specialty || ["costco","joes"]);
-  return shops.map(shop=>markets[shop][0]);
+  return shops.map(shop=>markets[shop]);
+}
+
+export function groceryStores(item) {
+  return groceryStoreLinks(item).map(([name])=>name);
 }
 
 export function groceryGuidePage(icon) {

@@ -4,9 +4,10 @@ const isRecord = value => value !== null && typeof value === "object" && !Array.
 const entriesMatch = (value, match) => isRecord(value) && Object.entries(value).every(([key,item]) => match(key,item));
 export const recipeNoteKey = recipe => "recipe-note-" + recipe.id;
 export const favoriteRecipesKey = "favorite-recipes";
+export const triedRecipesKey = "tried-recipes";
 
 function backupKey(key) {
-  return key === favoriteRecipesKey || /^(?:week|portions|sauce-portions|inventory|meal-calendar|grocery-grouping|recipe-note-[a-z0-9-]+|weekly-grocery-\d{4}-\d{2}-\d{2}|groceries-[a-z0-9-]+-[1-8])$/.test(key);
+  return key === favoriteRecipesKey || key === triedRecipesKey || /^(?:week|portions|sauce-portions|inventory|meal-calendar|grocery-grouping|recipe-note-[a-z0-9-]+|weekly-grocery-\d{4}-\d{2}-\d{2}|groceries-[a-z0-9-]+-[1-8])$/.test(key);
 }
 
 export function makeBackup(storage) {
@@ -24,7 +25,7 @@ export function parseBackup(text, recipes, storedMeal) {
   const byId = new Map(recipes.map(recipe => [recipe.id,recipe]));
   const valid = (key,value) => {
     if (!backupKey(key)) return false;
-    if (key === favoriteRecipesKey) return Array.isArray(value) && value.every(id => byId.has(id));
+    if (key === favoriteRecipesKey || key === triedRecipesKey) return Array.isArray(value) && value.every(id => byId.has(id));
     if (key === "grocery-grouping") return value === "aisle" || value === "cuisine";
     if (key === "week") return entriesMatch(value,(day,id) => /^[0-4]$/.test(day) && byId.get(id)?.day === Number(day));
     if (key === "portions" || key === "sauce-portions") return Number.isInteger(value) && value >= 1 && value <= (key === "portions" ? 8 : 12);
@@ -81,7 +82,7 @@ export function mountKitchenData({read, recipes, storedMeal, icon, copyText, onR
         <button type="button" class="button light" data-copy-all-notes${count ? "" : " disabled"}>${icon("copy",16)} Copy all notes</button>
         <textarea class="transfer-text" rows="5" aria-label="All recipe notes" data-copy-notes-text readonly hidden></textarea><p role="status" data-bulk-copy-status></p>
       </section>
-      <section class="transfer-section"><h3>Backup and restore</h3><p>Save your notes, favorites, calendar edits, ingredient list, grocery checks, and settings in a file you can restore in another browser.</p>
+      <section class="transfer-section"><h3>Backup and restore</h3><p>Save your notes, favorites, tried recipes, calendar edits, ingredient list, grocery checks, and settings in a file you can restore in another browser.</p>
         <button class="button light" type="button" data-download-backup>Download backup</button>
         <label class="backup-file">Choose a Mise backup <input type="file" accept=".json,application/json" data-backup-file></label>
         <p role="status" data-backup-status></p><button class="button dark" type="button" data-restore-backup hidden>Restore backup</button>

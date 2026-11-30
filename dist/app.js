@@ -7,7 +7,7 @@ import { normalizeText, matchesText } from "./ingredient-match.js";
 import { templateRecipes, estimatedNutrition, estimatedVersionNutrition } from "./meal-templates.js";
 import { fish, fishGroups } from "./fish.js";
 import { nutritionPage, nutritionSections } from "./nutrition-guide.js";
-import { favoriteRecipesKey, mountKitchenData, recipeNoteKey } from "./kitchen-data.js";
+import { favoriteRecipesKey, triedRecipesKey, mountKitchenData, recipeNoteKey } from "./kitchen-data.js";
 import { recipeVersion } from "./recipe-versions.js";
 import { groceryGuide, groceryGuidePage, mountGroceryGuide } from "./grocery-guide.js";
 import { italianRecipes } from "./italian-fusion.js";
@@ -57,6 +57,7 @@ const write = (key, value) => {
 const byId = (items, id) => items.find(item => item.id === id);
 const allRecipes = [...restaurantRecipes, ...regionalRecipes, ...italianRecipes, ...homeRecipes, ...recipes, ...templateRecipes];
 const favoriteIds = () => new Set(read(favoriteRecipesKey, []));
+const triedIds = () => new Set(read(triedRecipesKey, []));
 const recipeContext = recipe => restaurants[recipe.restaurant]?.name ?? recipe.origin ?? (recipe.template ? "Weekly templates" : "Lunch plan");
 const pantryIndex = pantry.flatMap(p => p.staples.map(([name,desc,swap],index) => ({
   name, desc, swap, cuisine:p.name, region:p.region, link:"#pantry/" + p.id + "/" + index
@@ -98,7 +99,7 @@ let recipePortionLimit = 8;
 let displayedRecipe;
 let displayedVersion = "original";
 let plannedPortion;
-let refreshPlannerShelf;
+let planner;
 
 const recipeRoute = recipe => "#recipe/" + recipe.id;
 const dishPhoto = (recipe, lazy = true, alt = recipe.name) => '<img src="assets/' + (recipe.image ?? recipe.id) + '.' + (recipe.imageExt ?? "webp") + '" alt="' + alt + '"' + (lazy ? ' loading="lazy"' : '') + '>';
@@ -261,7 +262,15 @@ function refreshFavorites() {
   for (const button of document.querySelectorAll("[data-favorite-recipe]")) {
     button.setAttribute("aria-pressed",String(favorites.has(button.dataset.favoriteRecipe)));
   }
-  refreshPlannerShelf?.();
+  planner?.favorites();
+}
+
+function refreshTried() {
+  const tried = triedIds();
+  for (const button of document.querySelectorAll("[data-tried-recipe]")) {
+    button.setAttribute("aria-pressed",String(tried.has(button.dataset.triedRecipe)));
+  }
+  planner?.recommendations();
 }
 
 function restaurantPage(filter, region) {
@@ -468,7 +477,9 @@ function showRecipe(r) {
   const versionOptions = [["original","Original"],["restaurant","Restaurant-style"],["fitness","Fitness"]];
   const versions = versionOptions.map(([value,label]) => '<button type="button" data-recipe-version="' + value + '" aria-pressed="' + (value === displayedVersion) + '" aria-controls="recipe-cooking">' + label + '</button>').join("");
   recipeDialog.innerHTML = '<div class="recipe-cover">' + dishPhoto(r,false) + '<button class="icon-button" type="button" data-close aria-label="Close recipe">' + icon("x") + '</button></div><div class="recipe-content"><div class="eyebrow"><i></i> ' + byline.toUpperCase() + '</div><h2 id="recipe-title">' + r.name + '</h2><div class="recipe-toolbar"><div class="recipe-version-picker" role="group" aria-label="Recipe version">' + versions +
-    '</div><div class="recipe-personal-actions">' + favoriteButton(r,favoriteIds().has(r.id)) + '<button class="button light note-jump" type="button" data-jump-note aria-controls="personal-note">' + icon("note",16) + ' My notes</button></div></div><p class="reference" data-favorite-error role="status" hidden></p><div id="recipe-cooking">' + cookingSection(r,displayedVersion) + '</div>' + recipeNoteSection() +
+    '</div><div class="recipe-personal-actions">' + favoriteButton(r,favoriteIds().has(r.id)) +
+    '<button class="button light recipe-tried" type="button" data-tried-recipe="' + r.id + '" aria-pressed="' + triedIds().has(r.id) + '">' + icon("check",16) + ' Tried it</button>' +
+    '<button class="button light note-jump" type="button" data-jump-note aria-controls="personal-note">' + icon("note",16) + ' My notes</button></div></div><p class="reference" data-favorite-error role="status" hidden></p><div id="recipe-cooking">' + cookingSection(r,displayedVersion) + '</div>' + recipeNoteSection() +
     '<div class="recipe-notes"><div class="sage"><h3>Substitutions</h3><p>' + r.swap + '</p></div><div class="gold"><h3>Storage & reheating</h3><p>' + r.store +
     '</p><p>Chill within 2 hours, use within 3–4 days or freeze, and reheat cooked leftovers to 165°F / 74°C.</p></div></div>' + recipeSource(r) +
     (r.sauce ? '<a class="text-link recipe-sauce" href="#sauces/' + r.sauce + '">Related sauce calculator</a>' : '') + '</div>';
@@ -610,7 +621,7 @@ function renderRoute(reset = false, requestedFocus = "") {
     markup = home();
   }
   view.innerHTML = markup;
-  refreshPlannerShelf = route === "plan" ? mountPlanner(view.querySelector("#planner-page"), allRecipes, {icon, read, write, notice, recipeIngredients, recipeRoute, dishPhoto, duration, recipeContext, weekRecipes, numberLabel, measure, copyText, favoriteIds}) : null;
+  planner = route === "plan" ? mountPlanner(view.querySelector("#planner-page"), allRecipes, {icon, read, write, notice, recipeIngredients, recipeRoute, dishPhoto, duration, recipeContext, weekRecipes, numberLabel, measure, copyText, favoriteIds, triedIds}) : null;
   if (route === "pantry" && id === "groceries") mountGroceryGuide(view.querySelector("#grocery-guide"),(sub ?? "").replaceAll("-"," "));
   if (route === "sauces") view.querySelector("#sauce-search").value = sauceQuery;
   if (animal) drawMeat(animal,active);
@@ -643,6 +654,7 @@ function renderRoute(reset = false, requestedFocus = "") {
 window.addEventListener("hashchange", () => renderRoute(true));
 window.addEventListener("storage", event => {
   if (event.key === "mise-" + favoriteRecipesKey || event.key === null) refreshFavorites();
+  if (event.key === "mise-" + triedRecipesKey || event.key === null) refreshTried();
 });
 recipeDialog.addEventListener("close", () => {
   if (location.hash.startsWith("#recipe/") && !recipeDialog.open) location.hash = returnRoute;
@@ -725,6 +737,16 @@ document.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
   const d = button.dataset;
+  if (d.triedRecipe) {
+    const tried = triedIds();
+    const wasTried = tried.delete(d.triedRecipe);
+    if (!wasTried) tried.add(d.triedRecipe);
+    if (write(triedRecipesKey,[...tried])) {
+      refreshTried();
+      notice(wasTried ? "Recipe marked to try" : "Recipe marked as tried");
+    } else notice("Couldn’t save recipe status in this browser");
+    return;
+  }
   if (d.favoriteRecipe) {
     const favorites = favoriteIds();
     const saved = favorites.has(d.favoriteRecipe);
