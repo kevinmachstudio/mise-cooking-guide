@@ -8,6 +8,19 @@ const fullDate = new Intl.DateTimeFormat("en-US", {weekday:"long", month:"short"
 const storageKey = "meal-calendar";
 const portionChoices = [.5,.75,1,1.25,1.5,1.75,2];
 const example = "Chicken thighs, rice, scallions, cucumber, soy sauce, gochujang, honey, rice vinegar, sesame oil";
+const weeklyPicks = [
+  ["sesame-soy-spaghetti","lemon-chicken-piccata","vietnamese-egg-rolls"],
+  ["cantonese-ginger-scallion-fish","lemongrass-chicken","pasta-alla-norma"],
+  ["basil-chicken","braised-tofu","garlic-butter-salmon"],
+  ["shrimp-fried-rice","beef-broccoli","shanghai-scallion-oil-noodles"]
+];
+
+export function recommendedRecipeIds(week) {
+  // Use calendar dates so crossing a daylight-saving boundary preserves the rotation.
+  const date = Date.UTC(week.getFullYear(),week.getMonth(),week.getDate());
+  const offset = Math.floor((date - Date.UTC(2026,10,23)) / 604800000);
+  return weeklyPicks[((offset % weeklyPicks.length) + weeklyPicks.length) % weeklyPicks.length];
+}
 
 export function shiftDay(date, amount) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + amount, 12);
@@ -48,6 +61,10 @@ export function plannerPage(icon) {
     </div>
   </section>
   <section class="wrap planner-body" aria-label="Weekly meal planner">
+    <section class="weekly-picks" aria-labelledby="weekly-picks-title">
+      <h2 id="weekly-picks-title">Top 3 to make this week</h2>
+      <ul id="weekly-picks-list" class="weekly-picks-list"></ul>
+    </section>
     <div class="calendar-toolbar">
       <div><h2 id="calendar-range" aria-live="polite"></h2><p id="calendar-count"></p></div>
       <div class="calendar-nav">
@@ -95,6 +112,7 @@ export function plannerPage(icon) {
 
 export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIngredients, recipeRoute, dishPhoto, duration, recipeContext, weekRecipes, numberLabel, measure, copyText, favoriteIds}) {
   const grid = root.querySelector("#calendar-grid");
+  const picks = root.querySelector("#weekly-picks-list");
   const shelf = root.querySelector("#shelf-results");
   const shelfSearch = root.querySelector("#shelf-search");
   const shelfFavorites = root.querySelector("[data-shelf-favorites]");
@@ -167,7 +185,22 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
 
   const groceryItems = data => groceryTotals(weekCooks(data).values(),recipeIndex,recipeIngredients);
 
+  function renderWeeklyPicks() {
+    const week = dateKey(start);
+    if (picks.dataset.week === week) return;
+    picks.dataset.week = week;
+    picks.innerHTML = recommendedRecipeIds(start).map(id => {
+      const recipe = recipeIndex.get(id);
+      return `<li><a class="weekly-pick" href="${recipeRoute(recipe)}">
+        ${dishPhoto(recipe,true,"")}
+        <span><strong>${recipe.name}</strong><small>${duration(recipe.time)} · ${recipe.cuisine}</small></span>
+        ${icon("arrow",16)}
+      </a></li>`;
+    }).join("");
+  }
+
   function renderWeek(focusSlot) {
+    renderWeeklyPicks();
     calendar = read(storageKey, {});
     slots.clear();
     defaultMeals.clear();

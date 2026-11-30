@@ -458,6 +458,21 @@ dialog::backdrop { background:#171e18a8; backdrop-filter:blur(4px); }
 .planner-match-link { background:#31412c; color:#fffdf4; align-self:center; }
 .planner-match-link:hover { background:#43573a; }
 .planner-body { padding-block:25px 48px; }
+.weekly-picks { margin-bottom:23px; }
+.weekly-picks h2 { font:400 clamp(29px,4vw,38px)/1 var(--serif); letter-spacing:-.015em; margin-bottom:10px; }
+.weekly-picks-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.weekly-pick { height:100%; display:grid; grid-template-columns:58px minmax(0,1fr) 16px; align-items:center; gap:9px; padding:7px 9px 7px 7px; border:1px solid var(--line); border-radius:9px; background:var(--white); }
+.weekly-pick:hover { border-color:#919c7e; background:#f2f4e9; }
+.weekly-pick:hover strong { text-decoration:underline; }
+.weekly-pick img { width:58px; height:52px; border-radius:5px; }
+.weekly-pick strong,.weekly-pick small { display:block; }
+.weekly-pick strong { line-height:1.2; font-size:14px; }
+.weekly-pick small { margin-top:4px; color:var(--muted); font-size:12px; line-height:1.2; }
+@media (max-width:650px) {
+  .weekly-picks-list { grid-template-columns:1fr; gap:5px; }
+  .weekly-pick { grid-template-columns:44px minmax(0,1fr) 16px; padding:5px 9px 5px 5px; }
+  .weekly-pick img { width:44px; height:40px; }
+}
 .calendar-toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 18px; margin-bottom:13px; }
 .calendar-toolbar h2 { font:400 clamp(31px,4vw,45px)/.98 var(--serif); letter-spacing:-.015em; }
 .calendar-toolbar p { font-size:14px; color:var(--muted); margin-top:4px; }
