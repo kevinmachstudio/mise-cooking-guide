@@ -69,6 +69,7 @@ export function plannerPage(icon) {
   <section class="wrap planner-body" aria-label="Weekly meal planner">
     <section class="weekly-picks" aria-labelledby="weekly-picks-title">
       <h2 id="weekly-picks-title">Top 3 to make this week</h2>
+      <p class="calendar-hint">${icon("grip",16)} <span><span class="calendar-mouse-hint">Drag a pick onto a meal slot.</span><span class="calendar-touch-hint">Touch and hold a pick, then drag it onto a meal slot.</span> Or tap Plan to choose a slot.</span></p>
       <ul id="weekly-picks-list" class="weekly-picks-list"></ul>
     </section>
     <div class="calendar-toolbar">
@@ -202,11 +203,11 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     picks.innerHTML = ids.map(id => {
       const recipe = recipeIndex.get(id);
       const items = groceryTotals([{id,servings:recipe.servings ?? 1}],recipeIndex,recipeIngredients);
-      return `<li class="weekly-pick-card"><a class="weekly-pick" href="${recipeRoute(recipe)}">
+      return `<li class="weekly-pick-card"><div class="weekly-pick-head"><a class="weekly-pick" href="${recipeRoute(recipe)}" draggable="false" data-drag-recipe="${id}">
         ${dishPhoto(recipe,true,"")}
         <span><strong>${recipe.name}</strong><small>${duration(recipe.time)} · ${recipe.cuisine} · ${tried.has(id) ? "Tried" : "To try"}</small></span>
-        ${icon("arrow",16)}
-      </a><details class="weekly-pick-shopping" data-shopping="${id}"${expanded.has(id) ? " open" : ""}>
+      </a><button class="button light weekly-pick-plan" type="button" data-plan-recipe="${id}" aria-label="Plan ${recipe.name}">Plan</button></div>
+      <details class="weekly-pick-shopping" data-shopping="${id}"${expanded.has(id) ? " open" : ""}>
         <summary>Ingredients &amp; where to shop</summary>
         <p>For ${recipe.servings ?? 1} ${(recipe.servings ?? 1) === 1 ? "serving" : "servings"}. Check your local store for stock.</p>
         <ul>${items.map(item => `<li><strong>${item.name}</strong> <span>${groceryQuantity(item,measure)}</span>
@@ -681,8 +682,8 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   }
 
   function liftMeal() {
-    const {from} = pointerDrag;
-    const entry = mealAt(calendar,from);
+    const {from,recipeId} = pointerDrag;
+    const entry = recipeId ? {id:recipeId,servings:1} : mealAt(calendar,from);
     if (!entry || !root.isConnected) return;
     startDrag(entry,from);
     const ghost = document.createElement("span");
@@ -697,50 +698,53 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
 
   const passedDragThreshold = ({clientX,clientY}) => Math.hypot(clientX-pointerDrag.x,clientY-pointerDrag.y) >= 7;
   root.addEventListener("pointerdown", () => { suppressDragClick = false; }, true);
-  grid.addEventListener("click", event => {
+  root.addEventListener("click", event => {
     if (!suppressDragClick || !event.detail) return;
     suppressDragClick = false;
     event.preventDefault();
     event.stopPropagation();
   }, true);
-  grid.addEventListener("pointerdown", event => {
+  root.addEventListener("pointerdown", event => {
     const cell = event.target.closest("[data-drag-meal]");
+    const pick = event.target.closest(".weekly-pick[data-drag-recipe]");
     const grip = event.target.closest("[data-move-meal]");
-    if (!cell || event.button !== 0 || !event.isPrimary || (event.pointerType === "touch" && !grip)) return;
-    pointerDrag = {id:event.pointerId,from:cell.dataset.dropSlot,x:event.clientX,y:event.clientY};
+    if ((!cell && !pick) || event.button !== 0 || !event.isPrimary || (event.pointerType === "touch" && !grip)) return;
+    pointerDrag = {id:event.pointerId,from:cell?.dataset.dropSlot,recipeId:pick?.dataset.dragRecipe,x:event.clientX,y:event.clientY};
     event.target.setPointerCapture(event.pointerId);
   });
-  grid.addEventListener("pointermove", event => {
+  root.addEventListener("pointermove", event => {
     if (pointerDrag?.id !== event.pointerId) return;
     if (!pointerDrag.ghost && !passedDragThreshold(event)) return;
     pointerDrag.x = event.clientX;
     pointerDrag.y = event.clientY;
     if (!pointerDrag.ghost) liftMeal();
   });
-  grid.addEventListener("pointerup", event => {
+  root.addEventListener("pointerup", event => {
     if (pointerDrag?.id !== event.pointerId) return;
     if (pointerDrag.ghost) completeDrag(dropSlot(document.elementFromPoint(event.clientX,event.clientY)));
     else clearDrag();
   });
   for (const type of ["pointercancel","lostpointercapture"]) {
-    grid.addEventListener(type,event => {
+    root.addEventListener(type,event => {
       if (pointerDrag?.id === event.pointerId) clearDrag();
     });
   }
-  grid.addEventListener("keydown", event => {
+  root.addEventListener("keydown", event => {
     if (event.key === "Escape" && pointerDrag?.ghost) clearDrag();
   });
-  grid.addEventListener("touchstart", event => {
+  root.addEventListener("touchstart", event => {
     if (event.touches.length > 1) {
       if (pointerDrag) clearDrag();
       return;
     }
     const cell = event.target.closest("[data-drag-meal]");
-    if (!cell || event.target.closest("[data-move-meal]")) return;
+    const pick = event.target.closest(".weekly-pick[data-drag-recipe]");
+    if ((!cell && !pick) || event.target.closest("[data-move-meal]")) return;
     const finger = event.changedTouches[0];
-    pointerDrag = {touchId:finger.identifier,from:cell.dataset.dropSlot,x:finger.clientX,y:finger.clientY,hold:setTimeout(liftMeal,250)};
+    pointerDrag = {touchId:finger.identifier,from:cell?.dataset.dropSlot,recipeId:pick?.dataset.dragRecipe,
+      x:finger.clientX,y:finger.clientY,hold:setTimeout(liftMeal,250)};
   }, {passive:true});
-  grid.addEventListener("touchmove", event => {
+  root.addEventListener("touchmove", event => {
     if (pointerDrag?.touchId === undefined) return;
     const finger = Array.from(event.changedTouches).find(touch => touch.identifier === pointerDrag.touchId);
     if (!finger) return;
@@ -752,7 +756,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     pointerDrag.x = finger.clientX;
     pointerDrag.y = finger.clientY;
   }, {passive:false});
-  grid.addEventListener("touchend", event => {
+  root.addEventListener("touchend", event => {
     if (pointerDrag?.touchId === undefined) return;
     const finger = Array.from(event.changedTouches).find(touch => touch.identifier === pointerDrag.touchId);
     if (!finger) return;
@@ -761,10 +765,10 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       completeDrag(dropSlot(document.elementFromPoint(finger.clientX,finger.clientY)));
     } else clearDrag();
   });
-  grid.addEventListener("touchcancel", () => {
+  root.addEventListener("touchcancel", () => {
     if (pointerDrag?.touchId !== undefined) clearDrag();
   });
-  grid.addEventListener("contextmenu", event => {
+  root.addEventListener("contextmenu", event => {
     if (pointerDrag?.touchId !== undefined) event.preventDefault();
   });
 
