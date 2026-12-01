@@ -1,6 +1,7 @@
 import { matchesText, normalizeText } from "./ingredient-match.js";
 
 const markets = {
+  wholefoods:["Whole Foods Market","https://www.wholefoodsmarket.com/grocery/product/boneless-beef%20chuck%20roast-b0787w31s5","Check your local store for boneless beef chuck roast."],
   ranch:["99 Ranch Market","https://www.99ranch.com/stores/search","Chinese greens, fresh noodles, Chinese pantry staples, and hot-pot cuts."],
   hmart:["H Mart","https://www.hmart.com/meat/d","Korean barbecue cuts, refrigerated tofu, and Korean vegetables and pantry staples."],
   costco:["Costco","https://www.costco.com/grocery-household.html","Family packs of meat and seafood, produce, and freezer staples."],
@@ -138,7 +139,7 @@ export const groceryGuide = [
     ["Beef flap meat","Mexican","chavez costco","Ask for thin carne asada-style slices or buy unseasoned to marinate yourself.","sirloin flap|bavette"],
     ["Top sirloin","Vietnamese|Korean|California-style","costco chavez joes","Use cubes for shaking beef or thin slices for the grill.","top sirloin or filet mignon|top sirloin steak|sirloin"],
     ["Beef tenderloin","Vietnamese|California-style","costco joes","Tender cubes are useful for quick-seared shaking beef.","filet mignon"],
-    ["Beef chuck roast","Chinese|Mexican|Filipino","costco chavez ranch","A marbled shoulder cut that softens during slow braising.","chuck roast|chuck"],
+    ["Beef chuck roast","Chinese|Mexican|Filipino","wholefoods costco chavez ranch","A marbled shoulder cut that softens during slow braising.","boneless beef chuck roast|chuck roast|chuck"],
     ["Beef shank","Chinese|Taiwanese|Vietnamese|Mexican","ranch lion chavez","Look for cross-cut shanks for stews or whole shank for slicing.","shank|osso buco"],
     ["Oxtail","Korean|Filipino|Chinese|Vietnamese","hmart ranch seafood","Smaller pieces suit soup and stew pots. Ask for cross-cut joints.","beef oxtail|ox tail"],
     ["Beef marrow bones","Korean|Vietnamese","hmart ranch lion","Ask for cross-cut leg bones for soups such as seolleongtang.","beef leg or marrow bones|soup bones|knuckle bones"],

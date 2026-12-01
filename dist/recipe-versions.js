@@ -5,6 +5,14 @@ const ground = "160°F / 71°C";
 
 // Each pair is restaurant-style, then fitness. Quantities are for the original recipe's yield.
 export const recipeVersions = {
+  "black-pepper-beef-pot-stew": [
+    version(185,"Deeply browned beef and a glossy, butter-finished black pepper sauce.",{"coarsely cracked":2.5},{
+      3:"Lift out the beef and vegetables, skim the sauce, and simmer until it coats a spoon. Off heat, whisk in cold butter and the remaining pepper. Return the beef and vegetables and finish with scallions."
+    },[[20,"g","Unsalted butter"]]),
+    version(175,"Trimmed chuck, extra carrots and mushrooms, and a lighter braising liquid.",{"boneless beef chuck roast":750,"soy sauce":[1.5,"tbsp","Reduced-sodium soy sauce"],"oyster sauce":[2,"tsp","Oyster sauce"],"carrots":350,"yukon gold":220},{
+      2:"Return the beef and juices to the pot. Bring to a gentle simmer, cover, and braise in the oven for about 1 hour 45 minutes. Add chunky carrots, potatoes, and quartered mushrooms. Braise another 35–45 minutes, until the vegetables are tender and the beef pulls apart easily with a fork."
+    },[[200,"g","Cremini mushrooms"]])
+  ],
   "sesame-soy-spaghetti": [
     version(25,"Roasted sesame paste, black vinegar, and a chile-crisp finish.",{"rice vinegar":[2,"tbsp","Chinese black vinegar"],"sugar":2},{
       1:"Whisk soy sauce, black vinegar, sugar, and grated garlic with the sesame paste. Whisk in the sesame oil and enough warm pasta water to make a pourable dressing.",

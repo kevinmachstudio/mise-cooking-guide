@@ -1,5 +1,19 @@
 export const homeRecipes = [
   {
+    id:"black-pepper-beef-pot-stew",name:"Black Pepper Beef & Chuck Roast Pot Stew",origin:"Dutch oven cooking",cuisine:"Asian-inspired",animal:"Beef",time:175,active:30,servings:4,imageExt:"jpg",
+    desc:"Fork-tender chuck roast, carrots, and potatoes in a savory soy and cracked black pepper gravy.",
+    source:["YouTube","Black Pepper Beef Short · inspiration","https://www.youtube.com/shorts/d6lsWxqMDjw"],
+    items:[[900,"g","Boneless beef chuck roast"],[1,"tbsp","Neutral oil"],[150,"g","Yellow onion"],[4,"cloves","Garlic"],[2,"tsp","Coarsely cracked black pepper"],[480,"mL","Unsalted beef stock"],[2,"tbsp","Soy sauce"],[1,"tbsp","Oyster sauce"],[250,"g","Carrots"],[300,"g","Yukon Gold potatoes"],[2,"","Scallions"]],
+    steps:[
+      "Heat the oven to 325°F / 165°C. Cut the chuck into 1½-inch chunks, trim thick surface fat, and pat dry. Heat the oil in a Dutch oven and brown the beef in batches. Transfer it to a plate.",
+      "Soften the chopped onion in the pot, then stir in minced garlic and half the pepper for about 30 seconds. Pour in the stock and scrape up the browned bits. Stir in soy and oyster sauces.",
+      "Return the beef and juices to the pot. Bring to a gentle simmer, cover, and transfer to the oven for about 1 hour 45 minutes. Add chunky carrots and potatoes and cook another 35–45 minutes, until the vegetables are tender and the beef pulls apart easily with a fork. If the beef needs longer, lift out the vegetables and keep braising the meat.",
+      "Skim the surface fat. If you want a thicker sauce, simmer it uncovered on the stove. Taste, stir in the remaining pepper, and finish with sliced scallions."
+    ],
+    swap:"Ask for boneless chuck roast at the Whole Foods meat counter. Pick a piece with fine marbling throughout. Boneless short ribs or beef shoulder stew meat also work. Use mushroom oyster-style sauce if avoiding shellfish.",
+    store:"Portion into shallow containers. Refrigerate promptly and reheat gently with a splash of stock until the stew reaches 165°F / 74°C. Freeze individual portions if you want to keep them longer."
+  },
+  {
     id:"sesame-soy-spaghetti",name:"Sesame–Soy Spaghetti Noodles",origin:"Weeknight cooking",cuisine:"Asian-inspired",collection:"fusion",animal:"Vegetables",time:20,active:12,servings:2,imageExt:"jpg",
     desc:"Spaghetti tossed with soy sauce, toasted sesame oil, garlic, crisp cucumber, and scallions. Serve it warm or chilled.",
     source:["The Seasoned Wok","Taiwanese cold sesame noodles","https://www.theseasonedwok.com/taiwanese-cold-sesame-noodles/"],
