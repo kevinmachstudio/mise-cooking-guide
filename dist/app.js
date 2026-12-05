@@ -430,7 +430,8 @@ function recipeIngredients(r) {
 function recipeSource(r) {
   if (r.template) return '<div class="recipe-inspiration"><h3>Weekly templates</h3><p>This recipe is portioned for the high-protein meal templates. The estimates use typical ingredient values and a representative whey protein label where applicable.</p></div>';
   if (r.region) {
-    return '<div class="recipe-inspiration"><h3>' + chineseRegions[r.region] + '</h3><p>' + r.inspiration + ' This is a Mise home-kitchen adaptation.</p><div class="recipe-source-links"><a href="' + r.reference[1] + '">' + r.reference[0] + '</a></div></div>';
+    const links = [r.reference, ...(r.photoCredit ?? [])];
+    return '<div class="recipe-inspiration"><h3>' + chineseRegions[r.region] + '</h3><p>' + r.inspiration + ' This is a Mise home-kitchen adaptation.</p><div class="recipe-source-links">' + links.map(([label,url]) => '<a href="' + url + '">' + label + '</a>').join("") + '</div></div>';
   }
   if (!r.restaurant) {
     return '<div class="related source-note"><p>This recipe is a Mise home-kitchen adaptation.</p><a class="text-link" href="' + r.source[2] + '">' + r.source[1] + ' · ' + r.source[0] + ' ' + icon("arrow-up",15) + '</a></div>';

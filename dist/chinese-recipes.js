@@ -160,6 +160,26 @@ export const regionalRecipes = [
     store:"Cool rice and toppings promptly in shallow containers. Reheat with a splash of water until the center is hot."
   },
   {
+    id:"sweet-and-sour-pork",region:"south",origin:"Guangdong",name:"Sweet and Sour Pork (咕嚕肉)",cuisine:"Cantonese",animal:"Pork",time:40,active:30,servings:4,
+    desc:"Crisp pork, pineapple, bell peppers, and onion in a glossy, tangy sauce.",
+    inspiration:"Cantonese gu lou juk pairs crisp fried pork with a bright sweet-and-sour glaze. Toss the pork in the sauce just before serving so the coating stays crisp.",
+    reference:wok("Sweet and Sour Pork","sweet-and-sour-pork"),
+    photoCredit:[
+      ["Photo by Cajsa Lilliehook (resized and converted to WebP)","https://commons.wikimedia.org/wiki/File:Sweet_%26_Sour_Pork_(8600632435).jpg"],
+      ["CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0/"]
+    ],
+    items:[[500,"g","Pork tenderloin"],[2,"tsp","Light soy sauce"],[1,"tbsp","Shaoxing wine"],[1,"","Egg white"],[65,"g","Cornstarch for coating"],[250,"mL","Neutral frying oil, plus a little for stir-frying"],[160,"g","Bell peppers"],[100,"g","Yellow onion"],[180,"g","Pineapple chunks, drained"],[3,"tbsp","Ketchup"],[3,"tbsp","Unseasoned rice vinegar"],[2,"tbsp","Sugar"],[60,"mL","Water"],[2,"tsp","Cornstarch for sauce"]],
+    steps:[
+      "Cut the pork into 1-inch (2.5 cm) pieces. Toss with soy sauce and Shaoxing wine and let stand for 10 minutes. Cut the peppers and onion into bite-size pieces, then pat the pineapple dry.",
+      "Whisk ketchup, vinegar, sugar, water, and the sauce cornstarch in a bowl. Stir the egg white into the pork, then dredge each piece in the coating cornstarch and shake off the excess.",
+      "Heat ½ inch (1 cm) of oil in a deep, heavy skillet to 350°F / 175°C. Fry the pork in batches, turning until golden and the largest pieces reach 145°F / 63°C, about 4–6 minutes per batch. Drain on a rack and rest for at least 3 minutes.",
+      "Heat a little fresh oil in a clean skillet over medium-high heat. Stir-fry the onion and peppers for 2 minutes, then add the pineapple. Stir the sauce again, pour it in, and let it bubble until glossy and thick enough to coat a spoon, about 1 minute.",
+      "Turn off the heat, add the fried pork, and toss just to coat. Serve right away with steamed rice."
+    ],
+    swap:"Use boneless pork loin in place of tenderloin. Fresh pineapple or canned pineapple packed in juice both work. Add a little more vinegar if the pineapple is especially sweet.",
+    store:"For the best texture, refrigerate the fried pork and sauce separately. Reheat the pork in an oven or air fryer and warm the sauce in a skillet before tossing."
+  },
+  {
     id:"hong-kong-baked-pork-chop-rice",region:"hong-kong",origin:"Hong Kong",name:"Hong Kong Baked Pork Chop Rice",cuisine:"Hong Kong café-style",animal:"Pork",time:55,active:30,servings:4,
     desc:"Tomato-sauced pork chops over egg fried rice with a bubbling cheese top.",
     inspiration:"A cha chaan teng comfort dish that layers a pork chop and tomato gravy over fried rice, then bakes them together.",
