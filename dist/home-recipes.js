@@ -1,5 +1,87 @@
 export const homeRecipes = [
   {
+    id:"taiwanese-tea-eggs",name:"Taiwanese Tea Eggs (茶葉蛋)",origin:"Taiwanese home cooking",cuisine:"Taiwanese",animal:"Eggs",time:90,active:15,servings:6,
+    desc:"Hard-boiled eggs steeped in black tea, soy sauce, and warm spices. Crack the shells lightly for a marbled pattern.",
+    source:["The Woks of Life","Chinese tea eggs · reference","https://thewoksoflife.com/chinese-tea-eggs/"],
+    items:[[6,"","Large eggs"],[900,"mL","Water for the tea broth"],[2,"bags","Plain black tea"],[3,"tbsp","Light soy sauce"],[1,"tbsp","Dark soy sauce"],[2,"","Star anise pods"],[1,"","Cinnamon stick"],[2,"tsp","Sugar"]],
+    steps:[
+      "Lower the eggs into a pot of gently boiling water and cook for 10 minutes. Cool in ice water, then tap each shell all over with the back of a spoon. Leave the shell on.",
+      "Bring the measured water, tea, soy sauces, star anise, cinnamon, and sugar to a boil in a small saucepan. Remove the tea bags after 5 minutes.",
+      "Add the cracked eggs and simmer gently for 45 minutes, adding a splash of water if needed to keep them submerged. Rest in the broth for 20 minutes before peeling. For deeper flavor, cool and refrigerate the eggs in the broth overnight."
+    ],
+    swap:"Use loose black tea in a strainer or plain oolong. Use extra light soy in place of dark soy for a lighter color.",
+    store:"Cool promptly and refrigerate in the broth in a covered container. Use within 3–4 days."
+  },
+  {
+    id:"stir-fried-cabbage-with-carrots",name:"Stir-Fried Cabbage with Carrots",origin:"Taiwanese home cooking",cuisine:"Taiwanese",animal:"Vegetables",time:15,active:15,servings:3,
+    desc:"Sweet green cabbage and carrot matchsticks tossed quickly with garlic and a little white pepper.",
+    source:["The Woks of Life","Chinese cabbage stir-fry · technique reference","https://thewoksoflife.com/chinese-cabbage-stir-fry/"],
+    items:[[450,"g","Green cabbage"],[100,"g","Carrots"],[3,"cloves","Garlic"],[1.5,"tbsp","Neutral oil"],[2,"tbsp","Water"],[.5,"tsp","Fine salt"],[.25,"tsp","Ground white pepper"]],
+    steps:[
+      "Tear the cabbage into bite-size pieces and thinly slice the thick ribs. Cut the carrot into thin matchsticks and slice the garlic.",
+      "Heat a wok or large skillet over high heat. Add oil and stir-fry the carrot for about 1 minute. Add the garlic and toss for 15 seconds.",
+      "Add the cabbage and toss for about 2 minutes. Add the water and salt, cover briefly, then uncover and toss until the leaves are tender and the pan is nearly dry. Finish with white pepper and serve hot."
+    ],
+    swap:"Taiwanese flat cabbage is ideal. Napa cabbage also works. Add the stems before the leaves and use less water.",
+    store:"Refrigerate for up to 3 days. Reheat quickly in a hot skillet."
+  },
+  {
+    id:"taiwanese-three-cup-chicken",name:"Taiwanese Three-Cup Chicken (三杯雞)",origin:"Taiwan",cuisine:"Taiwanese",animal:"Chicken",time:35,active:20,servings:3,
+    desc:"Chicken glazed with sesame oil, soy sauce, and rice wine, finished with ginger, whole garlic, and Thai basil.",
+    source:["The Woks of Life","Three-cup chicken (San Bei Ji) · reference","https://thewoksoflife.com/three-cup-chicken-san-bei-ji/"],
+    items:[[600,"g","Boneless chicken thighs"],[1.5,"tbsp","Toasted sesame oil"],[35,"g","Fresh ginger"],[8,"cloves","Garlic"],[3,"tbsp","Taiwanese rice wine (mijiu)"],[2,"tbsp","Light soy sauce"],[1,"tsp","Dark soy sauce"],[2,"tsp","Sugar"],[25,"g","Thai basil leaves"],[1,"","Red chile (optional)"]],
+    steps:[
+      "Cut the chicken into 1½-inch pieces. Slice the ginger, peel the garlic, and slice the chile if using.",
+      "Warm the sesame oil over medium heat. Fry the ginger, garlic, and chile for about 2 minutes. Add the chicken and cook, stirring occasionally, until lightly browned.",
+      "Add the rice wine, both soy sauces, and the sugar. Simmer uncovered for 10–15 minutes, stirring occasionally, until the sauce coats the chicken and the thickest pieces reach 165°F / 74°C. Add a splash of water if the sauce reduces too quickly.",
+      "Turn off the heat and fold in the basil until just wilted. Serve with steamed rice."
+    ],
+    swap:"Use unsalted Shaoxing wine if mijiu is unavailable. Fresh Italian basil works with a milder flavor.",
+    store:"Refrigerate leftovers and use within 3–4 days. Reheat to 165°F / 74°C."
+  },
+  {
+    id:"taiwanese-lu-rou-fan",name:"Taiwanese Braised Pork Rice (滷肉飯)",origin:"Taiwan",cuisine:"Taiwanese",animal:"Pork",time:105,active:25,servings:4,
+    desc:"Finely diced pork belly braised with fried shallots, soy, and spices, spooned with its glossy sauce over hot rice.",
+    source:["The Woks of Life","Lu rou fan · reference","https://thewoksoflife.com/lu-rou-fan-taiwanese-braised-pork-rice-bowl/"],
+    items:[[500,"g","Skin-on pork belly"],[60,"g","Shallots"],[1,"tbsp","Neutral oil"],[3,"cloves","Garlic"],[2,"tbsp","Light soy sauce"],[1,"tbsp","Dark soy sauce"],[2,"tbsp","Taiwanese rice wine (mijiu)"],[1,"tbsp","Sugar"],[1,"","Star anise pod"],[.25,"tsp","Five-spice powder"],[500,"mL","Water"],[650,"g","Cooked white rice"]],
+    steps:[
+      "Cut the pork belly into small pieces about ¼ inch wide. Thinly slice the shallots and chop the garlic.",
+      "Heat the oil in a saucepan over medium heat. Fry the shallots until golden and lift them out. Brown the pork in the pan for 5–7 minutes, then stir in the garlic.",
+      "Return the shallots. Add both soy sauces, rice wine, sugar, star anise, five-spice, and water. Bring to a simmer, partially cover, and cook gently for 65–80 minutes, until the pork is tender. Add water as needed to keep the braise moist.",
+      "Remove the star anise. Skim excess surface fat if you like and simmer uncovered until glossy and spoonable. Ladle the pork and sauce over rice. Serve with greens or a tea egg if you have one."
+    ],
+    swap:"Use unsalted Shaoxing wine instead of mijiu. Replace some of the belly with diced pork shoulder for a leaner bowl.",
+    store:"Refrigerate the pork and rice promptly in separate containers. Use within 3–4 days and reheat to 165°F / 74°C."
+  },
+  {
+    id:"hainanese-chicken-rice",name:"Hainanese Chicken Rice (海南雞飯)",origin:"Singapore and Malaysia",cuisine:"Hainanese",animal:"Chicken",time:60,active:25,servings:4,
+    desc:"Gently poached chicken with aromatic broth-cooked rice, cucumber, and a ginger-scallion dressing.",
+    source:["The Woks of Life","Hainanese chicken rice · reference","https://thewoksoflife.com/hainanese-chicken-rice/"],
+    items:[[800,"g","Bone-in, skin-on chicken thighs"],[1.6,"L","Water"],[45,"g","Fresh ginger"],[5,"","Scallions"],[2,"tsp","Fine salt"],[300,"g","Jasmine rice"],[3,"cloves","Garlic"],[3,"tbsp","Neutral oil"],[1,"","Cucumber"]],
+    steps:[
+      "Bring the water to a simmer with half the ginger, two scallions, and half the salt. Add the thighs and keep the broth at a gentle simmer until the thickest part reaches 165°F / 74°C, about 22–30 minutes. Transfer the chicken to a plate and reserve the broth.",
+      "Rinse and drain the rice. Heat one tablespoon of oil and briefly cook the chopped garlic and a little chopped ginger. Stir in the rice for 1 minute. Add about 420 mL of the poaching broth and a pinch of salt. Cover, simmer on low for about 15 minutes, then rest covered for 10 minutes. Follow your rice cooker’s liquid line if using one.",
+      "Finely chop the remaining ginger and scallions and mix with the remaining salt. Heat the remaining oil until shimmering and carefully pour it over them in a heatproof bowl.",
+      "Remove the bones and slice the chicken. Serve with the rice, sliced cucumber, ginger-scallion dressing, and a small bowl of hot broth."
+    ],
+    swap:"Use chicken drumsticks or breasts and cook them to the same internal temperature. Serve with sambal or another chile sauce.",
+    store:"Cool and refrigerate cooked rice and chicken promptly in shallow containers. Use within 3–4 days and reheat to 165°F / 74°C."
+  },
+  {
+    id:"taiwanese-fried-chicken-cutlet",name:"Taiwanese Fried Chicken Cutlet (炸雞排)",origin:"Taiwanese night markets",cuisine:"Taiwanese",animal:"Chicken",time:45,active:25,servings:2,
+    desc:"A wide, thin chicken cutlet with a craggy sweet potato starch crust and a dusting of white pepper.",
+    source:["Tiffy Cooks","Taiwanese fried chicken · seasoning and coating reference","https://tiffycooks.com/taiwanese-fried-chicken-crispy-and-light/"],
+    items:[[360,"g","Boneless skinless chicken breast"],[1,"tbsp","Light soy sauce"],[1,"tbsp","Taiwanese rice wine (mijiu)"],[2,"cloves","Garlic"],[1,"tsp","Sugar"],[.25,"tsp","Five-spice powder"],[.5,"tsp","Ground white pepper"],[1,"","Large egg"],[90,"g","Coarse sweet potato starch"],[250,"mL","Neutral oil for shallow frying, as needed"],[.25,"tsp","Fine salt"]],
+    steps:[
+      "Butterfly the chicken into two thin cutlets and pound to an even ¼-inch thickness. Mix with soy sauce, rice wine, grated garlic, sugar, five-spice, and half the white pepper. Refrigerate for 15–20 minutes.",
+      "Drain excess marinade. Dip each cutlet in beaten egg, then press into the sweet potato starch. Shake off loose starch and let the coating sit for 2 minutes.",
+      "Heat about ¼ inch of oil in a heavy skillet to 350°F / 177°C. Fry one cutlet at a time until golden and at least 165°F / 74°C in the thickest part, about 2–4 minutes per side. Let the oil return to temperature between cutlets.",
+      "Drain on a wire rack and season while hot with the salt and remaining white pepper. Serve whole or cut into strips."
+    ],
+    swap:"Use potato starch if coarse sweet potato starch is unavailable. Add a pinch of chile powder to the finishing salt if you like.",
+    store:"Refrigerate for up to 3 days. Re-crisp on a rack in a hot oven and reheat to 165°F / 74°C."
+  },
+  {
     id:"ping-guo-pork-cutlet",name:"Ping Guo Pork Cutlet",origin:"Mise home kitchen",cuisine:"Chinese-inspired",animal:"Pork",time:40,active:20,servings:2,
     desc:"Thin, soy-marinated pork cutlets with a crisp golden crust. Serve with rice and shredded cabbage.",
     source:["Xiaohongshu","Ping Guo pork cutlet post · saved reference","https://xhslink.com/o/6M9LpwqoTPI"],

@@ -5,6 +5,58 @@ const ground = "160°F / 71°C";
 
 // Each pair is restaurant-style, then fitness. Quantities are for the original recipe's yield.
 export const recipeVersions = {
+  "taiwanese-tea-eggs": [
+    version(105,"A darker tea broth with a fragrant tangerine note.",{"plain black tea":3},{
+      1:"Bring the water, tea, soy sauces, star anise, cinnamon, tangerine peel, and sugar to a boil. Remove the tea bags after 5 minutes.",
+      2:"Simmer the cracked eggs in the broth for 60 minutes, adding water if needed to keep them submerged. Rest in the broth for 20 minutes or cool and refrigerate overnight."
+    },[[1,"strip","Dried tangerine peel"]]),
+    version(90,"Tea eggs with a lighter soy brine.",{"light soy sauce":[2,"tbsp","Reduced-sodium soy sauce"],"dark soy sauce":.5,"sugar":1},{})
+  ],
+  "stir-fried-cabbage-with-carrots": [
+    version(15,"A hot wok and a splash of black vinegar.",{"garlic":4},{
+      2:"Add the cabbage and toss for about 2 minutes. Add water and salt, cover briefly, then uncover and toss until tender and nearly dry. Add black vinegar around the edge of the hot pan and finish with white pepper."
+    },[[1,"tsp","Chinese black vinegar"]]),
+    version(18,"Cabbage and carrots with shelled edamame.",{"neutral oil":1},{
+      2:"Add cabbage and toss for about 2 minutes. Add the thawed edamame, water, and salt, cover briefly, then uncover and toss until the vegetables are tender and the edamame is hot. Finish with white pepper."
+    },[[120,"g","Shelled edamame, thawed"]])
+  ],
+  "taiwanese-three-cup-chicken": [
+    version(40,"Extra ginger and basil with a thicker, glossy sauce.",{"fresh ginger":50,"thai basil":35},{
+      2:"Add the rice wine, soy sauces, and sugar. Simmer uncovered until the chicken reaches 165°F / 74°C. If the chicken is done before the sauce thickens, lift it out, reduce the sauce briefly, then toss it back in."
+    }),
+    version(30,"Lean chicken breast with a lighter sesame glaze.",{"boneless chicken":[600,"g","Boneless skinless chicken breast"],"toasted sesame oil":1,"light soy sauce":[1.5,"tbsp","Reduced-sodium soy sauce"],"sugar":1},{
+      2:"Add the rice wine, both soy sauces, and sugar. Simmer just until the thickest pieces reach 165°F / 74°C. Lift out the chicken if needed and reduce the sauce separately before tossing together."
+    })
+  ],
+  "taiwanese-lu-rou-fan": [
+    version(110,"A deeper braise with crisp shallots to finish.",{"shallots":90,"dark soy sauce":1.5},{
+      2:"Return two-thirds of the fried shallots and save the rest. Add both soy sauces, rice wine, sugar, star anise, five-spice, and water. Simmer partially covered for 70–85 minutes, until the pork is tender.",
+      3:"Remove the star anise and reduce until glossy if needed. Spoon the braise over hot rice and top with the reserved crisp shallots."
+    }),
+    version(100,"Diced pork shoulder with extra greens and a smaller rice portion.",{"skin-on pork belly":[500,"g","Boneless pork shoulder, trimmed"],"cooked white rice":480},{
+      2:"Return the shallots. Add both soy sauces, rice wine, sugar, star anise, five-spice, and water. Simmer partially covered until the finely diced shoulder is tender, about 60–75 minutes.",
+      3:"Remove the star anise and reduce until glossy if needed. Steam the bok choy until tender and serve it with the pork and rice."
+    },[[240,"g","Baby bok choy"]])
+  ],
+  "hainanese-chicken-rice": [
+    version(65,"More aromatic rice, finished with a little rendered chicken fat.",{"garlic":4},{
+      1:"Rinse and drain the rice. Render any loose chicken skin trimmings in a small pan, discarding the crisp pieces. Fry the garlic and a little chopped ginger in the rendered fat, topping up with oil if needed. Stir in the rice and about 420 mL of poaching broth. Cover, simmer on low for 15 minutes, and rest covered for 10 minutes."
+    }),
+    version(55,"Poached chicken breast with a smaller serving of rice and extra cucumber.",{"bone-in, skin-on chicken":[680,"g","Boneless skinless chicken breast"],"jasmine rice":240,"cucumber":2,"neutral oil":2},{
+      0:"Bring the water to a gentle simmer with half the ginger, two scallions, and half the salt. Add the chicken breasts and poach gently until the thickest part reaches 165°F / 74°C. Transfer to a plate and reserve the broth.",
+      1:"Rinse and drain the rice. Heat one tablespoon of oil and fry chopped garlic and a little chopped ginger briefly. Stir in the rice, then add about 340 mL of poaching broth and a pinch of salt. Cover, simmer on low for about 15 minutes, then rest covered 10 minutes.",
+      3:"Slice the chicken and both cucumbers. Serve with the rice, ginger-scallion dressing, and hot broth."
+    })
+  ],
+  "taiwanese-fried-chicken-cutlet": [
+    version(45,"An extra craggy crust and a white-pepper chile finish.",{"coarse sweet potato starch":110},{
+      1:"Drain excess marinade. Stir a teaspoon of the beaten egg into the starch with your fingertips to make tiny clumps. Dip each cutlet in the remaining egg, press into the starch, and rest 2 minutes.",
+      3:"Drain on a wire rack. Mix the salt, remaining white pepper, and chile powder and sprinkle over the hot cutlets."
+    },[[.25,"tsp","Chile powder"]]),
+    version(40,"Air-fried cutlets with a thin starch coating.",{"coarse sweet potato starch":55,"neutral oil":[2,"tsp","Neutral oil for brushing"]},{
+      2:"Heat the air fryer to 390°F / 199°C. Brush both sides of the cutlets lightly with the oil. Air-fry in a single layer for 8–12 minutes, flipping halfway, until 165°F / 74°C in the thickest part."
+    })
+  ],
   "ping-guo-pork-cutlet": [
     version(40,"A thicker, crunchier coating with panko.",{"cornstarch":25},{
       1:"Set out the cornstarch, beaten egg, and panko in separate shallow dishes. Let excess marinade drip off each cutlet. Coat first in cornstarch, then egg, then panko. Press lightly to help the crumbs stick."
