@@ -5,6 +5,15 @@ const ground = "160°F / 71°C";
 
 // Each pair is restaurant-style, then fitness. Quantities are for the original recipe's yield.
 export const recipeVersions = {
+  "steamed-eggs-with-garlic-chives": [
+    version(25,"A savory stock-based custard finished with toasted sesame oil.",{"hot water":[200,"mL","Hot unsalted chicken stock"],"fine salt":.125},{
+      1:"Thinly slice the garlic chives. Whisk the eggs and salt in a shallow heatproof bowl. Slowly whisk in the hot stock in a thin stream, then stir in the chives.",
+      3:`Turn off the heat and rest the custard covered for 5 minutes. If the center hasn’t reached ${ground}, steam it a little longer. Finish with sesame oil and chili oil, if using.`
+    },[[.5,"tsp","Toasted sesame oil"]]),
+    version(25,"A lighter custard with extra egg whites and garlic chives.",{"large eggs":2,"chinese garlic chives":40,"hot water":210,"chili oil":0},{
+      1:"Thinly slice the garlic chives. Whisk the whole eggs, egg whites, and salt in a shallow heatproof bowl. Slowly whisk in the hot water in a thin stream, then stir in the chives."
+    },[[70,"g","Liquid egg whites"]])
+  ],
   "black-pepper-beef-pot-stew": [
     version(185,"Deeply browned beef and a glossy, butter-finished black pepper sauce.",{"coarsely cracked":2.5},{
       3:"Lift out the beef and vegetables, skim the sauce, and simmer until it coats a spoon. Off heat, whisk in cold butter and the remaining pepper. Return the beef and vegetables and finish with scallions."

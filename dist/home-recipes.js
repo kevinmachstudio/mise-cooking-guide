@@ -1,5 +1,19 @@
 export const homeRecipes = [
   {
+    id:"steamed-eggs-with-garlic-chives",name:"Steamed Eggs with Garlic Chives (韭菜蒸鸡蛋)",origin:"Chinese home cooking",cuisine:"Chinese",animal:"Eggs",time:25,active:8,servings:2,
+    desc:"A soft steamed egg custard with chopped Chinese garlic chives and a little optional chili oil.",
+    source:["X","@Victoria1423835’s garlic chives and eggs video","https://x.com/Victoria1423835/status/2129463300312510963"],
+    items:[[3,"","Large eggs"],[30,"g","Chinese garlic chives"],[200,"mL","Hot water for the custard"],[.25,"tsp","Fine salt"],[1,"tsp","Chili oil (optional)"]],
+    steps:[
+      "Set a steaming rack in a lidded wok or pot and add water to just below the rack. Bring the water to a boil.",
+      "Thinly slice the garlic chives. Whisk the eggs and salt in a shallow heatproof bowl. Slowly whisk in the hot water in a thin stream, then stir in the chives and chili oil, if using. Use 1 to 1½ parts water to 1 part beaten egg by volume.",
+      "Set the bowl on the rack, cover the bowl with a heatproof plate to catch condensation, and put the lid on the pot. Once steam returns, reduce the heat to maintain a gentle, steady steam. Steam for 8 minutes.",
+      "Turn off the heat and let the custard rest covered for 5 minutes. It’s ready when the center reaches 160°F / 71°C. If needed, steam it a little longer. Serve warm."
+    ],
+    swap:"Use regular chives or finely sliced scallion greens if Chinese garlic chives are unavailable.",
+    store:"Refrigerate leftovers in a covered container for up to 3 days. Reheat gently until warmed through."
+  },
+  {
     id:"black-pepper-beef-pot-stew",name:"Black Pepper Beef & Chuck Roast Pot Stew",origin:"Dutch oven cooking",cuisine:"Asian-inspired",animal:"Beef",time:175,active:30,servings:4,imageExt:"jpg",
     desc:"Fork-tender chuck roast, carrots, and potatoes in a savory soy and cracked black pepper gravy.",
     source:["YouTube","Black Pepper Beef Short · inspiration","https://www.youtube.com/shorts/d6lsWxqMDjw"],
