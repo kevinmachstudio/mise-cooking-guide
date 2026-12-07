@@ -5,6 +5,14 @@ const ground = "160°F / 71°C";
 
 // Each pair is restaurant-style, then fitness. Quantities are for the original recipe's yield.
 export const recipeVersions = {
+  "ping-guo-pork-cutlet": [
+    version(40,"A thicker, crunchier coating with panko.",{"cornstarch":25},{
+      1:"Set out the cornstarch, beaten egg, and panko in separate shallow dishes. Let excess marinade drip off each cutlet. Coat first in cornstarch, then egg, then panko. Press lightly to help the crumbs stick."
+    },[[55,"g","Panko breadcrumbs"]]),
+    version(40,"An oven-baked cutlet with a light starch coating.",{"neutral oil":0,"cornstarch":25},{
+      2:"Heat the oven to 425°F / 220°C. Set the coated cutlets on an oiled wire rack over a sheet pan and lightly brush both sides with the measured oil. Bake for 12–16 minutes, flipping halfway, until the pork reaches 145°F / 63°C."
+    },[[2,"tsp","Avocado oil"]])
+  ],
   "steamed-eggs-with-garlic-chives": [
     version(25,"A savory stock-based custard finished with toasted sesame oil.",{"hot water":[200,"mL","Hot unsalted chicken stock"],"fine salt":.125},{
       1:"Thinly slice the garlic chives. Whisk the eggs and salt in a shallow heatproof bowl. Slowly whisk in the hot stock in a thin stream, then stir in the chives.",

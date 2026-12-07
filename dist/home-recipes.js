@@ -1,5 +1,19 @@
 export const homeRecipes = [
   {
+    id:"ping-guo-pork-cutlet",name:"Ping Guo Pork Cutlet",origin:"Mise home kitchen",cuisine:"Chinese-inspired",animal:"Pork",time:40,active:20,servings:2,
+    desc:"Thin, soy-marinated pork cutlets with a crisp golden crust. Serve with rice and shredded cabbage.",
+    source:["Xiaohongshu","Ping Guo pork cutlet post · saved reference","https://xhslink.com/o/6M9LpwqoTPI"],
+    items:[[320,"g","Boneless pork loin chops"],[1,"tbsp","Light soy sauce"],[2,"tsp","Shaoxing wine"],[1,"clove","Garlic"],[.5,"tsp","Sugar"],[.25,"tsp","Ground white pepper"],[1,"","Large egg"],[35,"g","Cornstarch"],[3,"tbsp","Neutral oil"]],
+    steps:[
+      "Pound the pork between two sheets of parchment to an even ¼-inch thickness. Grate the garlic and mix it with the soy sauce, Shaoxing wine, sugar, and white pepper. Coat the pork and refrigerate for 15–20 minutes.",
+      "Beat the egg in a shallow dish and spread the cornstarch on a plate. Let excess marinade drip off each cutlet. Coat lightly in egg, then dredge in cornstarch and shake off the excess.",
+      "Heat the oil in a skillet over medium-high heat. Pan-fry the cutlets in a single layer, about 2–4 minutes per side, until golden and 145°F / 63°C in the thickest part. Fry in batches if needed.",
+      "Rest on a rack for at least 3 minutes. Slice and serve with rice, shredded cabbage, and a squeeze of lemon if you like."
+    ],
+    swap:"Use dry sherry or water in place of Shaoxing wine. Potato starch works in place of cornstarch.",
+    store:"Refrigerate covered for up to 3 days. Re-crisp in a hot oven or air fryer and reheat to 165°F / 74°C."
+  },
+  {
     id:"steamed-eggs-with-garlic-chives",name:"Steamed Eggs with Garlic Chives (韭菜蒸鸡蛋)",origin:"Chinese home cooking",cuisine:"Chinese",animal:"Eggs",time:25,active:8,servings:2,
     desc:"A soft steamed egg custard with chopped Chinese garlic chives and a little optional chili oil.",
     source:["X","@Victoria1423835’s garlic chives and eggs video","https://x.com/Victoria1423835/status/2129463300312510963"],
