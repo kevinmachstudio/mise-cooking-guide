@@ -63,6 +63,7 @@ export function plannerPage(icon) {
     <div class="wrap planner-intro-inner">
       <div><h1>This Week</h1><p>Plan breakfast, lunch, and dinner. Add a recipe to any day.</p></div>
       <div class="planner-intro-actions"><button type="button" class="button planner-match-link" data-jump-matcher>${icon("basket",19)} Cook from my ingredients</button>
+        <a class="button light" href="#restaurants/breakfast">Breakfast recipes</a>
         <button type="button" class="button light" data-kitchen-data>Kitchen data</button></div>
     </div>
   </section>

@@ -802,3 +802,9 @@ dialog::backdrop { background:#171e18a8; backdrop-filter:blur(4px); }
 .leftover-picker p { margin:6px 0; color:var(--muted); font-size:13px; }
 .leftover-picker a { text-decoration:underline; }
 .leftover-picker .button { padding:5px 8px; }
+
+.sesame-videos { margin-top:24px; }
+.sesame-videos h2 { margin:0 0 8px; font-size:20px; }
+.sesame-videos ul { margin:0; padding-left:20px; }
+.sesame-videos li { margin:6px 0; }
+.sesame-videos a { color:#663921; text-decoration:underline; text-underline-offset:3px; }
