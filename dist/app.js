@@ -434,7 +434,8 @@ function recipeSource(r) {
     return '<div class="recipe-inspiration"><h3>' + chineseRegions[r.region] + '</h3><p>' + r.inspiration + ' This is a Mise home-kitchen adaptation.</p><div class="recipe-source-links">' + links.map(([label,url]) => '<a href="' + url + '">' + label + '</a>').join("") + '</div></div>';
   }
   if (!r.restaurant) {
-    return '<div class="related source-note"><p>This recipe is a Mise home-kitchen adaptation.</p><a class="text-link" href="' + r.source[2] + '">' + r.source[1] + ' · ' + r.source[0] + ' ' + icon("arrow-up",15) + '</a></div>';
+    const source = r.source ? '<a class="text-link" href="' + r.source[2] + '">' + r.source[1] + ' · ' + r.source[0] + ' ' + icon("arrow-up",15) + '</a>' : "";
+    return '<div class="related source-note"><p>This recipe is a Mise home-kitchen adaptation.</p>' + source + '</div>';
   }
   return '<div class="recipe-inspiration"><h3>Restaurant inspiration</h3><p>' + r.inspiration + ' This is a Mise home-kitchen adaptation.</p><div class="recipe-source-links">' +
     [...(r.menu ? [r.menu] : []), ...restaurants[r.restaurant].sources].map(([label,url]) => '<a href="' + url + '">' + label + '</a>').join("") + '</div></div>';

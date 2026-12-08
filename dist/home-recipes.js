@@ -1,5 +1,46 @@
 export const homeRecipes = [
   {
+    id:"taiwanese-milk-nougat",name:"Taiwanese Milk Nougat (牛軋糖)",origin:"Taiwanese candy shops",cuisine:"Taiwanese",animal:"Dessert",time:55,active:15,servings:12,pieces:24,
+    desc:"Soft, chewy milk nougat with toasted pistachios and tart dried cranberries. This marshmallow version needs no candy thermometer.",
+    items:[[30,"g","Unsalted butter"],[180,"g","Plain white marshmallows"],[65,"g","Whole milk powder"],[80,"g","Roasted unsalted pistachios"],[55,"g","Dried cranberries"],[.25,"tsp","Fine salt"]],
+    steps:[
+      "Line a small baking dish with parchment. Measure everything before turning on the stove. Roughly chop the pistachios and cranberries if the pieces are large.",
+      "Melt the butter in a nonstick skillet over low heat. Add the marshmallows and stir until just melted. Turn off the heat, then stir in the milk powder and salt until smooth.",
+      "Quickly fold in the pistachios and cranberries. Scrape the mixture into the lined dish, cover with a second piece of parchment, and press to an even layer about ½ inch thick.",
+      "Cool at room temperature for 35–45 minutes, until firm enough to slice. Cut into 24 pieces with a lightly oiled knife."
+    ],
+    swap:"Use roasted almonds or peanuts for the pistachios. Use raisins or chopped dried strawberries for the cranberries.",
+    store:"Store airtight in a cool, dry place for up to a week. Put parchment between layers so the pieces do not stick."
+  },
+  {
+    id:"panang-chicken-curry",name:"Thai Panang Chicken Curry",origin:"Thailand",cuisine:"Thai",animal:"Chicken",time:35,active:20,servings:4,
+    desc:"Thick coconut curry with Panang paste, chicken thighs, makrut lime leaves, and a little palm sugar.",
+    source:["Hot Thai Kitchen","Panang curry · reference","https://hot-thai-kitchen.com/panang-curry/"],
+    items:[[450,"g","Boneless skinless chicken thighs"],[400,"mL","Unsweetened full-fat coconut milk"],[3,"tbsp","Panang curry paste, or to taste"],[1,"tbsp","Fish sauce, or to taste"],[2,"tsp","Grated palm sugar"],[5,"","Makrut lime leaves"],[1,"","Red chile (optional)"],[600,"g","Cooked jasmine rice, to serve"]],
+    steps:[
+      "Slice the chicken into bite-size strips. Tear three lime leaves and remove the center stems from the remaining two. Slice the two stemmed leaves into very thin ribbons.",
+      "Boil about one-third of the coconut milk in a skillet over medium heat until it thickens. Add the curry paste and stir for 2–3 minutes until fragrant. Add a splash of coconut milk if the paste begins to stick.",
+      "Stir in the chicken, remaining coconut milk, torn lime leaves, sugar, and half the fish sauce. Simmer gently until the sauce coats a spoon and the chicken reaches 165°F / 74°C, about 10–15 minutes.",
+      "Taste and add more fish sauce if needed. Remove the torn leaves if you prefer, then finish with the lime leaf ribbons and thinly sliced red chile. Serve with jasmine rice."
+    ],
+    swap:"Use brown sugar for palm sugar. Panang paste can contain peanuts or shrimp paste, so check the label if needed.",
+    store:"Refrigerate in a covered container for up to 3–4 days. Reheat gently to 165°F / 74°C."
+  },
+  {
+    id:"five-spice-chicken-breast",name:"Five-Spice Chicken Breast",origin:"Chinese-inspired home cooking",cuisine:"Chinese-inspired",animal:"Chicken",time:40,active:20,servings:2,
+    desc:"A flat cast-iron griddle puts the whole surface of the breast in contact with the pan for an even crust and fewer scorched spots than a ridged grill pan.",
+    items:[[360,"g","Boneless skinless chicken breast"],[1.5,"tbsp","Light soy sauce"],[1,"tbsp","Shaoxing wine"],[1,"tbsp","Water"],[1,"tsp","Honey"],[.5,"tsp","Chinese five-spice powder"],[1,"clove","Garlic, grated"],[2,"tsp","Neutral oil"]],
+    steps:[
+      "Pound the chicken to an even ½–¾ inch. Whisk the soy sauce, wine, water, honey, five-spice, and garlic. Reserve a little marinade before adding the raw chicken if you want a glaze. Coat the chicken and refrigerate for 20–30 minutes.",
+      "Preheat a flat cast-iron griddle over medium heat and lightly oil it. Lift the chicken out, shake off the excess, and let it drip briefly. A light film is enough for seasoning and browning.",
+      "Cook until browned on both sides, roughly 4–6 minutes per side depending on thickness. Use a clean plate and clean tongs for cooked chicken.",
+      "For an optional glaze, heat the reserved marinade in a small saucepan. If using marinade that touched raw chicken, bring it to a full rolling boil for 3–5 minutes, adding a splash of water if needed. Use a clean brush and discard any raw marinade you do not boil.",
+      "When the center reaches about 155–160°F / 68–71°C, brush on a thin layer of cooked glaze during the final 30 seconds. Keep cooking until the thickest part reaches 165°F / 74°C, then rest for 5 minutes before slicing."
+    ],
+    swap:"Use a flat heavy skillet if you do not have a griddle. Unsalted dry sherry can stand in for Shaoxing wine.",
+    store:"Refrigerate cooked chicken within 2 hours and use within 3–4 days. Reheat to 165°F / 74°C."
+  },
+  {
     id:"taiwanese-tea-eggs",name:"Taiwanese Tea Eggs (茶葉蛋)",origin:"Taiwanese home cooking",cuisine:"Taiwanese",animal:"Eggs",time:90,active:15,servings:6,
     desc:"Hard-boiled eggs steeped in black tea, soy sauce, and warm spices. Crack the shells lightly for a marbled pattern.",
     source:["The Woks of Life","Chinese tea eggs · reference","https://thewoksoflife.com/chinese-tea-eggs/"],
