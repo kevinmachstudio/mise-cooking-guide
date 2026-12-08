@@ -1,5 +1,31 @@
 export const homeRecipes = [
   {
+    id:"general-tsos-chicken",name:"General Tso’s Chicken",origin:"Chinese American takeout",cuisine:"Chinese American-inspired",animal:"Chicken",time:40,active:30,servings:4,
+    desc:"Crisp chicken thighs coated in a glossy, sweet-tangy sauce with garlic, ginger, and dried chiles.",
+    items:[[560,"g","Boneless skinless chicken thighs"],[1,"","Egg white"],[65,"g","Cornstarch, divided"],[5,"tbsp","Neutral oil, plus more if needed"],[2,"tbsp","Light soy sauce"],[2,"tbsp","Chinkiang black vinegar"],[2,"tbsp","Brown sugar"],[75,"mL","Unsalted chicken stock"],[3,"cloves","Garlic, minced"],[2,"tsp","Fresh ginger, minced"],[4,"","Dried red chiles"],[2,"","Scallions, sliced"]],
+    steps:[
+      "Cut the chicken into bite-size pieces. Set aside 2 teaspoons of cornstarch and whisk it with the soy sauce, vinegar, sugar, and stock. Toss the chicken with egg white, drain off the excess, and coat with the remaining cornstarch.",
+      "Heat the oil in a wide skillet over medium-high heat. Shallow-fry the chicken in batches, turning as it browns, until crisp and 165°F / 74°C in the center. Transfer to a wire rack.",
+      "Pour off all but a thin film of oil. Stir-fry the garlic, ginger, and chiles for about 20 seconds. Stir the sauce again, pour it in, and let it bubble until glossy. Toss the chicken briefly in the glaze and finish with scallions."
+    ],
+    swap:"Use rice vinegar for a brighter glaze, or add ½ teaspoon of chile flakes in place of the whole chiles.",
+    store:"Chill the chicken and sauce separately for up to 3–4 days. Reheat the chicken to 165°F / 74°C in the oven, then toss with the warmed sauce."
+  },
+  {
+    id:"kung-pao-chicken",name:"Kung Pao Chicken (宫保鸡丁)",origin:"Sichuan",cuisine:"Chinese",animal:"Chicken",time:30,active:20,servings:3,
+    desc:"A fast Sichuan stir-fry of diced chicken, dried chiles, scallions, and roasted peanuts in a tangy black-vinegar sauce.",
+    source:["The Woks of Life","Kung pao chicken · reference","https://thewoksoflife.com/kung-pao-chicken/"],
+    items:[[450,"g","Boneless skinless chicken thighs"],[1,"tbsp","Shaoxing wine"],[1.5,"tbsp","Light soy sauce, divided"],[2,"tsp","Cornstarch, divided"],[1.5,"tbsp","Chinkiang black vinegar"],[2,"tsp","Sugar"],[2,"tbsp","Water"],[2,"tbsp","Neutral oil"],[6,"","Dried red chiles, cut in half"],[.5,"tsp","Sichuan peppercorns"],[3,"cloves","Garlic, sliced"],[10,"g","Fresh ginger, thinly sliced"],[4,"","Scallions, whites and greens separated"],[55,"g","Roasted unsalted peanuts"]],
+    steps:[
+      "Dice the chicken into ¾-inch pieces. Toss it with the wine, ½ tablespoon soy sauce, and 1 teaspoon cornstarch. Let stand 10 minutes.",
+      "Whisk the remaining soy sauce and cornstarch with the vinegar, sugar, and water. Heat half the oil in a wok over high heat and sear the chicken in one layer, in batches if needed, until browned and 165°F / 74°C. Transfer to a plate.",
+      "Reduce to medium, add the remaining oil, dried chiles, and peppercorns, and stir until fragrant, about 20 seconds. Add the garlic, ginger, and scallion whites for another 20 seconds. Stir the sauce again and pour it in.",
+      "Once the sauce bubbles and thickens, return the chicken. Add the peanuts and scallion greens and toss just long enough to coat."
+    ],
+    swap:"Chicken breast can replace the thighs. Shake out the dried chile seeds for a gentler heat.",
+    store:"Refrigerate for up to 3–4 days. Reheat to 165°F / 74°C. Add fresh peanuts at serving for crunch."
+  },
+  {
     id:"taiwanese-milk-nougat",name:"Taiwanese Milk Nougat (牛軋糖)",origin:"Taiwanese candy shops",cuisine:"Taiwanese",animal:"Dessert",time:55,active:15,servings:12,pieces:24,
     desc:"Soft, chewy milk nougat with toasted pistachios and tart dried cranberries. This marshmallow version needs no candy thermometer.",
     items:[[30,"g","Unsalted butter"],[180,"g","Plain white marshmallows"],[65,"g","Whole milk powder"],[80,"g","Roasted unsalted pistachios"],[55,"g","Dried cranberries"],[.25,"tsp","Fine salt"]],

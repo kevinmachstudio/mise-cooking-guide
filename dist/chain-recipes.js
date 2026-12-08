@@ -8,6 +8,32 @@ export const chainRestaurants = {
 
 export const chainRecipes = [
   {
+    id:"panda-honey-sesame-chicken-breast",restaurant:"panda",name:"Honey Sesame Chicken Breast",cuisine:"Chinese American-inspired",animal:"Chicken",time:35,active:25,servings:4,
+    desc:"Crisp chicken breast, green beans, and yellow bell pepper in a light honey-sesame glaze.",
+    inspiration:"A home version of Panda Express’s honey sesame chicken breast, with green beans and yellow bell pepper.",
+    items:[[500,"g","Boneless skinless chicken breast"],[1,"","Large egg"],[55,"g","Cornstarch, divided"],[4,"tbsp","Neutral oil, plus more if needed"],[170,"g","Green beans, trimmed"],[1,"","Yellow bell pepper"],[3,"tbsp","Honey"],[1.5,"tbsp","Light soy sauce"],[1,"tbsp","Rice vinegar"],[60,"mL","Water"],[2,"cloves","Garlic, minced"],[1,"tsp","Toasted sesame oil"],[2,"tsp","Toasted sesame seeds"]],
+    steps:[
+      "Dice the chicken and toss it with the beaten egg, letting excess egg drip off. Reserve 1 teaspoon cornstarch, then coat the chicken with the rest. Whisk honey, soy sauce, vinegar, water, and the reserved starch.",
+      "Shallow-fry chicken in batches over medium-high heat, turning until golden and 165°F / 74°C at the center. Transfer to a wire rack.",
+      "Leave a thin film of oil in the skillet and stir-fry the green beans for 2 minutes. Add sliced pepper for 1–2 minutes, then garlic for 20 seconds. Stir in the glaze and boil gently until translucent. Take off the heat, add the sesame oil, toss in the chicken, and sprinkle with sesame seeds."
+    ],
+    swap:"Use snap peas in place of green beans or red bell pepper in place of yellow.",
+    store:"Chill promptly for up to 3–4 days. Reheat to 165°F / 74°C. If making ahead, keep the crispy chicken and cooked glaze separate."
+  },
+  {
+    id:"panda-sweetfire-chicken-breast",restaurant:"panda",name:"SweetFire Chicken Breast",cuisine:"Chinese American-inspired",animal:"Chicken",time:35,active:25,servings:4,
+    desc:"Crisp chicken breast with pineapple, red bell pepper, and onion in a sweet chile glaze.",
+    inspiration:"Inspired by Panda Express’s SweetFire chicken breast. Bottled sweet chile sauce gives the home version a quick glaze.",
+    items:[[500,"g","Boneless skinless chicken breast"],[1,"","Large egg"],[55,"g","Cornstarch"],[4,"tbsp","Neutral oil, plus more if needed"],[180,"g","Pineapple chunks, drained"],[1,"","Red bell pepper"],[100,"g","Yellow onion"],[90,"mL","Thai sweet chile sauce"],[1,"tbsp","Light soy sauce"],[1,"tbsp","Rice vinegar"],[2,"tbsp","Water"],[2,"cloves","Garlic, minced"]],
+    steps:[
+      "Dice the chicken and toss with beaten egg. Let the excess drip off, coat with cornstarch, and shake off any loose starch. Stir the sweet chile sauce, soy sauce, vinegar, and water together.",
+      "Shallow-fry the chicken in batches over medium-high heat until golden and 165°F / 74°C at the center. Drain on a wire rack.",
+      "Leave a thin film of oil in the pan. Stir-fry chunks of pepper and onion until crisp-tender, about 2 minutes. Add the pineapple and garlic, cook for another minute, then pour in the sauce and bubble briefly. Toss the chicken with the sauce right before serving."
+    ],
+    swap:"Fresh or canned pineapple works. Pat it dry first. Add a few chile flakes for more heat.",
+    store:"Refrigerate up to 3–4 days and reheat to 165°F / 74°C. Store the fried chicken separately from the sauce and vegetables when prepping ahead."
+  },
+  {
     id:"garlic-butter-salmon",restaurant:"california-fish-grill",name:"Garlic Butter Salmon Plate",cuisine:"California-inspired",animal:"Seafood",time:35,active:15,servings:2,
     desc:"Salmon brushed with lemon-garlic butter, with rice and roasted Brussels sprouts.",
     inspiration:"California Fish Grill offers grilled Atlantic salmon and a garlic butter plate with rice and Brussels sprouts. This version cooks the salmon in a skillet.",

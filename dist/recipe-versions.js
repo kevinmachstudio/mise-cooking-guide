@@ -5,6 +5,30 @@ const ground = "160°F / 71°C";
 
 // Each pair is restaurant-style, then fitness. Quantities are for the original recipe's yield.
 export const recipeVersions = {
+  "general-tsos-chicken": [
+    version(45,"Extra-crisp chicken with a punchier black vinegar glaze.",{"cornstarch":80,"neutral":6,"chinkiang black vinegar":2.5,"dried red chiles":6},{}),
+    version(40,"Oven-crisp chicken breast with less sugar in the glaze.",{"boneless skinless chicken thighs":[560,"g","Boneless skinless chicken breast"],"cornstarch":48,"neutral":1.5,"brown sugar":1},{
+      1:`Heat the oven to 425°F / 220°C. Oil a parchment-lined sheet, arrange the coated chicken in a single layer and brush lightly with oil. Bake and turn once, until golden and ${chicken} inside. Use a separate skillet for the sauce.`
+    })
+  ],
+  "kung-pao-chicken": [
+    version(30,"A hotter Sichuan stir-fry with more numbing peppercorns.",{"dried red chiles":8,"sichuan peppercorns":0.75,"roasted unsalted peanuts":60},{}),
+    version(30,"Chicken breast with a lighter glaze and the same vinegar bite.",{"boneless skinless chicken thighs":[450,"g","Boneless skinless chicken breast"],"neutral":1.5,"sugar":1,"roasted unsalted peanuts":35},{})
+  ],
+  "panda-honey-sesame-chicken-breast": [
+    version(40,"A crunchier coating and a fragrant honey-sesame finish.",{"cornstarch":70,"neutral":6,"toasted sesame seeds":3},{}),
+    version(35,"Oven-crisp breast with extra green beans and less honey.",{"cornstarch":45,"neutral":1.5,"honey":2,"green beans":240},{
+      1:`Heat the oven to 425°F / 220°C. Oil a parchment-lined sheet and arrange the coated chicken in one layer. Brush lightly with oil and bake, turning once, until ${chicken} inside. Leave a little oil for the vegetables.`,
+      2:"Heat the reserved oil in a skillet and stir-fry the beans for 2 minutes. Add sliced pepper for 1–2 minutes, then garlic for 20 seconds. Stir in the glaze and boil gently until translucent. Take off the heat, add sesame oil, toss in the chicken, and sprinkle with sesame seeds."
+    })
+  ],
+  "panda-sweetfire-chicken-breast": [
+    version(40,"A thicker crispy coating and extra sweet chile glaze.",{"cornstarch":70,"neutral":6,"thai sweet chile sauce":105,"rice vinegar":1.5},{}),
+    version(35,"Oven-crisp breast with a brighter, less sweet chile glaze.",{"cornstarch":45,"neutral":1.5,"thai sweet chile sauce":65,"rice vinegar":1.5},{
+      1:`Heat the oven to 425°F / 220°C. Put the chicken in a single layer on an oiled, parchment-lined sheet and brush it lightly with oil. Bake, turning once, until ${chicken} inside. Leave a little oil for the vegetables.`,
+      2:"Heat the reserved oil in a skillet. Stir-fry chunks of pepper and onion until crisp-tender, about 2 minutes. Add the pineapple and garlic for another minute, then pour in the sauce and bubble briefly. Toss the chicken with the sauce right before serving."
+    })
+  ],
   "taiwanese-tea-eggs": [
     version(105,"A darker tea broth with a fragrant tangerine note.",{"plain black tea":3},{
       1:"Bring the water, tea, soy sauces, star anise, cinnamon, tangerine peel, and sugar to a boil. Remove the tea bags after 5 minutes.",
