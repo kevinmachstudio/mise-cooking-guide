@@ -18,6 +18,8 @@ import { nashvilleSandwich } from "./nashville-sandwich.js";
 import { asianCutRecipes } from "./asian-cut-recipes.js";
 import { savedRecipeAdditions, savedRecipeVideos, savedRecipeReferences } from "./saved-recipe-additions.js";
 
+import { regionalChickenRice, vietnameseFiveSpiceChicken } from "./regional-chicken-rice.js";
+
 const shapes = {
   mark:'<path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
@@ -60,7 +62,7 @@ const write = (key, value) => {
   try { localStorage.setItem("mise-" + key, JSON.stringify(value)); return true; } catch { return false; }
 };
 const byId = (items, id) => items.find(item => item.id === id);
-const homeCollection = [...savedRecipeAdditions, nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
+const homeCollection = [...regionalChickenRice, vietnameseFiveSpiceChicken, ...savedRecipeAdditions, nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
 const allRecipes = [...restaurantRecipes, ...regionalRecipes, ...italianRecipes, ...homeCollection, ...recipes, ...templateRecipes];
 const favoriteIds = () => new Set(read(favoriteRecipesKey, []));
 const triedIds = () => new Set(read(triedRecipesKey, []));
@@ -280,15 +282,16 @@ function refreshTried() {
 }
 
 function restaurantPage(filter, region) {
-  const filters = [["all","All recipes"],["favorites","Favorites"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
+  const filters = [["all","All recipes"],["favorites","Favorites"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["chicken-rice","Chicken & rice"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
   const active = filters.some(([id]) => id === filter) ? filter : "all";
   const activeRegion = Object.hasOwn(chineseRegions,region) ? region : "all";
   const favorites = favoriteIds();
   const showingFavorites = active === "favorites";
   const requestedRecipes = new Set(["hainanese-chicken-rice", "taiwanese-tea-eggs"]);
+  const regionalRiceIds = new Set(regionalChickenRice.map(recipe => recipe.id));
   const visible = showingFavorites ? savedRecipes(favorites) : allRecipes.filter(r => {
     const place = restaurants[r.restaurant];
-    return active === "all" || r.collection === active || r.relatedCollection === active || (active === "saved-recipes" && requestedRecipes.has(r.id)) || place?.area === active || (active === "dim-sum" && r.dimSum) || (active === "prep" && (r.template || Number.isInteger(r.day))) ||
+    return active === "all" || r.collection === active || r.relatedCollection === active || (active === "saved-recipes" && (requestedRecipes.has(r.id) || regionalRiceIds.has(r.id))) || (active === "chicken-rice" && r.id === "hainanese-chicken-rice") || place?.area === active || (active === "dim-sum" && r.dimSum) || (active === "prep" && (r.template || Number.isInteger(r.day))) ||
       (active === "chains" && place?.chain) || (active === "china" && r.region && (activeRegion === "all" || activeRegion === r.region));
   });
   const regionFilters = active === "china" ? '<div class="pills recipe-region-filters" aria-label="Filter Chinese recipes by region">' + [["all","All regions"],...Object.entries(chineseRegions)].map(([id,label]) =>
@@ -298,6 +301,7 @@ function restaurantPage(filter, region) {
     breakfast:["Breakfast meals","Five pictured breakfasts from Japan, Korea, England, Vietnam, and the Philippines."],
     "black-sesame":["Black sesame recipes","Make tang yuan, sesame milk, dessert soup, or black sesame cookies."],
     "saved-recipes":["Saved recipes","Recent recipe additions, cooking videos, and links."],
+    "chicken-rice":["Chicken & rice","Compare Malaysian, Singaporean, Thai, and Vietnamese takes on chicken and rice."],
     italian:["Italian recipes","Polenta, pasta, and regional Italian dishes."],
     fusion:["Asian fusion","Home adaptations inspired by dishes from the Bay Area and beyond."]
   }[active] ?? ["Recipe library","Browse restaurant favorites, regional classics, and quick lunches."];

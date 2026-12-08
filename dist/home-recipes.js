@@ -63,7 +63,7 @@ export const homeRecipes = [
       "For an optional glaze, heat the reserved marinade in a small saucepan. If using marinade that touched raw chicken, bring it to a full rolling boil for 3–5 minutes, adding a splash of water if needed. Use a clean brush and discard any raw marinade you do not boil.",
       "When the center reaches about 155–160°F / 68–71°C, brush on a thin layer of cooked glaze during the final 30 seconds. Keep cooking until the thickest part reaches 165°F / 74°C, then rest for 5 minutes before slicing."
     ],
-    swap:"Use a flat heavy skillet if you do not have a griddle. Unsalted dry sherry can stand in for Shaoxing wine.",
+    swap:"Use a flat heavy skillet if you do not have a griddle. Unsalted dry sherry can stand in for Shaoxing wine. For Vietnamese gà ngũ vị hương, use the Vietnamese Five-Spice Chicken recipe, which marinates with undiluted fish sauce and serves a separate nước chấm.",
     store:"Refrigerate cooked chicken within 2 hours and use within 3–4 days. Reheat to 165°F / 74°C."
   },
   {
