@@ -16,6 +16,7 @@ import { breakfastRecipes } from "./breakfast-recipes.js";
 import { blackSesameRecipes, blackSesameVideos } from "./black-sesame-recipes.js";
 import { nashvilleSandwich } from "./nashville-sandwich.js";
 import { asianCutRecipes } from "./asian-cut-recipes.js";
+import { savedRecipeAdditions, savedRecipeVideos, savedRecipeReferences } from "./saved-recipe-additions.js";
 
 const shapes = {
   mark:'<path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
@@ -59,7 +60,7 @@ const write = (key, value) => {
   try { localStorage.setItem("mise-" + key, JSON.stringify(value)); return true; } catch { return false; }
 };
 const byId = (items, id) => items.find(item => item.id === id);
-const homeCollection = [nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
+const homeCollection = [...savedRecipeAdditions, nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
 const allRecipes = [...restaurantRecipes, ...regionalRecipes, ...italianRecipes, ...homeCollection, ...recipes, ...templateRecipes];
 const favoriteIds = () => new Set(read(favoriteRecipesKey, []));
 const triedIds = () => new Set(read(triedRecipesKey, []));
@@ -279,14 +280,15 @@ function refreshTried() {
 }
 
 function restaurantPage(filter, region) {
-  const filters = [["all","All recipes"],["favorites","Favorites"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
+  const filters = [["all","All recipes"],["favorites","Favorites"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
   const active = filters.some(([id]) => id === filter) ? filter : "all";
   const activeRegion = Object.hasOwn(chineseRegions,region) ? region : "all";
   const favorites = favoriteIds();
   const showingFavorites = active === "favorites";
+  const requestedRecipes = new Set(["hainanese-chicken-rice", "taiwanese-tea-eggs"]);
   const visible = showingFavorites ? savedRecipes(favorites) : allRecipes.filter(r => {
     const place = restaurants[r.restaurant];
-    return active === "all" || r.collection === active || place?.area === active || (active === "dim-sum" && r.dimSum) || (active === "prep" && (r.template || Number.isInteger(r.day))) ||
+    return active === "all" || r.collection === active || r.relatedCollection === active || (active === "saved-recipes" && requestedRecipes.has(r.id)) || place?.area === active || (active === "dim-sum" && r.dimSum) || (active === "prep" && (r.template || Number.isInteger(r.day))) ||
       (active === "chains" && place?.chain) || (active === "china" && r.region && (activeRegion === "all" || activeRegion === r.region));
   });
   const regionFilters = active === "china" ? '<div class="pills recipe-region-filters" aria-label="Filter Chinese recipes by region">' + [["all","All regions"],...Object.entries(chineseRegions)].map(([id,label]) =>
@@ -294,19 +296,22 @@ function restaurantPage(filter, region) {
   const [title,description] = {
     favorites:["Favorites","Your saved recipes."],
     breakfast:["Breakfast meals","Five pictured breakfasts from Japan, Korea, England, Vietnam, and the Philippines."],
-    "black-sesame":["Black sesame recipes","Make tang yuan, sesame milk, dessert soup, or brown butter cookies."],
+    "black-sesame":["Black sesame recipes","Make tang yuan, sesame milk, dessert soup, or black sesame cookies."],
+    "saved-recipes":["Saved recipes","Recent recipe additions, cooking videos, and links."],
     italian:["Italian recipes","Polenta, pasta, and regional Italian dishes."],
     fusion:["Asian fusion","Home adaptations inspired by dishes from the Bay Area and beyond."]
   }[active] ?? ["Recipe library","Browse restaurant favorites, regional classics, and quick lunches."];
   const orderingGuideLink = active === "chains" ? '<p class="health-links"><a href="#nutrition/protein-orders">High-protein takeout orders</a></p>' : "";
   const videoLinks = active === "black-sesame" ? '<section class="recipe-inspiration sesame-videos" aria-labelledby="sesame-videos-title"><h2 id="sesame-videos-title">Saved videos</h2><ul>' +
     blackSesameVideos.map(([label,url]) => '<li><a href="' + url + '">' + label + '</a></li>').join("") + '</ul></section>' : "";
+  const referenceLinks = active === "saved-recipes" ? '<section class="recipe-inspiration sesame-videos" aria-labelledby="saved-reference-title"><h2 id="saved-reference-title">Saved links</h2><ul>' +
+    savedRecipeReferences.map(([label,url]) => '<li><a href="' + url.replaceAll("&","&amp;") + '">' + label + '</a></li>').join("") + '</ul></section>' : "";
   return sectionIntro("Recipes",title,description,showingFavorites ? "heart" : "bowl") +
     '<section class="wrap page-body"><div class="restaurant-controls"><div class="pills" aria-label="Filter recipes">' +
     filters.map(([id,label]) => '<a href="#restaurants' + (id === "all" ? "" : "/" + id) + '" ' + (active === id ? 'aria-current="page"' : '') + '>' + label + '</a>').join("") +
     '</div><p' + (showingFavorites ? ' data-favorite-count role="status"' : '') + '>' + recipeCount(visible.length) + '</p></div>' + regionFilters + orderingGuideLink +
     '<div class="library-grid restaurant-grid"' + (showingFavorites ? ' data-favorite-results' : '') + '>' +
-    (showingFavorites ? favoriteCards(visible,favorites) : restaurantCards(visible,favorites)) + '</div>' + videoLinks + '</section>';
+    (showingFavorites ? favoriteCards(visible,favorites) : restaurantCards(visible,favorites)) + '</div>' + videoLinks + referenceLinks + '</section>';
 }
 function groceryList() {
   const totals = new Map();
@@ -436,6 +441,18 @@ function recipeIngredients(r) {
   return r.items.map(([id,amount]) => [amount,ingredients[id][1],ingredients[id][0]]);
 }
 
+function recipeVideo(r) {
+  const video = savedRecipeVideos[r.id];
+  if (!video) return "";
+  const { id, title, short, note } = video;
+  const watch = "https://www.youtube.com/" + (short ? "shorts/" + id : "watch?v=" + id);
+  return '<section class="recipe-inspiration recipe-video" aria-label="Cooking video"><h3>Cooking video</h3><p>' + title + '</p>' +
+    (note ? '<p>' + note + '</p>' : '') + '<div class="recipe-video-frame' + (short ? ' recipe-video-short' : '') + '">' +
+    '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&amp;playsinline=1" title="' + title +
+    '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>' +
+    '<a class="text-link" href="' + watch + '">Open in YouTube ' + icon("arrow-up",15) + '</a></section>';
+}
+
 function recipeSource(r) {
   if (r.template) return '<div class="recipe-inspiration"><h3>Weekly templates</h3><p>This recipe is portioned for the high-protein meal templates. The estimates use typical ingredient values and a representative whey protein label where applicable.</p></div>';
   if (r.region) {
@@ -490,7 +507,7 @@ function showRecipe(r) {
   recipeDialog.innerHTML = '<div class="recipe-cover">' + dishPhoto(r,false) + '<button class="icon-button" type="button" data-close aria-label="Close recipe">' + icon("x") + '</button></div><div class="recipe-content"><div class="eyebrow"><i></i> ' + byline.toUpperCase() + '</div><h2 id="recipe-title">' + r.name + '</h2><div class="recipe-toolbar"><div class="recipe-version-picker" role="group" aria-label="Recipe version">' + versions +
     '</div><div class="recipe-personal-actions">' + favoriteButton(r,favoriteIds().has(r.id)) +
     '<button class="button light recipe-tried" type="button" data-tried-recipe="' + r.id + '" aria-pressed="' + triedIds().has(r.id) + '">' + icon("check",16) + ' Tried it</button>' +
-    '<button class="button light note-jump" type="button" data-jump-note aria-controls="personal-note">' + icon("note",16) + ' My notes</button></div></div><p class="reference" data-favorite-error role="status" hidden></p><div id="recipe-cooking">' + cookingSection(r,displayedVersion) + '</div>' + recipeNoteSection() +
+    '<button class="button light note-jump" type="button" data-jump-note aria-controls="personal-note">' + icon("note",16) + ' My notes</button></div></div><p class="reference" data-favorite-error role="status" hidden></p><div id="recipe-cooking">' + cookingSection(r,displayedVersion) + '</div>' + recipeVideo(r) + recipeNoteSection() +
     '<div class="recipe-notes"><div class="sage"><h3>Substitutions</h3><p>' + r.swap + '</p></div><div class="gold"><h3>Storage & reheating</h3><p>' + r.store +
     '</p><p>Chill within 2 hours, use within 3–4 days or freeze, and reheat cooked leftovers to 165°F / 74°C.</p></div></div>' + recipeSource(r) +
     (r.sauce ? '<a class="text-link recipe-sauce" href="#sauces/' + r.sauce + '">Related sauce calculator</a>' : '') + '</div>';
@@ -506,6 +523,7 @@ const entries = [
   {title:"This Week", kind:"Planner", link:"#plan", desc:"Weekly meal calendar", terms:"schedule breakfast lunch dinner recipe ingredient match what can i cook"},
   {title:"Breakfast meals", kind:"Recipes", link:"#restaurants/breakfast", desc:"Breakfast recipes you can add to the meal planner", terms:"Japanese Korean English Vietnamese Filipino breakfast"},
   {title:"Black sesame recipes", kind:"Recipes", link:"#restaurants/black-sesame", desc:"Black sesame recipes and seven saved videos", terms:"tang yuan cookies soup milk dessert youtube"},
+  {title:"Saved recipes", kind:"Recipes", link:"#restaurants/saved-recipes", desc:"Recent recipe additions, cooking videos, and links", terms:"tempura beef cookies shrimp cheung fun oxtail pickles"},
   {title:"Favorites", kind:"Recipes", link:"#restaurants/favorites", desc:"Your saved recipes", terms:"bookmarks favorites saved marked"},
   {title:"Italian recipes", kind:"Recipes", link:"#restaurants/italian", desc:"Polenta, pasta, Tuscan soup, and more", terms:"italian regional cooking"},
   {title:"Asian fusion", kind:"Recipes", link:"#restaurants/fusion", desc:"Home adaptations from notable restaurants", terms:"fine dining nikkei bay area asian fusion"},
@@ -645,6 +663,7 @@ function renderRoute(reset = false, requestedFocus = "") {
   document.title = ({"plan":"This Week — Mise","home":"Mise — The home cook’s field guide","restaurants":"Recipe library — Mise","pantry":"Pantry staples — Mise","sauces":"Sauce calculator — Mise","lunches":"5 Days of High-Protein Asian Lunches — Mise","meat":"Meat & cuts — Mise","nutrition":"Nutrition & longevity — Mise"})[route];
   if (route === "restaurants" && id === "breakfast") document.title = "Breakfast meals — Mise";
   if (route === "restaurants" && id === "black-sesame") document.title = "Black sesame recipes — Mise";
+  if (route === "restaurants" && id === "saved-recipes") document.title = "Saved recipes — Mise";
   if (route === "restaurants" && id === "favorites") document.title = "Favorites — Mise";
   if (route === "restaurants" && id === "italian") document.title = "Italian recipes — Mise";
   if (route === "restaurants" && id === "fusion") document.title = "Asian fusion — Mise";
