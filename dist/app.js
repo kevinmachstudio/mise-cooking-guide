@@ -22,6 +22,8 @@ import { regionalChickenRice, vietnameseFiveSpiceChicken } from "./regional-chic
 
 import { mealGroups, mealPicks, mealSources, mealVideos } from "./meal-picks.js";
 
+import { culinaryClips, sweetPotatoFries } from "./culinary-clips.js";
+
 const shapes = {
   mark:'<path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
@@ -64,7 +66,7 @@ const write = (key, value) => {
   try { localStorage.setItem("mise-" + key, JSON.stringify(value)); return true; } catch { return false; }
 };
 const byId = (items, id) => items.find(item => item.id === id);
-const homeCollection = [...mealPicks, ...regionalChickenRice, vietnameseFiveSpiceChicken, ...savedRecipeAdditions, nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
+const homeCollection = [sweetPotatoFries, ...mealPicks, ...regionalChickenRice, vietnameseFiveSpiceChicken, ...savedRecipeAdditions, nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
 const allRecipes = [...restaurantRecipes, ...regionalRecipes, ...italianRecipes, ...homeCollection, ...recipes, ...templateRecipes];
 const favoriteIds = () => new Set(read(favoriteRecipesKey, []));
 const triedIds = () => new Set(read(triedRecipesKey, []));
@@ -284,7 +286,7 @@ function refreshTried() {
 }
 
 function restaurantPage(filter, region) {
-  const filters = [["all","All recipes"],["favorites","Favorites"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["meal-picks","Meal picks"],["chicken-rice","Chicken & rice"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
+  const filters = [["all","All recipes"],["favorites","Favorites"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["meal-picks","Meal picks"],["culinary-class-wars","Culinary Class Wars"],["chicken-rice","Chicken & rice"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
   const active = filters.some(([id]) => id === filter) ? filter : "all";
   const activeRegion = Object.hasOwn(chineseRegions,region) ? region : "all";
   const favorites = favoriteIds();
@@ -305,6 +307,7 @@ function restaurantPage(filter, region) {
     "black-sesame":["Black sesame recipes","Make tang yuan, sesame milk, dessert soup, or black sesame cookies."],
     "saved-recipes":["Saved recipes","Recent recipe additions, cooking videos, and links."],
     "chicken-rice":["Chicken & rice","Compare Malaysian, Singaporean, Thai, and Vietnamese takes on chicken and rice."],
+    "culinary-class-wars":["Culinary Class Wars","Cooking highlights from the official Netflix K-Content channel."],
     "meal-picks":["Meal picks","Breakfast, lunch, dinner and tea, with recipes and cooking videos."],
     italian:["Italian recipes","Polenta, pasta, and regional Italian dishes."],
     fusion:["Asian fusion","Home adaptations inspired by dishes from the Bay Area and beyond."]
@@ -324,9 +327,10 @@ function restaurantPage(filter, region) {
   return sectionIntro("Recipes",title,description,showingFavorites ? "heart" : "bowl") +
     '<section class="wrap page-body"><div class="restaurant-controls"><div class="pills" aria-label="Filter recipes">' +
     filters.map(([id,label]) => '<a href="#restaurants' + (id === "all" ? "" : "/" + id) + '" ' + (active === id ? 'aria-current="page"' : '') + '>' + label + '</a>').join("") +
-    '</div><p' + (showingFavorites ? ' data-favorite-count role="status"' : '') + '>' + recipeCount(visible.length) + '</p></div>' + regionFilters + orderingGuideLink + mealMenu +
-    '<div class="library-grid restaurant-grid"' + (showingFavorites ? ' data-favorite-results' : '') + '>' +
-    (showingFavorites ? favoriteCards(visible,favorites) : restaurantCards(visible,favorites)) + '</div>' + videoLinks + referenceLinks + '</section>';
+    '</div><p' + (showingFavorites ? ' data-favorite-count role="status"' : '') + '>' + (active === 'culinary-class-wars' ? culinaryClips.length + ' clips' : recipeCount(visible.length)) + '</p></div>' + regionFilters + orderingGuideLink + mealMenu +
+    (active === "culinary-class-wars" ? '<div class="culinary-clip-grid">' + culinaryClips.map(clip => videoPanel(clip,clip.title)).join("") + '</div>' :
+    '<div class="library-grid restaurant-grid"'  + (showingFavorites ? ' data-favorite-results' : '') + '>' +
+    (showingFavorites ? favoriteCards(visible,favorites) : restaurantCards(visible,favorites)) + '</div>') + videoLinks + referenceLinks + '</section>';
 }
 function groceryList() {
   const totals = new Map();
@@ -458,10 +462,13 @@ function recipeIngredients(r) {
 
 function recipeVideo(r) {
   const video = mealVideos[r.id] ?? savedRecipeVideos[r.id];
-  if (!video) return "";
+  return video ? videoPanel(video,"Cooking video") : "";
+}
+
+function videoPanel(video,heading) {
   const { id, title, short, note } = video;
   const watch = "https://www.youtube.com/" + (short ? "shorts/" + id : "watch?v=" + id);
-  return '<section class="recipe-inspiration recipe-video" aria-label="Cooking video"><h3>Cooking video</h3><p>' + title + '</p>' +
+  return '<section class="recipe-inspiration recipe-video" aria-label="' + heading + '"><h3>' + heading + '</h3>' + (heading === title ? "" : '<p>' + title + '</p>') +
     (note ? '<p>' + note + '</p>' : '') + '<div class="recipe-video-frame' + (short ? ' recipe-video-short' : '') + '">' +
     '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&amp;playsinline=1" title="' + title +
     '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>' +

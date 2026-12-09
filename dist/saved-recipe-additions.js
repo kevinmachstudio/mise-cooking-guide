@@ -1,4 +1,5 @@
 export const savedRecipeVideos = {
+  "sweet-potato-fries": {id:"7URIUFUgtxw",title:"Sweet Potato Fries Like a Chef · Fallow",short:true,note:"The recipe above is a Mise oven-baked version. This Short shows Fallow’s technique."},
   "japanese-tofu-miso-soup": {id:"Io5PTJ_ufds", title:"The Lazy Japanese Soup I Make To Fight Brain Fog · Dan Martin"},
   "hainanese-chicken-rice": {
     id:"cXjOFDtP2ms", title:"Rice Cooker Hainanese Chicken and Rice · feedthepudge",
