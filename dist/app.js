@@ -20,6 +20,8 @@ import { savedRecipeAdditions, savedRecipeVideos, savedRecipeReferences } from "
 
 import { regionalChickenRice, vietnameseFiveSpiceChicken } from "./regional-chicken-rice.js";
 
+import { mealGroups, mealPicks, mealSources, mealVideos } from "./meal-picks.js";
+
 const shapes = {
   mark:'<path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
@@ -62,7 +64,7 @@ const write = (key, value) => {
   try { localStorage.setItem("mise-" + key, JSON.stringify(value)); return true; } catch { return false; }
 };
 const byId = (items, id) => items.find(item => item.id === id);
-const homeCollection = [...regionalChickenRice, vietnameseFiveSpiceChicken, ...savedRecipeAdditions, nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
+const homeCollection = [...mealPicks, ...regionalChickenRice, vietnameseFiveSpiceChicken, ...savedRecipeAdditions, nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
 const allRecipes = [...restaurantRecipes, ...regionalRecipes, ...italianRecipes, ...homeCollection, ...recipes, ...templateRecipes];
 const favoriteIds = () => new Set(read(favoriteRecipesKey, []));
 const triedIds = () => new Set(read(triedRecipesKey, []));
@@ -282,16 +284,17 @@ function refreshTried() {
 }
 
 function restaurantPage(filter, region) {
-  const filters = [["all","All recipes"],["favorites","Favorites"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["chicken-rice","Chicken & rice"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
+  const filters = [["all","All recipes"],["favorites","Favorites"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["meal-picks","Meal picks"],["chicken-rice","Chicken & rice"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
   const active = filters.some(([id]) => id === filter) ? filter : "all";
   const activeRegion = Object.hasOwn(chineseRegions,region) ? region : "all";
   const favorites = favoriteIds();
   const showingFavorites = active === "favorites";
   const requestedRecipes = new Set(["hainanese-chicken-rice", "taiwanese-tea-eggs"]);
   const regionalRiceIds = new Set(regionalChickenRice.map(recipe => recipe.id));
+  const mealPickIds = new Set([...Object.keys(mealSources), ...mealGroups.flatMap(([,ids]) => ids)]);
   const visible = showingFavorites ? savedRecipes(favorites) : allRecipes.filter(r => {
     const place = restaurants[r.restaurant];
-    return active === "all" || r.collection === active || r.relatedCollection === active || (active === "saved-recipes" && (requestedRecipes.has(r.id) || regionalRiceIds.has(r.id))) || (active === "chicken-rice" && r.id === "hainanese-chicken-rice") || place?.area === active || (active === "dim-sum" && r.dimSum) || (active === "prep" && (r.template || Number.isInteger(r.day))) ||
+    return active === "all" || (active === "meal-picks" && mealPickIds.has(r.id)) || r.collection === active || r.relatedCollection === active || (active === "saved-recipes" && (requestedRecipes.has(r.id) || regionalRiceIds.has(r.id))) || (active === "chicken-rice" && r.id === "hainanese-chicken-rice") || place?.area === active || (active === "dim-sum" && r.dimSum) || (active === "prep" && (r.template || Number.isInteger(r.day))) ||
       (active === "chains" && place?.chain) || (active === "china" && r.region && (activeRegion === "all" || activeRegion === r.region));
   });
   const regionFilters = active === "china" ? '<div class="pills recipe-region-filters" aria-label="Filter Chinese recipes by region">' + [["all","All regions"],...Object.entries(chineseRegions)].map(([id,label]) =>
@@ -302,6 +305,7 @@ function restaurantPage(filter, region) {
     "black-sesame":["Black sesame recipes","Make tang yuan, sesame milk, dessert soup, or black sesame cookies."],
     "saved-recipes":["Saved recipes","Recent recipe additions, cooking videos, and links."],
     "chicken-rice":["Chicken & rice","Compare Malaysian, Singaporean, Thai, and Vietnamese takes on chicken and rice."],
+    "meal-picks":["Meal picks","Breakfast, lunch, dinner and tea, with recipes and cooking videos."],
     italian:["Italian recipes","Polenta, pasta, and regional Italian dishes."],
     fusion:["Asian fusion","Home adaptations inspired by dishes from the Bay Area and beyond."]
   }[active] ?? ["Recipe library","Browse restaurant favorites, regional classics, and quick lunches."];
@@ -310,10 +314,17 @@ function restaurantPage(filter, region) {
     blackSesameVideos.map(([label,url]) => '<li><a href="' + url + '">' + label + '</a></li>').join("") + '</ul></section>' : "";
   const referenceLinks = active === "saved-recipes" ? '<section class="recipe-inspiration sesame-videos" aria-labelledby="saved-reference-title"><h2 id="saved-reference-title">Saved links</h2><ul>' +
     savedRecipeReferences.map(([label,url]) => '<li><a href="' + url.replaceAll("&","&amp;") + '">' + label + '</a></li>').join("") + '</ul></section>' : "";
+  const mealMenu = active === "meal-picks" ? '<section class="recipe-inspiration"><h2>Meal ideas</h2><ul>' +
+    mealGroups.map(([label,ids]) => '<li><strong>' + label + '</strong> · ' + ids.map(id => {
+      if (id === "#restaurants/dim-sum") return '<a href="' + id + '">Dim sum recipes</a>';
+      const recipe = byId(allRecipes,id);
+      return '<a href="' + recipeRoute(recipe) + '">' + recipe.name + '</a>';
+    }).join(' · ') + '</li>').join('') +
+    '</ul><p><a href="https://baike.baidu.com/item/八大菜系/873948">Eight Great Cuisines of China · Baidu Baike</a></p></section>' : "";
   return sectionIntro("Recipes",title,description,showingFavorites ? "heart" : "bowl") +
     '<section class="wrap page-body"><div class="restaurant-controls"><div class="pills" aria-label="Filter recipes">' +
     filters.map(([id,label]) => '<a href="#restaurants' + (id === "all" ? "" : "/" + id) + '" ' + (active === id ? 'aria-current="page"' : '') + '>' + label + '</a>').join("") +
-    '</div><p' + (showingFavorites ? ' data-favorite-count role="status"' : '') + '>' + recipeCount(visible.length) + '</p></div>' + regionFilters + orderingGuideLink +
+    '</div><p' + (showingFavorites ? ' data-favorite-count role="status"' : '') + '>' + recipeCount(visible.length) + '</p></div>' + regionFilters + orderingGuideLink + mealMenu +
     '<div class="library-grid restaurant-grid"' + (showingFavorites ? ' data-favorite-results' : '') + '>' +
     (showingFavorites ? favoriteCards(visible,favorites) : restaurantCards(visible,favorites)) + '</div>' + videoLinks + referenceLinks + '</section>';
 }
@@ -446,7 +457,7 @@ function recipeIngredients(r) {
 }
 
 function recipeVideo(r) {
-  const video = savedRecipeVideos[r.id];
+  const video = mealVideos[r.id] ?? savedRecipeVideos[r.id];
   if (!video) return "";
   const { id, title, short, note } = video;
   const watch = "https://www.youtube.com/" + (short ? "shorts/" + id : "watch?v=" + id);
@@ -469,6 +480,11 @@ function recipeSource(r) {
   }
   return '<div class="recipe-inspiration"><h3>Restaurant inspiration</h3><p>' + r.inspiration + ' This is a Mise home-kitchen adaptation.</p><div class="recipe-source-links">' +
     [...(r.menu ? [r.menu] : []), ...restaurants[r.restaurant].sources].map(([label,url]) => '<a href="' + url + '">' + label + '</a>').join("") + '</div></div>';
+}
+
+function mealRecipeLink(r) {
+  const source = mealSources[r.id];
+  return source ? '<p class="reference"><a href="' + source[1] + '">' + source[0] + '</a></p>' : "";
 }
 
 function recipeIngredientSection(r) {
@@ -512,8 +528,8 @@ function showRecipe(r) {
     '</div><div class="recipe-personal-actions">' + favoriteButton(r,favoriteIds().has(r.id)) +
     '<button class="button light recipe-tried" type="button" data-tried-recipe="' + r.id + '" aria-pressed="' + triedIds().has(r.id) + '">' + icon("check",16) + ' Tried it</button>' +
     '<button class="button light note-jump" type="button" data-jump-note aria-controls="personal-note">' + icon("note",16) + ' My notes</button></div></div><p class="reference" data-favorite-error role="status" hidden></p><div id="recipe-cooking">' + cookingSection(r,displayedVersion) + '</div>' + recipeVideo(r) + recipeNoteSection() +
-    '<div class="recipe-notes"><div class="sage"><h3>Substitutions</h3><p>' + r.swap + '</p></div><div class="gold"><h3>Storage & reheating</h3><p>' + r.store +
-    '</p><p>Chill within 2 hours, use within 3–4 days or freeze, and reheat cooked leftovers to 165°F / 74°C.</p></div></div>' + recipeSource(r) +
+    '<div class="recipe-notes"><div class="sage"><h3>Substitutions</h3><p>' + (r.swap ?? "Adjust the seasoning to taste.") + '</p></div><div class="gold"><h3>Storage & reheating</h3><p>' + (r.store ?? '') +
+    '</p><p>Chill within 2 hours, use within 3–4 days or freeze, and reheat cooked leftovers to 165°F / 74°C.</p></div></div>' + recipeSource(r) + mealRecipeLink(r) +
     (r.sauce ? '<a class="text-link recipe-sauce" href="#sauces/' + r.sauce + '">Related sauce calculator</a>' : '') + '</div>';
   const note = read(recipeNoteKey(r), "");
   recipeDialog.querySelector("#personal-note").value = note;
