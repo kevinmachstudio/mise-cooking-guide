@@ -28,9 +28,14 @@ export const mealVideos = {
 export const mealPicks = [
   {
     id:"classic-beef-pho", name:"Vietnamese Beef Phở", origin:"Vietnam", cuisine:"Vietnamese", animal:"Beef", time:240, active:30, servings:4,
-    desc:"Rice noodles in a clear, fragrant beef broth with herbs and lime.",
-    items:[[1.2,"kg","Beef soup bones"],[400,"g","Beef brisket"],[3,"L","Water"],[1,"","Onion"],[50,"g","Ginger"],[3,"","Star anise pods"],[1,"","Cinnamon stick"],[2,"tbsp","Fish sauce, to taste"],[300,"g","Dried flat rice noodles"],[1,"","Lime"],[1,"handful","Herbs and scallions"]],
-    steps:["Blanch the bones for 8 minutes, drain and rinse. Char halved onion and ginger in a dry pan; briefly toast the spices.","Add bones, brisket, onion and ginger to fresh water. Simmer gently, skimming as needed. Remove the brisket when tender, about 1½–2 hours. Simmer the bones about 3–4 hours total, adding the spices for the last 45 minutes.","Strain the broth and season with fish sauce. Cook the noodles according to the package. Slice the brisket and serve with the noodles, boiling broth, scallions, herbs and lime."]
+    desc:"Rice noodles in a clear, fragrant beef broth with herbs and lime. Add short ribs, flank, tendon, or tripe for a combination bowl.",
+    items:[[1.2,"kg","Beef soup bones"],[400,"g","Beef brisket"],[350,"g","Bone-in beef short ribs (optional)"],[200,"g","Cleaned beef tendon (optional)"],[150,"g","Cooked beef tripe (optional)"],[150,"g","Beef flank steak, thinly sliced across the grain (optional)"],[3,"L","Water, plus more as needed"],[1,"","Yellow onion"],[50,"g","Ginger"],[3,"","Star anise pods"],[1,"","Cinnamon stick"],[4,"","Whole cloves"],[2,"tbsp","Fish sauce, to taste"],[300,"g","Dried flat rice noodles"],[100,"g","Bean sprouts"],[4,"","Green onions (scallions)"],[.25,"cup","Chopped cilantro"],[1,"","Lime"]],
+    steps:[
+      "Blanch the bones and optional short ribs and tendon for 8 minutes, then drain and rinse. Char halved onion and ginger in a dry pan. Briefly toast the star anise, cinnamon, and cloves.",
+      "Add the bones, brisket, onion, ginger, and any short ribs or tendon to fresh water. Simmer gently and skim as needed. Remove the brisket and short ribs when fork-tender, about 1½–2½ hours. Remove the tendon when soft and easy to pierce, about 2½–4 hours. Simmer the bones for 3–4 hours total, adding the spices for the final 45 minutes.",
+      "Strain the broth, season with fish sauce, and bring it back to a simmer. Cook the rice noodles separately according to the package. Warm the cooked tripe in the broth. If using flank, simmer the thin slices separately in a ladleful of broth until cooked through.",
+      "Divide the noodles among bowls and add sliced brisket and any optional meats. Ladle over the hot broth. Finish with bean sprouts, sliced green onions, cilantro, and lime wedges."
+    ]
   },
   {
     id:"hong-kong-borscht", name:"Hong Kong–Style Borscht (羅宋湯)", origin:"Hong Kong café cooking", cuisine:"Hong Kong", animal:"Beef", time:110, active:25, servings:4,

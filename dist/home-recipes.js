@@ -53,17 +53,21 @@ export const homeRecipes = [
     store:"Refrigerate in a covered container for up to 3–4 days. Reheat gently to 165°F / 74°C."
   },
   {
-    id:"five-spice-chicken-breast",name:"Five-Spice Chicken Breast",origin:"Chinese-inspired home cooking",cuisine:"Chinese-inspired",animal:"Chicken",time:40,active:20,servings:2,
-    desc:"A flat cast-iron griddle puts the whole surface of the breast in contact with the pan for an even crust and fewer scorched spots than a ridged grill pan.",
-    items:[[360,"g","Boneless skinless chicken breast"],[1.5,"tbsp","Light soy sauce"],[1,"tbsp","Shaoxing wine"],[1,"tbsp","Water"],[1,"tsp","Honey"],[.5,"tsp","Chinese five-spice powder"],[1,"clove","Garlic, grated"],[2,"tsp","Neutral oil"]],
-    steps:[
-      "Pound the chicken to an even ½–¾ inch. Whisk the soy sauce, wine, water, honey, five-spice, and garlic. Reserve a little marinade before adding the raw chicken if you want a glaze. Coat the chicken and refrigerate for 20–30 minutes.",
-      "Preheat a flat cast-iron griddle over medium heat and lightly oil it. Lift the chicken out, shake off the excess, and let it drip briefly. A light film is enough for seasoning and browning.",
-      "Cook until browned on both sides, roughly 4–6 minutes per side depending on thickness. Use a clean plate and clean tongs for cooked chicken.",
-      "For an optional glaze, heat the reserved marinade in a small saucepan. If using marinade that touched raw chicken, bring it to a full rolling boil for 3–5 minutes, adding a splash of water if needed. Use a clean brush and discard any raw marinade you do not boil.",
-      "When the center reaches about 155–160°F / 68–71°C, brush on a thin layer of cooked glaze during the final 30 seconds. Keep cooking until the thickest part reaches 165°F / 74°C, then rest for 5 minutes before slicing."
+    id:"five-spice-chicken-breast",name:"Vietnamese Five-Spice Chicken Breast (Gà Ngũ Vị Hương)",origin:"Vietnamese home cooking",cuisine:"Vietnamese",animal:"Chicken",time:50,active:20,servings:4,
+    desc:"Fish sauce, five-spice, garlic, and ginger season chicken breast cooked on a flat cast-iron griddle.",
+    items:[
+      [4,"","Boneless, skinless chicken breasts (about 680 g total)"],
+      [1,"tsp","Chinese five-spice powder"],[2,"tbsp","Light soy sauce"],[1,"tbsp","Fish sauce"],
+      [1.5,"tbsp","Honey or brown sugar"],[3,"cloves","Garlic, minced"],[1,"tbsp","Fresh ginger, grated or finely minced"],
+      [1,"tbsp","Neutral cooking oil (avocado, canola, or vegetable)"],[.25,"tsp","Freshly ground black pepper"]
     ],
-    swap:"Use a flat heavy skillet if you do not have a griddle. Unsalted dry sherry can stand in for Shaoxing wine. For Vietnamese gà ngũ vị hương, use the Vietnamese Five-Spice Chicken recipe, which marinates with undiluted fish sauce and serves a separate nước chấm.",
+    steps:[
+      "Pound or slice the chicken breasts to an even ½–¾ inch thickness. Whisk the five-spice, soy sauce, fish sauce straight from the bottle, honey or brown sugar, garlic, ginger, most of the oil, and black pepper. Reserve a little clean marinade for an optional glaze before adding the raw chicken. Coat the chicken and refrigerate for 20–30 minutes.",
+      "Preheat a flat cast-iron griddle over medium heat and lightly coat it with the remaining oil. Lift the chicken out and let the excess drip off. A thin coating helps the chicken brown evenly.",
+      "Cook until browned on both sides, roughly 4–6 minutes per side depending on thickness. For a glaze, simmer the reserved marinade separately. If using marinade that touched raw chicken, bring it to a full rolling boil for 3–5 minutes, adding a splash of water if needed.",
+      "Brush on a thin layer of glaze in the final 30 seconds if desired. Cook until the thickest part reaches 165°F / 74°C. Rest for 5 minutes, then slice and serve with jasmine rice or vermicelli, cilantro, scallions, and lime if you like."
+    ],
+    swap:"Use a flat heavy skillet if you do not have a griddle.",
     store:"Refrigerate cooked chicken within 2 hours and use within 3–4 days. Reheat to 165°F / 74°C."
   },
   {
@@ -107,7 +111,7 @@ export const homeRecipes = [
     store:"Refrigerate leftovers and use within 3–4 days. Reheat to 165°F / 74°C."
   },
   {
-    id:"taiwanese-lu-rou-fan",name:"Taiwanese Braised Pork Rice (滷肉飯)",origin:"Taiwan",cuisine:"Taiwanese",animal:"Pork",time:105,active:25,servings:4,
+    id:"taiwanese-lu-rou-fan",name:"Lu Rou Fan · Taiwanese Braised Pork Rice (滷肉飯)",relatedCollection:"want-to-cook",origin:"Taiwan",cuisine:"Taiwanese",animal:"Pork",time:105,active:25,servings:4,
     desc:"Finely diced pork belly braised with fried shallots, soy, and spices, spooned with its glossy sauce over hot rice.",
     source:["The Woks of Life","Lu rou fan · reference","https://thewoksoflife.com/lu-rou-fan-taiwanese-braised-pork-rice-bowl/"],
     items:[[500,"g","Skin-on pork belly"],[60,"g","Shallots"],[1,"tbsp","Neutral oil"],[3,"cloves","Garlic"],[2,"tbsp","Light soy sauce"],[1,"tbsp","Dark soy sauce"],[2,"tbsp","Taiwanese rice wine (mijiu)"],[1,"tbsp","Sugar"],[1,"","Star anise pod"],[.25,"tsp","Five-spice powder"],[500,"mL","Water"],[650,"g","Cooked white rice"]],

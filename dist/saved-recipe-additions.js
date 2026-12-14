@@ -1,4 +1,7 @@
 export const savedRecipeVideos = {
+  "sweet-and-sour-ribs": {id:"ycOsB5q7J-0",title:"Sweet and Sour Ribs · Saved YouTube video",note:"The written recipe is a Mise home-kitchen version."},
+  "waffle-fries": {id:"XqeEnzm5VNs",title:"Waffle fries · Saved YouTube Short",short:true,note:"The written recipe is a Mise oven-baked version."},
+  "roast-potatoes": {id:"8H10YQzEb-c",title:"Roast potatoes · Saved YouTube Short",short:true,note:"The written recipe is a Mise home-kitchen version."},
   "sweet-potato-fries": {id:"7URIUFUgtxw",title:"Sweet Potato Fries Like a Chef · Fallow",short:true,note:"The recipe above is a Mise oven-baked version. This Short shows Fallow’s technique."},
   "japanese-tofu-miso-soup": {id:"Io5PTJ_ufds", title:"The Lazy Japanese Soup I Make To Fight Brain Fog · Dan Martin"},
   "hainanese-chicken-rice": {
@@ -16,6 +19,42 @@ export const savedRecipeReferences = [
 ];
 
 export const savedRecipeAdditions = [
+  {
+    id:"sweet-and-sour-ribs",name:"Sweet and Sour Pork Ribs",origin:"Chinese home cooking",cuisine:"Chinese",animal:"Pork",time:65,active:20,servings:4,
+    desc:"Tender pork ribs glazed with sugar, soy sauce, and Chinese black vinegar.",
+    items:[[900,"g","Pork spare ribs, cut into individual ribs"],[1,"tbsp","Neutral oil"],[4,"","Slices fresh ginger"],[2,"tbsp","Shaoxing wine"],[2,"tbsp","Light soy sauce"],[3,"tbsp","Sugar"],[3,"tbsp","Chinkiang black vinegar, divided"],[400,"mL","Water"],[1,"tsp","Toasted sesame seeds (optional)"]],
+    steps:[
+      "Pat the ribs dry. Heat the oil in a wide pot over medium-high heat and brown the ribs in batches.",
+      "Return the ribs to the pot with the ginger, Shaoxing wine, soy sauce, sugar, 2 tablespoons of vinegar, and water. Bring to a simmer, cover, and cook gently for 35–45 minutes, until fork-tender.",
+      "Uncover and simmer, turning the ribs occasionally, until the sauce is glossy and coats the meat, about 8–12 minutes. Stir in the remaining vinegar to taste and finish with sesame seeds."
+    ],
+    swap:"Use unseasoned rice vinegar if Chinese black vinegar is unavailable and adjust to taste.",
+    store:"Refrigerate for up to 3 days. Reheat with a splash of water."
+  },
+  {
+    id:"waffle-fries",name:"Waffle Fries",origin:"Home cooking",cuisine:"American",animal:"Vegetables",time:45,active:15,servings:3,
+    desc:"Lattice-cut russet potatoes with crisp edges, baked on a sheet pan.",
+    items:[[600,"g","Russet potatoes"],[2,"tbsp","Neutral oil"],[.5,"tsp","Fine salt"],[.5,"tsp","Paprika (optional)"]],
+    steps:[
+      "Heat the oven to 425°F / 220°C. Scrub the potatoes. Use a mandoline fitted with a waffle blade and its hand guard. Rotate the potato 90 degrees between cuts and slice thinly enough to open the lattice.",
+      "Rinse off surface starch and pat the slices very dry. Toss with oil and spread in one layer on a baking sheet, leaving space between pieces.",
+      "Bake for 25–30 minutes, flipping halfway. Remove thinner pieces as they turn golden and crisp. Season with salt and paprika before serving."
+    ],
+    swap:"Use garlic powder or Cajun seasoning in place of paprika.",
+    store:"Refrigerate for up to 3 days and re-crisp in a hot oven."
+  },
+  {
+    id:"roast-potatoes",name:"Crispy Roast Potatoes",origin:"Home cooking",cuisine:"British",animal:"Vegetables",time:65,active:15,servings:4,
+    desc:"Parboiled potatoes with rough, golden edges and fluffy centers.",
+    items:[[900,"g","Russet or Yukon Gold potatoes"],[3,"tbsp","Neutral oil"],[1,"tsp","Fine salt, plus more for the boiling water"],[1,"tsp","Chopped rosemary (optional)"]],
+    steps:[
+      "Heat the oven to 450°F / 230°C. Peel the potatoes and cut them into roughly 2-inch chunks.",
+      "Boil in salted water for 8–10 minutes, until a knife can pierce the edges with some resistance at the center. Drain, let steam dry for 2 minutes, then shake the colander gently to roughen the edges.",
+      "Toss with the oil and spread on a rimmed baking sheet. Roast for 35–45 minutes, turning after 20 minutes, until deeply golden and tender. Season with salt and rosemary."
+    ],
+    swap:"Use thyme instead of rosemary, or add a little garlic powder in the final 10 minutes.",
+    store:"Refrigerate for up to 3 days and reheat in a hot oven."
+  },
   {
     id:"japanese-tofu-miso-soup",name:"Japanese Tofu & Wakame Miso Soup",origin:"Japanese home cooking",cuisine:"Japanese",animal:"Vegetables & tofu",time:15,active:10,servings:2,
     desc:"An everyday dashi soup with soft tofu, wakame, and miso. The linked video is a separate Japanese soup reference.",

@@ -286,7 +286,7 @@ function refreshTried() {
 }
 
 function restaurantPage(filter, region) {
-  const filters = [["all","All recipes"],["favorites","Favorites"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["meal-picks","Meal picks"],["culinary-class-wars","Culinary Class Wars"],["chicken-rice","Chicken & rice"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
+  const filters = [["all","All recipes"],["favorites","Favorites"],["want-to-cook","Want to Cook"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["meal-picks","Meal picks"],["culinary-class-wars","Culinary Class Wars"],["chicken-rice","Chicken & rice"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
   const active = filters.some(([id]) => id === filter) ? filter : "all";
   const activeRegion = Object.hasOwn(chineseRegions,region) ? region : "all";
   const favorites = favoriteIds();
@@ -303,6 +303,7 @@ function restaurantPage(filter, region) {
     '<a href="#restaurants/china' + (id === "all" ? "" : "/" + id) + '"' + (activeRegion === id ? ' aria-current="page"' : '') + '>' + label + '</a>').join("") + '</div>' : "";
   const [title,description] = {
     favorites:["Favorites","Your saved recipes."],
+    "want-to-cook":["Want to Cook","Recipes to try next."],
     breakfast:["Breakfast meals","Five pictured breakfasts from Japan, Korea, England, Vietnam, and the Philippines."],
     "black-sesame":["Black sesame recipes","Make tang yuan, sesame milk, dessert soup, or black sesame cookies."],
     "saved-recipes":["Saved recipes","Recent recipe additions, cooking videos, and links."],
@@ -552,6 +553,7 @@ const entries = [
   {title:"Black sesame recipes", kind:"Recipes", link:"#restaurants/black-sesame", desc:"Black sesame recipes and seven saved videos", terms:"tang yuan cookies soup milk dessert youtube"},
   {title:"Saved recipes", kind:"Recipes", link:"#restaurants/saved-recipes", desc:"Recent recipe additions, cooking videos, and links", terms:"tempura beef cookies shrimp cheung fun oxtail pickles"},
   {title:"Favorites", kind:"Recipes", link:"#restaurants/favorites", desc:"Your saved recipes", terms:"bookmarks favorites saved marked"},
+  {title:"Want to Cook", kind:"Recipes", link:"#restaurants/want-to-cook", desc:"Recipes to try next", terms:"wishlist recipes to try"},
   {title:"Italian recipes", kind:"Recipes", link:"#restaurants/italian", desc:"Polenta, pasta, Tuscan soup, and more", terms:"italian regional cooking"},
   {title:"Asian fusion", kind:"Recipes", link:"#restaurants/fusion", desc:"Home adaptations from notable restaurants", terms:"fine dining nikkei bay area asian fusion"},
   {title:"Grocery guide", kind:"Guide", link:"#pantry/groceries", desc:"Vegetables, meats, seafood, and where to shop", terms:"shopping markets grocery stores where to buy"},
