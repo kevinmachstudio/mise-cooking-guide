@@ -1,5 +1,26 @@
 export const homeRecipes = [
   {
+    id:"galbitang",name:"Galbitang (갈비탕)",origin:"Korea",cuisine:"Korean",animal:"Beef",time:150,active:25,servings:4,
+    desc:"Clear beef short rib soup with sweet radish and scallions.",
+    items:[[1.4,"kg","Bone-in beef short ribs"],[3,"L","Water"],[400,"g","Korean radish, thickly sliced"],[1,"","Onion, halved"],[6,"cloves","Garlic"],[1,"tbsp","Soup soy sauce"],[2,"","Scallions, sliced"]],
+    steps:["Cover ribs with extra water, boil 5 minutes and drain. Clean the pot and remove any foam from the ribs.","Add ribs, 3 L fresh water, onion and garlic. Simmer gently for 90 minutes, skimming the surface.","Remove aromatics. Add radish and simmer 30–45 minutes until the beef is tender. Skim fat, season with soup soy sauce and top with scallions."],
+    swap:"Use daikon in place of Korean radish.",store:"Chill in shallow containers. Lift off hardened fat before reheating."
+  },
+  {
+    id:"jambalaya",name:"Chicken & Andouille Jambalaya",origin:"Louisiana",cuisine:"Cajun",animal:"Chicken",time:55,active:20,servings:4,
+    desc:"One-pot long-grain rice with smoky sausage, chicken and the Cajun trinity.",
+    items:[[1,"tbsp","Oil"],[180,"g","Smoked andouille, sliced"],[350,"g","Boneless chicken thighs, diced"],[1,"","Onion, diced"],[1,"","Bell pepper, diced"],[2,"stalks","Celery, diced"],[2,"tsp","Cajun seasoning"],[1.5,"cups","Long-grain white rice"],[3,"cups","Low-sodium chicken stock"]],
+    steps:["Brown sausage in oil in a heavy pot. Set aside. Brown chicken in the drippings.","Add onion, pepper and celery. Soften for 5 minutes. Stir in seasoning, sausage and rice.","Add stock, scrape the base and bring to a boil. Cover and cook on low for 20–25 minutes until rice is tender and chicken reaches 165°F / 74°C. Rest covered off heat 10 minutes and fluff."],
+    swap:"Kielbasa works in place of andouille.",store:"Divide into shallow portions and refrigerate promptly."
+  },
+  {
+    id:"dan-bing",name:"Dan Bing (蛋餅)",origin:"Taiwan",cuisine:"Taiwanese",animal:"Eggs",time:20,active:15,servings:2,
+    desc:"Taiwanese breakfast egg crepes with scallions and sweet soy.",
+    items:[[60,"g","All-purpose flour"],[15,"g","Tapioca starch"],[150,"mL","Water"],[2,"","Eggs"],[2,"","Scallions, chopped"],[2,"tsp","Oil"],[2,"tsp","Thick soy sauce"]],
+    steps:["Whisk flour, starch and water until smooth. Beat eggs separately with scallions.","Heat half the oil in a nonstick pan over medium heat. Swirl in half the batter. Once set and lightly golden, flip and cook 30 seconds. Lift out.","Pour in half the egg and lay the crepe on top. Cook until the egg is set throughout. Flip, roll, slice and drizzle with soy. Repeat for the second crepe."],
+    swap:"Cornstarch makes a less chewy crepe.",store:"Best fresh. Reheat chilled rolls in a skillet."
+  },
+  {
     id:"general-tsos-chicken",name:"General Tso’s Chicken",origin:"Chinese American takeout",cuisine:"Chinese American-inspired",animal:"Chicken",time:40,active:30,servings:4,
     desc:"Crisp chicken thighs coated in a glossy, sweet-tangy sauce with garlic, ginger, and dried chiles.",
     items:[[560,"g","Boneless skinless chicken thighs"],[1,"","Egg white"],[65,"g","Cornstarch, divided"],[5,"tbsp","Neutral oil, plus more if needed"],[2,"tbsp","Light soy sauce"],[2,"tbsp","Chinkiang black vinegar"],[2,"tbsp","Brown sugar"],[75,"mL","Unsalted chicken stock"],[3,"cloves","Garlic, minced"],[2,"tsp","Fresh ginger, minced"],[4,"","Dried red chiles"],[2,"","Scallions, sliced"]],

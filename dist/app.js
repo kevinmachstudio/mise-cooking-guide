@@ -462,6 +462,7 @@ function recipeIngredients(r) {
 }
 
 function recipeVideo(r) {
+  if (r.id === "hong-kong-borscht") return '<p><a class="text-link" href="https://www.instagram.com/reels/DbXEf6TMns2/">Watch Hong Kong borscht on Instagram ↗</a></p>';
   const video = mealVideos[r.id] ?? savedRecipeVideos[r.id];
   return video ? videoPanel(video,"Cooking video") : "";
 }

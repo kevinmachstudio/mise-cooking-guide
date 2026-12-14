@@ -19,6 +19,9 @@ export const mealSources = {
 };
 
 export const mealVideos = {
+  "panda-orange-chicken": {id:"59cw5cYHeiU",title:"Orange chicken"},
+  "jambalaya": {id:"W-lIeAcGkbg",title:"Jambalaya"},
+  "dan-bing": {id:"mNmvvfhrZ70",title:"Dan bing",short:true},
   "classic-beef-pho": {id:"6FAUmCnoinI",title:"Phở · saved cooking video"},
   "chicken-tenders": {id:"FAae20DMp8E",title:"Chicken tenders · saved cooking video"},
   "chicken-katsu-curry": {id:"-Ksv82YLW-A",title:"Chicken katsu curry · saved cooking video"},
