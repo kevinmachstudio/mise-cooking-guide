@@ -69,6 +69,12 @@ const byId = (items, id) => items.find(item => item.id === id);
 const homeCollection = [sweetPotatoFries, ...mealPicks, ...regionalChickenRice, vietnameseFiveSpiceChicken, ...savedRecipeAdditions, nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
 const allRecipes = [...restaurantRecipes, ...regionalRecipes, ...italianRecipes, ...homeCollection, ...recipes, ...templateRecipes];
 const favoriteIds = () => new Set(read(favoriteRecipesKey, []));
+const starterKey = "favorites-dec14-v1";
+if (!read(starterKey, false)) {
+  const merged = favoriteIds();
+  for (const id of ["sashimi-nigiri","classic-beef-pho","tempura-udon","shakshuka-hummus","sundubu-jjigae"]) merged.add(id);
+  if (write(favoriteRecipesKey, [...merged])) write(starterKey, true);
+}
 const triedIds = () => new Set(read(triedRecipesKey, []));
 const recipeContext = recipe => restaurants[recipe.restaurant]?.name ?? recipe.origin ?? (recipe.template ? "Weekly templates" : "Lunch plan");
 const pantryIndex = pantry.flatMap(p => p.staples.map(([name,desc,swap],index) => ({

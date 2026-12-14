@@ -1,5 +1,33 @@
 export const homeRecipes = [
   {
+    imageExt:"svg",id:"sashimi-nigiri",name:"Sashimi & Nigiri",origin:"Japan",cuisine:"Japanese",animal:"Fish",time:30,active:20,servings:2,
+    desc:"Raw fish two ways. For nigiri, start with 15 g seasoned rice and 18 g fish per piece. Serve sashimi without rice.",
+    items:[[240,"g","Chilled salmon or tuna prepared for raw consumption"],[120,"g","Freshly cooked Japanese short-grain rice"],[2,"tsp","Rice vinegar"],[1,"tsp","Sugar"],[0.25,"tsp","Salt"],[1,"tbsp","Soy sauce"]],
+    steps:["Buy fish specifically intended for raw eating from a trusted supplier who can confirm appropriate parasite controls. Keep at 40°F / 4°C or colder. Raw seafood carries risk even after freezing. Pregnant people, children, older adults and anyone with weakened immunity should choose cooked fish.","Dissolve sugar and salt in vinegar. Fold through warm rice with a cutting motion. Fan until just lukewarm.","On a clean board with a sharp knife, cut eight broad slices across the grain, about 18 g each. Slice the rest a little thicker for sashimi and keep chilled.","With clean, lightly damp hands, shape eight loose 15 g rice ovals. Drape one slice over each, pressing just enough to hold. For a more fish-forward bite, reduce rice to 12 g. Serve immediately with sashimi and soy sauce."],
+    swap:"Use fully cooked chilled shrimp or salmon cooked to 145°F / 63°C.",store:"Prepare only what you will eat immediately. Discard leftover assembled raw fish pieces."
+  },
+  {
+    imageExt:"svg",id:"tempura-udon",name:"Tempura Udon Soup",origin:"Japan",cuisine:"Japanese",animal:"Shrimp",time:20,active:10,servings:2,
+    desc:"Chewy udon in a clear dashi broth with crisp shrimp tempura.",
+    items:[[4,"pieces","Frozen prepared shrimp tempura"],[400,"g","Frozen udon"],[750,"mL","Unsalted dashi"],[2,"tbsp","Soy sauce"],[2,"tbsp","Mirin"],[1,"","Scallion, thinly sliced"]],
+    steps:["Bake the tempura according to the package until crisp and cooked through.","Simmer dashi, soy sauce and mirin for 5 minutes. Taste and dilute if needed.","Cook udon separately according to the package. Drain and divide between warm bowls. Pour over broth, add scallions and rest the tempura across the rim just before eating."],
+    swap:"Use vegetable tempura and kombu broth for a meatless bowl.",store:"Chill broth and noodles separately. Reheat tempura in the oven."
+  },
+  {
+    imageExt:"svg",id:"shakshuka-hummus",name:"Shakshuka with Hummus",origin:"North African-inspired",cuisine:"North African",animal:"Eggs",time:30,active:12,servings:2,
+    desc:"Eggs poached in spiced tomato and pepper sauce over a cool swirl of hummus.",
+    items:[[1,"tbsp","Olive oil"],[1,"","Red bell pepper, diced"],[2,"cloves","Garlic, chopped"],[1,"tsp","Ground cumin"],[1,"tsp","Paprika"],[400,"g","Canned crushed tomatoes"],[4,"","Eggs"],[150,"g","Hummus"],[2,"","Pitas"]],
+    steps:["Soften pepper in olive oil over medium heat for 6 minutes. Stir in garlic, cumin and paprika for 30 seconds.","Stir in tomatoes and simmer until thick enough to hold four wells, about 10 minutes.","Crack an egg into each well. Cover and cook gently until whites and yolks are firm. Spread hummus across two plates, spoon eggs and sauce over it and serve with warm pita."],
+    swap:"Use roasted red peppers to shorten the sauté.",store:"Store sauce separately from hummus and cook fresh eggs when serving."
+  },
+  {
+    imageExt:"svg",id:"sundubu-jjigae",name:"Korean Soft Tofu Soup (Sundubu Jjigae)",origin:"Korea",cuisine:"Korean",animal:"Tofu",time:20,active:10,servings:2,
+    desc:"Silky tofu in a spicy kimchi broth with mushrooms and scallions.",
+    items:[[2,"tsp","Sesame oil"],[2,"cloves","Minced garlic"],[100,"g","Chopped kimchi"],[100,"g","Sliced mushrooms"],[2,"tsp","Gochugaru"],[450,"mL","Vegetable stock"],[350,"g","Extra soft Korean tofu"],[1,"tsp","Soy sauce"],[1,"","Sliced scallion"]],
+    steps:["Warm oil over medium heat. Cook kimchi and mushrooms for 4 minutes. Stir in garlic and gochugaru for 20 seconds.","Pour in stock and simmer for 6 minutes. Spoon in large chunks of tofu and simmer gently for another 5 minutes until hot throughout.","Taste before adding soy sauce as kimchi varies in saltiness. Finish with scallion."],
+    swap:"Use silken tofu and vegan kimchi for a vegetarian version.",store:"Refrigerate promptly and reheat gently to avoid breaking up the tofu."
+  },
+  {
     imageExt:"svg",id:"galbitang",name:"Galbitang (갈비탕)",origin:"Korea",cuisine:"Korean",animal:"Beef",time:150,active:25,servings:4,
     desc:"Clear beef short rib soup with sweet radish and scallions.",
     items:[[1.4,"kg","Bone-in beef short ribs"],[3,"L","Water"],[400,"g","Korean radish, thickly sliced"],[1,"","Onion, halved"],[6,"cloves","Garlic"],[1,"tbsp","Soup soy sauce"],[2,"","Scallions, sliced"]],
