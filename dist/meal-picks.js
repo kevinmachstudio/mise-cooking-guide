@@ -19,6 +19,7 @@ export const mealSources = {
 };
 
 export const mealVideos = {
+  "parmesan-garlic-potato-sticks": {id:"_CUVTs6x3J0",title:"Parmesan garlic potato sticks",short:true},
   "panda-orange-chicken": {id:"59cw5cYHeiU",title:"Orange chicken"},
   "jambalaya": {id:"W-lIeAcGkbg",title:"Jambalaya"},
   "dan-bing": {id:"mNmvvfhrZ70",title:"Dan bing",short:true},

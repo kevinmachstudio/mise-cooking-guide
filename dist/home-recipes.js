@@ -1,5 +1,12 @@
 export const homeRecipes = [
   {
+    id:"parmesan-garlic-potato-sticks",imageExt:"svg",name:"Parmesan Garlic Potato Sticks",origin:"Home kitchen",cuisine:"American",animal:"Vegetarian",time:50,active:15,servings:3,
+    desc:"Crisp oven-baked potato sticks tossed with garlic butter and finely grated Parmesan. A Mise variation to go with the saved Short.",
+    items:[[600,"g","Russet potatoes"],[1,"tbsp","Cornstarch"],[1.5,"tbsp","Neutral oil"],[0.25,"tsp","Salt"],[1,"tbsp","Unsalted butter"],[2,"cloves","Garlic, finely minced"],[30,"g","Finely grated Parmesan"],[1,"tbsp","Chopped parsley"]],
+    steps:["Heat the oven to 425°F / 220°C. Cut potatoes into even ¼-inch sticks. Rinse under cold water until clear, then dry thoroughly with a clean towel.","Toss with cornstarch, then oil and salt. Spread in a single layer on two sheet pans, leaving room between the sticks.","Bake 25–35 minutes until golden and tender, flipping the sticks and switching pans halfway through. Check thin pieces early.","Melt butter over low heat and cook the garlic for about 45 seconds, just until fragrant. Toss the hot sticks with garlic butter, sprinkle with Parmesan and parsley, and serve immediately."],
+    swap:"Use ½ teaspoon garlic powder in the melted butter instead of fresh garlic.",store:"Refrigerate within 2 hours. Reheat on a tray at 400°F / 205°C until hot and crisp."
+  },
+  {
     imageExt:"svg",id:"sashimi-nigiri",name:"Sashimi & Nigiri",origin:"Japan",cuisine:"Japanese",animal:"Fish",time:30,active:20,servings:2,
     desc:"Raw fish two ways. For nigiri, start with 15 g seasoned rice and 18 g fish per piece. Serve sashimi without rice.",
     items:[[240,"g","Chilled salmon or tuna prepared for raw consumption"],[120,"g","Freshly cooked Japanese short-grain rice"],[2,"tsp","Rice vinegar"],[1,"tsp","Sugar"],[0.25,"tsp","Salt"],[1,"tbsp","Soy sauce"]],
