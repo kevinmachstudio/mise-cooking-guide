@@ -14,6 +14,7 @@ export const savedRecipeVideos = {
 };
 
 export const savedRecipeReferences = [
+  ["Potato hack · Ahmad Noori’s YouTube Short","#nutrition/food-hacks/potato-hack"],
   ["Cookie inspiration · saweeeties photo gallery","https://x.com/saweeeties/status/2123472268101894282?s=12"],
   ["Be a middleman · saved article about reselling","https://x.com/moger2882/status/2123015863989043663?a=6HNyKoExD1SIip6bokc&s=46"]
 ];

@@ -809,6 +809,7 @@ dialog::backdrop { background:#171e18a8; backdrop-filter:blur(4px); }
 .sesame-videos li { margin:6px 0; }
 .sesame-videos a { color:#663921; text-decoration:underline; text-underline-offset:3px; }
 
+#potato-hack { scroll-margin-top:115px; }
 .recipe-video { margin-top:20px; }
 .recipe-video-frame { aspect-ratio:16/9; max-width:680px; min-height:200px; margin:12px 0; background:#201d19; border-radius:10px; overflow:hidden; }
 .recipe-video-frame.recipe-video-short { aspect-ratio:9/16; width:min(100%,320px); }

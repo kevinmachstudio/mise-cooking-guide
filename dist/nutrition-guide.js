@@ -82,8 +82,9 @@ function cardGrid(items) {
     (item.extra ? '<p class="health-card-tip">' + item.extra + '</p>' : '') + links(item.links) + '</article>').join("") + '</div>';
 }
 
-function foodHacks() {
-  return '<h2>Kitchen tricks worth trying</h2><p class="health-lead">Small changes to how you slice, cook, and serve everyday ingredients.</p>' + cardGrid(kitchenHacks);
+function foodHacks(clip) {
+  return '<h2>Kitchen tricks worth trying</h2><p class="health-lead">Small changes to how you slice, cook, and serve everyday ingredients.</p>' + cardGrid(kitchenHacks) +
+    (clip ? '<div id="potato-hack">' + clip + '</div>' : "");
 }
 
 function orderCard({restaurant,tip,items,builds,links:references}) {
@@ -125,9 +126,9 @@ function blueprint() {
     links([sources.blueprint,sources.calerie,["National Institute on Aging · CALERIE summary","https://www.nia.nih.gov/news/cutting-calories-may-slow-pace-aging-healthy-adults"]]) + '</aside>';
 }
 
-export function nutritionPage(section) {
+export function nutritionPage(section, clip = "") {
   const active = nutritionSections.find(item=>item.id === section)?.id ?? "basics";
-  const body = {basics:()=>'<h2>Habits you can use this week</h2>' + cardGrid(basics),"food-hacks":foodHacks,"protein-orders":orderingGuide,research,"blue-zones":blueZones,blueprint};
+  const body = {basics:()=>'<h2>Habits you can use this week</h2>' + cardGrid(basics),"food-hacks":()=>foodHacks(clip),"protein-orders":orderingGuide,research,"blue-zones":blueZones,blueprint};
   return '<section class="health-hero"><div class="wrap health-hero-inner"><div><h1>Nutrition &amp; longevity</h1><p>Research on healthy aging, food traditions from Okinawa and beyond, and habits you can use at home.</p></div><img src="assets/nutrition-guide.webp" alt="Sweet potatoes, greens, tofu, and grains in a Japanese-inspired meal" width="650" height="488"></div></section>' +
     '<section class="wrap page-body health-body"><nav class="pills health-nav" aria-label="Nutrition and longevity topics">' + nutritionSections.map(item=>'<a href="#nutrition' + (item.id === "basics" ? "" : "/" + item.id) + '"' + (item.id === active ? ' aria-current="page"' : '') + '>' + item.label + '</a>').join("") + '</nav><div id="health-topic" class="health-topic">' + body[active]() + '</div></section>';
 }

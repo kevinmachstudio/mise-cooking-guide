@@ -553,7 +553,12 @@ function showRecipe(r) {
   if (!recipeDialog.open) recipeDialog.showModal();
 }
 
+const potatoHack = {
+  id:"Ha_vxdJm3ls", short:true, title:"Potato hack that’s actually genius", note:"Ahmad Noori · @dr.vegann"
+};
+
 const entries = [
+  {title:potatoHack.title,kind:"Video",link:"#nutrition/food-hacks/potato-hack",desc:potatoHack.note,terms:"potatoes food hack YouTube Shorts"},
   ...nutritionSections.map(item=>({title:item.label,kind:"Guide",link:"#nutrition" + (item.id === "basics" ? "" : "/" + item.id),desc:item.description,terms:item.terms})),
   {title:"This Week", kind:"Planner", link:"#plan", desc:"Weekly meal calendar", terms:"schedule breakfast lunch dinner recipe ingredient match what can i cook"},
   {title:"Breakfast meals", kind:"Recipes", link:"#restaurants/breakfast", desc:"Breakfast recipes you can add to the meal planner", terms:"Japanese Korean English Vietnamese Filipino breakfast"},
@@ -653,7 +658,8 @@ function renderRoute(reset = false, requestedFocus = "") {
   if (route === "plan") {
     markup = plannerPage(icon);
   } else if (route === "nutrition") {
-    markup = nutritionPage(id);
+    markup = nutritionPage(id, id === "food-hacks" ? videoPanel(potatoHack,"Potato hack") : "");
+    if (id === "food-hacks" && sub === "potato-hack") target = "#potato-hack";
   } else if (route === "restaurants") {
     markup = restaurantPage(id,sub);
   } else if (route === "pantry" && id === "groceries") {
