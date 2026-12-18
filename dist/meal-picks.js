@@ -19,6 +19,7 @@ export const mealSources = {
 };
 
 export const mealVideos = {
+  "clear-stewed-beef-ribs": {id:"dBoCP6c7Tdo",title:"清炖牛肋条 · 大鹏教做菜",short:true},
   "salt-pepper-squid": {id:"d-HURxK8cso",title:"椒鹽中卷 · 詹姆士"},
   "taiwanese-lu-rou-fan": {id:"A5hH75aNWfY",title:"Lu Rou Fan · Derek Chen",short:true},
   "crispy-potatoes": {id:"mL5sI5lVukY",title:"One-pan crispy potatoes · Ahmad Noori",short:true},

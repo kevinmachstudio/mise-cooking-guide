@@ -1,5 +1,12 @@
 export const homeRecipes = [
   {
+    id:"clear-stewed-beef-ribs",image:"galbitang",imageExt:"svg",name:"清燉牛肋條 · Clear-Stewed Beef Rib Fingers",relatedCollection:"want-to-cook",origin:"China",cuisine:"Chinese",animal:"Beef",time:150,active:20,servings:4,
+    desc:"Boneless strips cut from between beef ribs simmer gently in ginger and scallion broth. This Mise variation skips blanching. Watch 大鹏教做菜 for the original 清炖牛肋条.",
+    items:[[800,"g","Beef rib fingers"],[1.5,"L","Water"],[20,"g","Fresh ginger, sliced"],[3,"","Scallions"],[1,"tsp","Salt, to taste"],[0.25,"tsp","Ground white pepper"]],
+    steps:["Trim thick patches of hard fat and cut the beef into 5 cm pieces. Separate the scallion whites and slice the greens.","Put the beef and cold water in a pot. Slowly bring to a bare simmer, skimming foam from the surface. Keep the broth.","Add ginger and scallion whites. Partially cover and simmer gently for 1½–2 hours, until a fork slides in easily. Add hot water as needed to keep the meat covered.","Remove the aromatics and skim excess fat. Season gradually with salt and white pepper. Ladle into bowls and scatter the scallion greens on top."],
+    swap:"Use boneless short ribs cut into similar pieces. Simmer longer if needed.",store:"Divide into shallow containers and refrigerate within 2 hours. Use within 3–4 days."
+  },
+  {
     id:"red-braised-daikon",imageExt:"svg",name:"紅燒白蘿蔔 · Red-Braised Daikon",relatedCollection:"want-to-cook",origin:"China",cuisine:"Chinese",animal:"Vegetables",time:40,active:10,servings:3,
     desc:"White radish simmered in ginger and soy until tender, with a glossy, lightly sweet glaze.",
     items:[[600,"g","Daikon radish"],[1,"tbsp","Neutral oil"],[10,"g","Sliced ginger"],[1,"tbsp","Light soy sauce"],[1,"tsp","Dark soy sauce"],[1,"tsp","Sugar"],[300,"ml","Water"],[1,"","Sliced scallion"]],
