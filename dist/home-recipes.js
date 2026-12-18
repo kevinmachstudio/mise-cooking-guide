@@ -1,5 +1,12 @@
 export const homeRecipes = [
   {
+    id:"crispy-potatoes",image:"parmesan-garlic-potato-sticks",imageExt:"svg",name:"Crispy Potatoes",origin:"Home cooking",cuisine:"American",animal:"Vegetables",time:30,active:15,servings:2,
+    desc:"One pan, no oven. This stovetop variation from Mise serves two. See Ahmad Noori’s Short for his method.",
+    items:[[450,"g","Yukon Gold potatoes"],[100,"ml","Water"],[1,"tbsp","Olive oil"],[0.5,"tsp","Salt"]],
+    steps:["Cut potatoes into ¾-inch cubes. Spread in a single layer in a wide skillet with the water and half the salt.","Cover and simmer for 8–10 minutes until fork-tender. Uncover and let all the water evaporate.","Add the oil and cook over medium-high heat for 10–12 minutes, turning every few minutes so the sides crisp up. Season with the remaining salt."],
+    swap:"Use baby potatoes cut into quarters.",store:"Refrigerate within 2 hours. Reheat in a skillet until hot and crisp."
+  },
+  {
     id:"stir-fried-chicken-breast",image:"panda-string-bean-chicken",name:"Stir-fried Chicken Breast",origin:"China",cuisine:"Chinese",animal:"Chicken",time:25,active:15,servings:2,
     desc:"清炒鸡胸肉 · A light stir-fry with tender chicken and crisp green beans. This is Mise’s variation. Watch the video for the original technique.",
     items:[[300,"g","Boneless skinless chicken breast"],[150,"g","Green beans, trimmed and halved"],[2,"tsp","Cornstarch"],[1,"tbsp","Water"],[2,"tsp","Light soy sauce"],[2,"tsp","Neutral oil"],[2,"cloves","Garlic, sliced"]],
