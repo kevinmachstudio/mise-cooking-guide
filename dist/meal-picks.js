@@ -19,6 +19,7 @@ export const mealSources = {
 };
 
 export const mealVideos = {
+  "stir-fried-chicken-breast": {id:"hq7gaGrbRx4",title:"Stir-fried Chicken Breast · 清炒鸡胸肉"},
   "parmesan-garlic-potato-sticks": {id:"_CUVTs6x3J0",title:"Parmesan garlic potato sticks",short:true},
   "panda-orange-chicken": {id:"59cw5cYHeiU",title:"Orange chicken"},
   "jambalaya": {id:"W-lIeAcGkbg",title:"Jambalaya"},

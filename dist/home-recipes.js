@@ -1,5 +1,12 @@
 export const homeRecipes = [
   {
+    id:"stir-fried-chicken-breast",image:"panda-string-bean-chicken",name:"Stir-fried Chicken Breast",origin:"China",cuisine:"Chinese",animal:"Chicken",time:25,active:15,servings:2,
+    desc:"清炒鸡胸肉 · A light stir-fry with tender chicken and crisp green beans. This is Mise’s variation. Watch the video for the original technique.",
+    items:[[300,"g","Boneless skinless chicken breast"],[150,"g","Green beans, trimmed and halved"],[2,"tsp","Cornstarch"],[1,"tbsp","Water"],[2,"tsp","Light soy sauce"],[2,"tsp","Neutral oil"],[2,"cloves","Garlic, sliced"]],
+    steps:["Thinly slice the chicken across the grain. Mix with water, cornstarch and half the soy sauce. Refrigerate for 10 minutes.","Boil the beans for 4–5 minutes until tender and drain well.","Heat the oil in a wide skillet over medium-high heat. Spread the chicken in one layer. Sear for a minute, then stir-fry for 2–3 minutes.","Add garlic, beans and remaining soy sauce. Toss until the thickest piece of chicken reaches 165°F (74°C)."],
+    swap:"Try broccoli florets in place of green beans.",store:"Refrigerate within 2 hours and eat within 3–4 days."
+  },
+  {
     id:"parmesan-garlic-potato-sticks",imageExt:"svg",name:"Parmesan Garlic Potato Sticks",origin:"Home kitchen",cuisine:"American",animal:"Vegetarian",time:50,active:15,servings:3,
     desc:"Crisp oven-baked potato sticks tossed with garlic butter and finely grated Parmesan. A Mise variation to go with the saved Short.",
     items:[[600,"g","Russet potatoes"],[1,"tbsp","Cornstarch"],[1.5,"tbsp","Neutral oil"],[0.25,"tsp","Salt"],[1,"tbsp","Unsalted butter"],[2,"cloves","Garlic, finely minced"],[30,"g","Finely grated Parmesan"],[1,"tbsp","Chopped parsley"]],
