@@ -1,5 +1,19 @@
 export const homeRecipes = [
   {
+    id:"red-braised-daikon",imageExt:"svg",name:"紅燒白蘿蔔 · Red-Braised Daikon",relatedCollection:"want-to-cook",origin:"China",cuisine:"Chinese",animal:"Vegetables",time:40,active:10,servings:3,
+    desc:"White radish simmered in ginger and soy until tender, with a glossy, lightly sweet glaze.",
+    items:[[600,"g","Daikon radish"],[1,"tbsp","Neutral oil"],[10,"g","Sliced ginger"],[1,"tbsp","Light soy sauce"],[1,"tsp","Dark soy sauce"],[1,"tsp","Sugar"],[300,"ml","Water"],[1,"","Sliced scallion"]],
+    steps:["Peel the daikon and cut into 2 cm chunks.","Warm the oil over medium heat. Fry the ginger for 30 seconds, then add the daikon and stir for 3 minutes.","Add both soy sauces, sugar and water. Bring to a boil, cover and simmer for 20–25 minutes until a chopstick slides through easily. Add a splash of water if the pan dries out.","Uncover and simmer for 5 minutes, turning the pieces until glossy. Scatter scallion over the top and serve with rice."],
+    swap:"Use unsalted mushroom stock instead of water for a deeper flavor.",store:"Refrigerate within 2 hours and use within 3–4 days."
+  },
+  {
+    id:"tt-beef-crepe",image:"braised-shank-beef-roll-pancake",name:"T&T-Style Beef Crepe · 牛肉捲餅",relatedCollection:"want-to-cook",origin:"Taiwan",cuisine:"Taiwanese",animal:"Beef",time:15,active:15,servings:2,
+    desc:"A quick home version inspired by T&T. Wrap deli-style braised beef in a flaky scallion pancake with cold cucumber and hoisin.",
+    items:[[2,"","Frozen scallion pancakes"],[150,"g","Ready-to-eat braised beef shank, thinly sliced"],[1,"","Persian cucumber"],[1,"","Scallion"],[1,"tbsp","Hoisin sauce"],[2,"tbsp","Cilantro leaves"]],
+    steps:["Cut cucumber and scallion into thin sticks. Pat the cucumber dry so the pancake stays crisp.","Pan-fry the pancakes from frozen according to the package instructions, one at a time. Keep them flexible enough to roll.","Spread half the hoisin on each warm pancake. Layer beef, cucumber, scallion and cilantro across the lower third.","Roll tightly while warm. Toast seam-side down for 30 seconds to seal, then slice diagonally."],
+    swap:"For homemade filling, search Mise for Braised Beef Shank Roll Pancake.",store:"Keep fillings chilled separately and assemble just before eating."
+  },
+  {
     id:"salt-pepper-squid",imageExt:"svg",name:"椒鹽中卷 · Salt and Pepper Squid",origin:"Taiwan",cuisine:"Taiwanese",animal:"Seafood",time:25,active:25,servings:2,
     desc:"Crisp squid tossed with garlic, scallions and white pepper. This is a Mise variation. Watch 詹姆士 for the original method.",
     items:[[300,"g","Cleaned squid tubes"],[60,"g","Sweet potato starch"],[250,"ml","Neutral frying oil"],[2,"cloves","Minced garlic"],[2,"","Sliced scallions"],[1,"","Sliced red chili"],[0.5,"tsp","Fine salt"],[0.5,"tsp","Ground white pepper"]],
