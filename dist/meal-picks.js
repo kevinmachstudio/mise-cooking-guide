@@ -19,6 +19,7 @@ export const mealSources = {
 };
 
 export const mealVideos = {
+  "salt-pepper-squid": {id:"d-HURxK8cso",title:"椒鹽中卷 · 詹姆士"},
   "taiwanese-lu-rou-fan": {id:"A5hH75aNWfY",title:"Lu Rou Fan · Derek Chen",short:true},
   "crispy-potatoes": {id:"mL5sI5lVukY",title:"One-pan crispy potatoes · Ahmad Noori",short:true},
   "stir-fried-chicken-breast": {id:"hq7gaGrbRx4",title:"Stir-fried Chicken Breast · 清炒鸡胸肉"},

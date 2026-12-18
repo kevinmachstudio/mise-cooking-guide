@@ -1,5 +1,12 @@
 export const homeRecipes = [
   {
+    id:"salt-pepper-squid",imageExt:"svg",name:"椒鹽中卷 · Salt and Pepper Squid",origin:"Taiwan",cuisine:"Taiwanese",animal:"Seafood",time:25,active:25,servings:2,
+    desc:"Crisp squid tossed with garlic, scallions and white pepper. This is a Mise variation. Watch 詹姆士 for the original method.",
+    items:[[300,"g","Cleaned squid tubes"],[60,"g","Sweet potato starch"],[250,"ml","Neutral frying oil"],[2,"cloves","Minced garlic"],[2,"","Sliced scallions"],[1,"","Sliced red chili"],[0.5,"tsp","Fine salt"],[0.5,"tsp","Ground white pepper"]],
+    steps:["Slice squid into 1 cm rings. Pat completely dry inside and out to reduce splattering. Mix the salt and white pepper separately.","Heat oil in a small deep saucepan to 350°F (175°C). Fill no more than one-third full. Coat the rings lightly in starch and shake off excess.","Fry in small batches until crisp and opaque throughout, about 1–2 minutes. Drain on a rack.","In a separate skillet, soften garlic, chili and scallions in a teaspoon of oil for 30 seconds. Turn off the heat, toss in the squid and season to taste with pepper salt. Serve immediately."],
+    swap:"Use cornstarch for a finer crust.",store:"Refrigerate leftovers within 2 hours. The crust is best fresh."
+  },
+  {
     id:"crispy-potatoes",image:"parmesan-garlic-potato-sticks",imageExt:"svg",name:"Crispy Potatoes",origin:"Home cooking",cuisine:"American",animal:"Vegetables",time:30,active:15,servings:2,
     desc:"One pan, no oven. This stovetop variation from Mise serves two. See Ahmad Noori’s Short for his method.",
     items:[[450,"g","Yukon Gold potatoes"],[100,"ml","Water"],[1,"tbsp","Olive oil"],[0.5,"tsp","Salt"]],
