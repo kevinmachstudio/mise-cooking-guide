@@ -842,3 +842,10 @@ dialog::backdrop { background:#171e18a8; backdrop-filter:blur(4px); }
 @media (max-width: 520px) {
   .ingredient-flat-lay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.cooking-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem; }
+.cooking-levels ol { padding-inline-start: 1.6rem; }
+.cooking-levels li { padding: .75rem .25rem; border-bottom: 1px solid currentColor; }
+.cooking-levels li a { font-weight: 650; }
+.cooking-levels li p { margin: .35rem 0 0; }
+.cooking-levels small { font-size: .75rem; }

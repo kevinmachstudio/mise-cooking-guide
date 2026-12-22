@@ -291,9 +291,44 @@ function refreshTried() {
   planner?.recommendations();
 }
 
+const cookingPaths = [
+  ["Chinese", [
+    ["Steamed egg", "#recipe/steamed-eggs-with-garlic-chives", "Set a smooth egg custard with gentle steam."],
+    ["Shrimp and egg", "https://thewoksoflife.com/shrimp-with-eggs/", "Time the shrimp and soft scrambled eggs in one pan."],
+    ["Mapo tofu", "#recipe/sichuan-mapo-tofu", "Build a spicy sauce and handle soft tofu gently."],
+    ["Lion’s head meatballs", "https://thewoksoflife.com/lions-head-meatballs/", "Shape tender meatballs and braise them."],
+    ["Cantonese steamed fish", "#recipe/cantonese-ginger-scallion-fish", "Judge when the fish is done and finish with hot oil."],
+    ["Sweet and sour chicken", "https://thewoksoflife.com/sweet-and-sour-chicken/", "Fry the chicken and toss it in sauce just before serving."]
+  ]],
+  ["Japanese", [
+    ["Teriyaki chicken", "#recipe/teriyaki-chicken", "Reduce a soy glaze until it coats the chicken."],
+    ["Oyakodon", "https://www.justonecookbook.com/oyakodon/", "Simmer chicken and set the egg gently in broth."],
+    ["Chicken katsu curry", "#recipe/chicken-katsu-curry", "Coordinate crispy breaded chicken, rice, and curry."]
+  ]],
+  ["Korean", [
+    ["Bibimbap", "https://www.maangchi.com/recipe/bibimbap", "Prepare and season the toppings before assembling the bowl."],
+    ["Kimchi jjigae", "https://www.maangchi.com/recipe/kimchi-jjigae", "Build a stew around the flavor of aged kimchi."],
+    ["Galbitang", "#recipe/galbitang", "Skim and simmer short ribs for a clear broth."]
+  ]]
+];
+
+function cookingLevels() {
+  return '<section class="wrap page-body cooking-levels">' + cookingPaths.map(([cuisine, steps]) =>
+    '<section><h2>' + cuisine + '</h2><ol>' + steps.map(([name, url, skill]) =>
+      '<li><a href="' + url + '">' + name + '</a>' +
+      (url.startsWith("https:") ? ' <small>External recipe</small>' : '') +
+      '<p>' + skill + '</p></li>'
+    ).join("") + '</ol></section>'
+  ).join("") + '</section>';
+}
+
 function restaurantPage(filter, region) {
-  const filters = [["all","All recipes"],["favorites","Favorites"],["want-to-cook","Want to Cook"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["meal-picks","Meal picks"],["culinary-class-wars","Culinary Class Wars"],["chicken-rice","Chicken & rice"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
+  const filters = [["all","All recipes"],["levels","Cooking levels"],["favorites","Favorites"],["want-to-cook","Want to Cook"],["breakfast","Breakfast"],["black-sesame","Black sesame"],["saved-recipes","Saved recipes"],["meal-picks","Meal picks"],["culinary-class-wars","Culinary Class Wars"],["chicken-rice","Chicken & rice"],["italian","Italian"],["fusion","Asian fusion"],["bay","Bay Area"],["dim-sum","Dim sum"],["china","Regional Chinese"],["chains","Chain favorites"],["prep","Meal prep"],["us","Elsewhere in the U.S."],["asia","Across Asia"]];
   const active = filters.some(([id]) => id === filter) ? filter : "all";
+  if (active === "levels") {
+    return sectionIntro("Recipes","Cooking levels","Choose a cuisine and cook through the recipes from easier to harder.", "book") +
+      '<div class="wrap pills"><a href="#restaurants">All recipes</a><a href="#restaurants/levels" aria-current="page">Cooking levels</a></div>' + cookingLevels();
+  }
   const activeRegion = Object.hasOwn(chineseRegions,region) ? region : "all";
   const favorites = favoriteIds();
   const showingFavorites = active === "favorites";
@@ -588,6 +623,7 @@ const entries = [
   {title:"Black sesame recipes", kind:"Recipes", link:"#restaurants/black-sesame", desc:"Black sesame recipes and seven saved videos", terms:"tang yuan cookies soup milk dessert youtube"},
   {title:"Saved recipes", kind:"Recipes", link:"#restaurants/saved-recipes", desc:"Recent recipe additions, cooking videos, and links", terms:"tempura beef cookies shrimp cheung fun oxtail pickles"},
   {title:"Favorites", kind:"Recipes", link:"#restaurants/favorites", desc:"Your saved recipes", terms:"bookmarks favorites saved marked"},
+  {title:"Cooking levels",kind:"Recipes",link:"#restaurants/levels",desc:"Chinese, Japanese, and Korean recipes from easier to harder",terms:"difficulty beginner cooking paths"},
   {title:"Want to Cook", kind:"Recipes", link:"#restaurants/want-to-cook", desc:"Recipes to try next", terms:"wishlist recipes to try"},
   {title:"Italian recipes", kind:"Recipes", link:"#restaurants/italian", desc:"Polenta, pasta, Tuscan soup, and more", terms:"italian regional cooking"},
   {title:"Asian fusion", kind:"Recipes", link:"#restaurants/fusion", desc:"Home adaptations from notable restaurants", terms:"fine dining nikkei bay area asian fusion"},
