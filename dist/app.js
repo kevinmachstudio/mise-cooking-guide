@@ -294,7 +294,7 @@ function refreshTried() {
 const cookingPaths = [
   ["Chinese", [
     ["Steamed egg", "#recipe/steamed-eggs-with-garlic-chives", "Set a smooth egg custard with gentle steam."],
-    ["Shrimp and egg", "https://thewoksoflife.com/shrimp-with-eggs/", "Time the shrimp and soft scrambled eggs in one pan."],
+    ["Shrimp and egg", "https://thewoksoflife.com/shrimp-egg-stir-fry/", "Time the shrimp and soft scrambled eggs in one pan."],
     ["Mapo tofu", "#recipe/sichuan-mapo-tofu", "Build a spicy sauce and handle soft tofu gently."],
     ["Lion’s head meatballs", "https://thewoksoflife.com/lions-head-meatballs/", "Shape tender meatballs and braise them."],
     ["Cantonese steamed fish", "#recipe/cantonese-ginger-scallion-fish", "Judge when the fish is done and finish with hot oil."],
