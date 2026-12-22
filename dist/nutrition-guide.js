@@ -24,8 +24,17 @@ const sources = {
   social:["Holt-Lunstad et al. · social relationships","https://pubmed.ncbi.nlm.nih.gov/20668659/"]
 };
 
+const detoxingFoods = [
+  { title: "Blueberries", text: "Add fresh or frozen blueberries to oatmeal or plain yogurt." },
+  { title: "Beets", text: "Roast and toss with lemon and olive oil, or slice into a salad." },
+  { title: "Grapes", text: "Serve chilled as a snack or halve them into a salad." },
+  { title: "Blackberries", text: "Stir into plain yogurt or mash onto toast." },
+  { title: "Pomegranates", text: "Scatter the arils over greens, grain bowls, or yogurt." }
+];
+
 export const nutritionSections = [
   {id:"basics",label:"Nutrition basics",description:"Practical nutrition and longevity habits",terms:"protein fiber sodium salt nutrition label fats healthy aging seafood whole grains"},
+  {id:"detoxing",label:"Detoxing",description:"Five fruits and vegetables with simple serving ideas",terms:"blueberries beets grapes blackberries pomegranates"},
   {id:"food-hacks",label:"Food hacks",description:"Seven ways to prep ingredients, with studies and recipes",terms:"grated garlic allicin broccoli mustard seed powder sulforaphane sun UV mushrooms vitamin D2 resistant starch chilled rice potatoes ground flaxseed omega ALA lycopene cooked tomatoes olive oil green tea lemon EGCG"},
   {id:"protein-orders",label:"Protein orders",description:"High-protein fast-food picks with calories and sodium",terms:"fast food takeout panda express california fish grill chipotle grilled teriyaki chicken tilapia quick ordering hacks macros"},
   {id:"research",label:"Research timeline",description:"Nutrition studies from 1997 to 2025",terms:"DASH PREDIMED fiber ultra processed CALERIE clinical trial cohort calorie restriction healthy aging"},
@@ -128,7 +137,7 @@ function blueprint() {
 
 export function nutritionPage(section, clip = "") {
   const active = nutritionSections.find(item=>item.id === section)?.id ?? "basics";
-  const body = {basics:()=>'<h2>Habits you can use this week</h2>' + cardGrid(basics),"food-hacks":()=>foodHacks(clip),"protein-orders":orderingGuide,research,"blue-zones":blueZones,blueprint};
+  const body = {detoxing:()=>'<h2>Detoxing</h2><p class="health-lead">Five whole foods to add to everyday meals.</p>' + cardGrid(detoxingFoods),basics:()=>'<h2>Habits you can use this week</h2>' + cardGrid(basics),"food-hacks":()=>foodHacks(clip),"protein-orders":orderingGuide,research,"blue-zones":blueZones,blueprint};
   return '<section class="health-hero"><div class="wrap health-hero-inner"><div><h1>Nutrition &amp; longevity</h1><p>Research on healthy aging, food traditions from Okinawa and beyond, and habits you can use at home.</p></div><img src="assets/nutrition-guide.webp" alt="Sweet potatoes, greens, tofu, and grains in a Japanese-inspired meal" width="650" height="488"></div></section>' +
     '<section class="wrap page-body health-body"><nav class="pills health-nav" aria-label="Nutrition and longevity topics">' + nutritionSections.map(item=>'<a href="#nutrition' + (item.id === "basics" ? "" : "/" + item.id) + '"' + (item.id === active ? ' aria-current="page"' : '') + '>' + item.label + '</a>').join("") + '</nav><div id="health-topic" class="health-topic">' + body[active]() + '</div></section>';
 }
