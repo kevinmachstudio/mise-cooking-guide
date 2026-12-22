@@ -817,3 +817,28 @@ dialog::backdrop { background:#171e18a8; backdrop-filter:blur(4px); }
 
 .culinary-clip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .culinary-clip-grid .recipe-video{margin:0}
+
+.ingredient-flat-lay {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  padding: clamp(.75rem, 3vw, 1.5rem);
+  list-style: none;
+  background: #f7f3eb;
+  color: #241e17;
+  border-radius: 12px;
+}
+.ingredient-flat-lay li { min-width: 0; text-align: center; }
+.ingredient-flat-lay .ingredient-main { grid-column: span 2; }
+.ingredient-flat-lay img {
+  width: 100%;
+  height: auto;
+  max-height: 160px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.ingredient-flat-lay span, .ingredient-flat-lay strong { display: block; }
+.ingredient-flat-lay strong { font-size: .875rem; color: #654936; }
+@media (max-width: 520px) {
+  .ingredient-flat-lay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

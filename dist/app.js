@@ -502,12 +502,35 @@ function mealRecipeLink(r) {
   return source ? '<p class="reference"><a href="' + source[1] + '">' + source[0] + '</a></p>' : "";
 }
 
+const fiveSpiceIngredientPhotos = new Map([
+  ["Boneless, skinless chicken breasts (about 680 g total)", "chicken"],
+  ["Chinese five-spice powder", "five-spice"],
+  ["Light soy sauce", "soy-sauce"],
+  ["Fish sauce", "fish-sauce"],
+  ["Honey or brown sugar", "brown-sugar"],
+  ["Garlic, minced", "garlic"],
+  ["Fresh ginger, grated or finely minced", "ginger"],
+  ["Neutral cooking oil (avocado, canola, or vegetable)", "oil"],
+  ["Freshly ground black pepper", "black-pepper"]
+]);
+
+function recipeIngredientList(recipe, scale) {
+  const flatLay = recipe.id === "five-spice-chicken-breast";
+  const items = recipeIngredients(recipe).map(([amount, unit, label]) => {
+    const photo = flatLay && fiveSpiceIngredientPhotos.get(label);
+    const image = photo ? '<img src="assets/ingredients/' + photo + '.webp" alt="" width="300" height="220">' : '';
+    const name = photo === "chicken" ? "Boneless, skinless chicken breasts" : label;
+    const quantity = measure(amount * scale, unit) + (photo === "chicken" ? " · about " + Math.round(680 * scale) + " g" : "");
+    return '<li' + (photo === "chicken" ? ' class="ingredient-main"' : '') + '>' + image +
+      '<span>' + name + '</span><strong>' + quantity + '</strong></li>';
+  });
+  return '<ul class="' + (flatLay ? "ingredient-flat-lay" : "measure-list") + '">' + items.join("") + '</ul>';
+}
+
 function recipeIngredientSection(r) {
   const scale = recipePortions / (r.servings ?? 1);
   const yieldNote = r.pieces ? '<p class="reference recipe-yield">Makes about ' + Math.round(r.pieces * scale) + ' pieces</p>' : '';
-  return '<div class="recipe-ingredients"><h3>Ingredients</h3><div class="count-control"><span>Servings</span>' + counter("recipe",recipePortions,recipePortionLimit,"servings") + '</div></div>' + yieldNote + '<ul class="measure-list">' +
-    recipeIngredients(r).map(([amount,unit,label]) => '<li><span>' + label + '</span><strong>' + measure(amount * scale,unit) + '</strong></li>').join("") +
-    '</ul>';
+  return '<div class="recipe-ingredients"><h3>Ingredients</h3><div class="count-control"><span>Servings</span>' + counter("recipe",recipePortions,recipePortionLimit,"servings") + '</div></div>' + yieldNote + recipeIngredientList(r, scale);
 }
 
 const savedNoteStatus = "Notes save automatically in this browser.";
