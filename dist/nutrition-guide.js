@@ -88,7 +88,7 @@ function links(items) {
 }
 function cardGrid(items) {
   return '<div class="health-cards">' + items.map(item=>'<article class="health-card"><h3>' + item.title + '</h3><p>' + item.text + '</p>' +
-    (item.extra ? '<p class="health-card-tip">' + item.extra + '</p>' : '') + links(item.links) + '</article>').join("") + '</div>';
+    (item.extra ? '<p class="health-card-tip">' + item.extra + '</p>' : '') + links(item.links ?? []) + '</article>').join("") + '</div>';
 }
 
 function foodHacks(clip) {
