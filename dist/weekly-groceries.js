@@ -27,10 +27,10 @@ const aisleRules = [
 ];
 const pantryWords = /\b(?:sauce|stock|broth|flakes|seeds|ground black pepper|ground white pepper|dried chile|juice|zest|oil|vinegar|starch|flour|paste|wine|sesame|salt|sugar|syrup|dried shrimp|dried mushrooms|coconut milk|fermented black beans|kombu)\b/;
 
-function groceryName(label) {
+function groceryName(label, includeWater) {
   const name = shoppingName(label);
   const plain = normalizeText(name);
-  if (/^(?:(?:cold|warm|hot|lukewarm|boiling|just boiled) )?water\b/.test(plain)) return null;
+  if (/^(?:(?:cold|warm|hot|lukewarm|boiling|just boiled) )?water\b/.test(plain)) return includeWater ? "Water" : null;
   return aliases.find(([,pattern])=>pattern.test(plain))?.[0] ?? name;
 }
 
@@ -40,7 +40,7 @@ function groceryUnit(amount, unit) {
   return [amount * factor,key];
 }
 
-export function groceryTotals(cooks, recipes, recipeIngredients) {
+export function groceryTotals(cooks, recipes, recipeIngredients, {includeWater = false} = {}) {
   const items = new Map();
   for (const cook of cooks) {
     const recipe = recipes.get(cook.id);
@@ -48,7 +48,7 @@ export function groceryTotals(cooks, recipes, recipeIngredients) {
     const portions = cook.servings / (recipe.servings ?? 1);
     const cuisine = cuisineForGroceries(recipe.cuisine);
     for (const [amount,unit,label] of recipeIngredients(recipe)) {
-      const name = groceryName(label);
+      const name = groceryName(label, includeWater);
       if (!name) continue;
       const key = normalizeText(name);
       const [quantity,unitKey] = groceryUnit(amount * portions,unit);

@@ -1,3 +1,4 @@
+import { buildHaul, haulPage, mountHaul } from "./haul.js";
 import { pronounce, stopReading } from "./pronunciation.js";
 import { reading, ingredientTerms } from "./cantonese.js";
 import { pantry, sauces, recipes, ingredients, days, macros } from "./food.js";
@@ -339,8 +340,8 @@ function restaurantPage(filter, region) {
   const [title,description] = {
     favorites:["Favorites","Your saved recipes."],
     "want-to-cook":["Want to Cook","Recipes to try next."],
-    breakfast:["Breakfast meals","Five pictured breakfasts from Japan, Korea, England, Vietnam, and the Philippines."],
-    "black-sesame":["Black sesame recipes","Make tang yuan, sesame milk, dessert soup, or black sesame cookies."],
+    breakfast:["Breakfast meals","Breakfasts from Japan, Korea, England, Vietnam, and the Philippines, plus black sesame oats."],
+    "black-sesame":["Black sesame recipes","Make tang yuan, sesame milk, dessert soup, cookies, or black sesame oats."],
     "saved-recipes":["Saved recipes","Recent recipe additions, cooking videos, and links."],
     "chicken-rice":["Chicken & rice","Compare Malaysian, Singaporean, Thai, and Vietnamese takes on chicken and rice."],
     "culinary-class-wars":["Culinary Class Wars","Cooking highlights from the official Netflix K-Content channel."],
@@ -507,7 +508,7 @@ function videoPanel(video,heading) {
 }
 
 function recipeSource(r) {
-  if (r.template) return '<div class="recipe-inspiration"><h3>Weekly templates</h3><p>This recipe is portioned for the high-protein meal templates. The estimates use typical ingredient values and a representative whey protein label where applicable.</p></div>';
+  if (r.template) return '<div class="recipe-inspiration"><h3>Weekly templates</h3><p>This recipe is portioned for the high-protein meal templates. Estimates use typical ingredient values. Check the labels on your own groceries.</p></div>';
   if (r.region) {
     const links = [r.reference, ...(r.photoCredit ?? [])];
     return '<div class="recipe-inspiration"><h3>' + chineseRegions[r.region] + '</h3><p>' + r.inspiration + ' This is a Mise home-kitchen adaptation.</p><div class="recipe-source-links">' + links.map(([label,url]) => '<a href="' + url + '">' + label + '</a>').join("") + '</div></div>';
@@ -604,6 +605,8 @@ const potatoHack = {
 };
 
 const entries = [
+  {title:"Asian grocery haul",kind:"Shopping list",link:"#haul",desc:"Three recipes for a 160 g protein day",terms:"160g protein meals breakfast lunch dinner grocery shopping list asian market ingredients"},
+  {title:"Weekly Asian grocery haul",kind:"Shopping list",link:"#haul/week",desc:"Seven days of recipes and groceries for one",terms:"160g 160 g protein 1120 high protein week 7 days meal prep shopping list ingredients"},
   {title:potatoHack.title,kind:"Video",link:"#nutrition/food-hacks/potato-hack",desc:potatoHack.note,terms:"potatoes food hack YouTube Shorts"},
   ...nutritionSections.map(item=>({title:item.label,kind:"Guide",link:"#nutrition" + (item.id === "basics" ? "" : "/" + item.id),desc:item.description,terms:item.terms})),
   {title:"This Week", kind:"Planner", link:"#plan", desc:"Weekly meal calendar", terms:"schedule breakfast lunch dinner recipe ingredient match what can i cook"},
@@ -664,7 +667,7 @@ searchResults.addEventListener("click", event => {
 
 function renderRoute(reset = false, requestedFocus = "") {
   const [section, id, sub] = location.hash.slice(1).split("/");
-  const route = ["plan","home","restaurants","pantry","sauces","lunches","meat","nutrition"].includes(section) ? section : "plan";
+  const route = ["plan","home","restaurants","pantry","sauces","lunches","meat","nutrition","haul"].includes(section) ? section : "plan";
   if (section === "recipe") {
     const r = byId(allRecipes,id);
     if (r) {
@@ -699,11 +702,15 @@ function renderRoute(reset = false, requestedFocus = "") {
     return;
   }
   let markup = "";
+  let haul;
   let animal;
   let active;
   let target;
   if (route === "plan") {
     markup = plannerPage(icon);
+  } else if (route === "haul") {
+    haul = buildHaul(id === "week" ? 7 : 1);
+    markup = haulPage(haul,{icon,dishPhoto,recipeRoute});
   } else if (route === "nutrition") {
     markup = nutritionPage(id, id === "food-hacks" ? videoPanel(potatoHack,"Potato hack") : "");
     if (id === "food-hacks" && sub === "potato-hack") target = "#potato-hack";
@@ -742,6 +749,12 @@ function renderRoute(reset = false, requestedFocus = "") {
   }
   view.innerHTML = markup;
   planner = route === "plan" ? mountPlanner(view.querySelector("#planner-page"), allRecipes, {icon, read, write, notice, recipeIngredients, recipeRoute, dishPhoto, duration, recipeContext, weekRecipes, numberLabel, measure, copyText, favoriteIds, triedIds}) : null;
+  if (haul) mountHaul(view.querySelector("#haul-page"),haul,{read,write,notice,measure,stopReading});
+  if (route === "plan" && id === "haul") {
+    planner.openTemplates("asian-haul");
+    currentRoute = "plan";
+    history.replaceState(null,"","#plan");
+  }
   if (route === "pantry" && id === "groceries") mountGroceryGuide(view.querySelector("#grocery-guide"),(sub ?? "").replaceAll("-"," "));
   if (route === "sauces") view.querySelector("#sauce-search").value = sauceQuery;
   if (animal) drawMeat(animal,active);
@@ -749,7 +762,7 @@ function renderRoute(reset = false, requestedFocus = "") {
     if (link.hash === "#" + route) link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
   });
-  document.title = ({"plan":"This Week — Mise","home":"Mise — The home cook’s field guide","restaurants":"Recipe library — Mise","pantry":"Pantry staples — Mise","sauces":"Sauce calculator — Mise","lunches":"5 Days of High-Protein Asian Lunches — Mise","meat":"Meat & cuts — Mise","nutrition":"Nutrition & longevity — Mise"})[route];
+  document.title = ({"plan":"This Week — Mise","haul":"Asian grocery haul — Mise","home":"Mise — The home cook’s field guide","restaurants":"Recipe library — Mise","pantry":"Pantry staples — Mise","sauces":"Sauce calculator — Mise","lunches":"5 Days of High-Protein Asian Lunches — Mise","meat":"Meat & cuts — Mise","nutrition":"Nutrition & longevity — Mise"})[route];
   if (route === "restaurants" && id === "breakfast") document.title = "Breakfast meals — Mise";
   if (route === "restaurants" && id === "black-sesame") document.title = "Black sesame recipes — Mise";
   if (route === "restaurants" && id === "saved-recipes") document.title = "Saved recipes — Mise";
@@ -765,6 +778,7 @@ function renderRoute(reset = false, requestedFocus = "") {
     const recipeLink = view.querySelector('a[href="' + recipeRoute(closedRecipe) + '"]');
     (recipeLink ?? view.querySelector('[href="#restaurants/favorites"][aria-current="page"]'))?.focus({preventScroll:true});
   }
+  if (haul && !viewChanged && !restoringRecipe) view.querySelector(".haul-range [aria-current]").focus({preventScroll:true});
   if (route === "nutrition" && !viewChanged && !restoringRecipe) view.querySelector('.health-nav a[aria-current="page"]')?.focus({preventScroll:true});
   if (reset && target) {
     const el = view.querySelector(target);

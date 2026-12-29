@@ -32,6 +32,14 @@ The Nutrition & Longevity guide links to primary studies and public-health guida
 
 In **Nutrition**, open **Food hacks** for seven ingredient prep techniques and **Protein orders** for example takeout builds and per-serving comparisons from published U.S. menus.
 
+## Asian grocery haul
+
+Open [one day](https://mise-cooking-guide.netlify.app/#haul) or [seven days](https://mise-cooking-guide.netlify.app/#haul/week) to shop for one person. The week repeats the three recipes daily. The list groups groceries by aisle or meal, includes the original quantities, and keeps a separate checklist for each period on this device. The dry rice estimate assumes about 2.6 times its weight after cooking. Use the cooked weight in the recipe.
+
+The planner offers the same menu under **Weekly templates**. Previewing the haul leaves the existing calendar intact. Only applying a template replaces the selected week.
+
+Keep the menu in `asianHaulDay()` in `dist/meal-templates.js`. Protein totals come from the ingredient weights and nutrient estimates before rounding. Run `node scripts/check-haul.mjs` to verify the servings, nutrition, shopping lists and planner template. The black sesame berry oats photo is a generated illustration.
+
 ## Ingredient names and audio
 
 Tap **Cantonese** or **Mandarin** beside an ingredient to hear its name. Tap again to stop. English quantities and preparation notes stay visible. Hong Kong Cantonese uses traditional characters and numbered Jyutping. Mandarin uses simplified characters and tone-marked Pinyin. Try searching the pantry for `冬菇`, `dung1 gu1`, `香菇` or `xiang gu`.

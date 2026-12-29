@@ -5,6 +5,7 @@ const components = {
   yogurt:["Plain nonfat Greek yogurt",59,10.2,3.6,0.4],
   whey:["Whey protein powder",393,79,8,6],
   oats:["Dry rolled oats",389,16.9,66.3,6.9],
+  blackSesame:["Toasted black sesame seeds",573,17.7,23.4,49.7],
   berries:["Mixed berries",50,0.7,12,0.3],
   maple:["Maple syrup",260,0,67,0],
   eggs:["Large eggs (without shells)",143,12.6,0.7,9.5],
@@ -42,6 +43,16 @@ function meal(details, quantities) {
 }
 
 export const templateRecipes = [
+  meal({
+    id:"black-sesame-berry-oats",name:"Black Sesame Berry Oats",cuisine:"Japanese-inspired",animal:"Dairy",time:10,
+    collection:"breakfast",relatedCollection:"black-sesame",origin:"Mise kitchen",
+    desc:"Toasted black sesame, tangy yogurt and berries over rolled oats. Grind the seeds just before mixing for a deeper, nuttier flavor.",
+    steps:["Set aside a pinch of sesame for topping. Grind the rest in a mortar or spice grinder until fine and fragrant.",
+      "Stir the oats into the yogurt. Mix a spoonful of the yogurt with the ground sesame and maple syrup, then swirl it through the bowl.",
+      "Let the oats soften for 5 minutes. For overnight oats, cover and refrigerate until morning. Finish with the berries and reserved sesame."],
+    swap:"Use fresh or frozen berries. If using frozen fruit, follow the package instructions for cooking and cooling before serving.",
+    store:"For a week of breakfasts, portion the oats and seeds into dry jars. Mix with yogurt the night before and keep chilled until serving."
+  }, [["yogurt",300],["oats",60],["berries",150],["blackSesame",30],["maple",10]]),
   meal({
     id:"protein-yogurt-oats",name:"Greek Yogurt, Oats & Berries",cuisine:"Meal prep",animal:"Dairy",time:10,active:10,
     desc:"Greek yogurt and whey stirred into oats with berries and maple.",
@@ -115,13 +126,23 @@ const mealDay = (index,[morning,evening,lunchSize,dinnerSize]) => ({
   dinner:{id:dinner[evening],servings:dinnerSize}
 });
 
+// The optional planner template and standalone shopping list share one menu.
+export function asianHaulDay() {
+  return {
+    breakfast:{id:"black-sesame-berry-oats",servings:1},
+    lunch:{id:"lemongrass-chicken",servings:1},
+    dinner:{id:"sesame-shrimp-edamame-bowl",servings:1}
+  };
+}
+
 export const weeklyTemplates = [
   {id:"high-protein-1700",name:"High protein · 1,600–1,800 kcal",protein:160,low:1600,high:1800,week:[
     [0,0,1,1],[1,0,1,1],[0,2,1,1],[1,0,1,1],[0,0,1,1],[1,2,1,1],[0,3,1,1]
   ].map((row,index)=>mealDay(index,row))},
   {id:"high-protein-1900",name:"High protein · 1,800–2,000 kcal",protein:160,low:1800,high:2000,week:[
     [0,0,1.25,1],[1,1,1,1],[0,2,1.25,1],[1,3,1.25,1],[0,0,1.25,1],[1,1,1,1],[0,3,1.25,1]
-  ].map((row,index)=>mealDay(index,row))}
+  ].map((row,index)=>mealDay(index,row))},
+  {id:"asian-haul",name:"Asian grocery haul · 160 g protein per day",protein:160,week:Array.from({length:7},asianHaulDay)}
 ];
 
 export function summarizeMeals(meals, recipesById) {

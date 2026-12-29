@@ -520,11 +520,12 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     }).join("");
   }
 
-  function openTemplates() {
+  function openTemplates(preselected) {
     showDialog("Weekly templates", `<p class="planner-dialog-context">Preview a week with at least 160 g of protein per day. Totals are estimates per person.</p>
       <form id="apply-week-template"><label class="template-select">Daily goal <select id="week-template" name="template">${weeklyTemplates.map(t=>'<option value="'+t.id+'">'+t.name+'</option>').join("")}</select></label>
       <ul id="template-days" class="template-days"></ul><p class="schedule-warning">Applying this template replaces the meals for ${range.formatRange(start,shiftDay(start,6))}. You can undo the change.</p>
       <button class="button dark" type="submit">Replace week with template</button></form>`);
+    if (preselected) dialog.querySelector("#week-template").value = preselected;
     renderTemplatePreview();
     dialog.querySelector("#week-template").focus();
   }
@@ -977,6 +978,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   renderMatches();
   return {
     favorites() { if (favoritesOnly) renderShelf(); },
+    openTemplates,
     recommendations:renderWeeklyPicks
   };
 }
