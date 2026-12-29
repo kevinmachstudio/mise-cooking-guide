@@ -8,7 +8,7 @@ const poultry = "165°F / 74°C";
 const ground = "160°F / 71°C";
 
 export const meats = [
-  {id:"beef", name:"Beef", color:"#9a4635", summary:"Marbling is useful for steaks. For a simmer or braise, look for connective tissue and give it time.", reference:beefRef,
+  {id:"beef", name:"Beef", summary:"Marbling is useful for steaks. For a simmer or braise, look for connective tissue and give it time.", reference:beefRef,
    outline:"M98 78 Q112 69 142 71 Q267 65 390 71 Q437 75 445 106 L449 139 L442 179 L449 212 L429 212 L411 164 L380 157 L373 175 L365 210 L345 210 L348 169 Q282 185 203 160 L188 164 L181 208 L160 208 L158 164 L142 155 L145 212 L125 212 L124 146 L110 121 L84 127 L60 119 L51 107 L57 93 L72 83 L73 66 L91 76 Z",
    accents:["M441 94 Q466 99 471 126 L468 151","M70 98 l5 0","M57 111 q12 5 23 1","M90 84 q13-14 4-24"],
    zones:[
@@ -34,7 +34,7 @@ export const meats = [
     ["flank","Flank steak","Sear or stir-fry","Look for a broad, even slab with a clearly visible grain.","Slice very thin across the grain before stir-frying, or grill whole and slice after resting.",whole,internal("beef-broccoli")],
     ["shank","Beef shank","Braise","Choose thick crosscuts with a central marrow bone.","Brown the slices and braise until the connective tissue softens.",whole,beefRef],
     ["","Ground beef","Skillet or grill","90/10 is handy for crumbles. 80/20 stays juicier in burgers.","Break into crumbles for a skillet, or shape patties gently and check the center.",ground,["Smash Burgers","https://www.seriouseats.com/ultra-smashed-cheeseburger-recipe"]]]},
-  {id:"pork", name:"Pork", color:"#a9544a", summary:"Use lean loin cuts for a fast meal. Pick the shoulder or belly when you have time to render fat and soften connective tissue.", reference:porkRef,
+  {id:"pork", name:"Pork", summary:"Use lean loin cuts for a fast meal. Pick the shoulder or belly when you have time to render fat and soften connective tissue.", reference:porkRef,
    outline:"M145 77 Q238 62 370 72 Q425 75 440 113 Q454 149 423 168 L428 211 L409 211 L390 171 L367 162 Q301 180 206 167 L186 167 L179 211 L159 211 L154 165 L132 152 Q106 147 91 134 L52 133 L46 103 L81 95 L106 74 L121 62 Z",
    accents:["M431 97 q38-21 38-2 q-1 17-16 12 q-10-7 0-14","M89 106 l5 0","M56 113 l2 8","M106 76 l16 10"],
    zones:[
@@ -52,7 +52,7 @@ export const meats = [
     ["belly","Pork belly","Braise or roast","Look for alternating layers of meat and fat.","Slow-cook to render the fat; finish hot for crisp edges.",whole,["Japanese Braised Pork Belly","https://www.justonecookbook.com/braised-pork-belly-kakuni/"]],
     ["ham","Fresh ham / leg","Roast","Check the label for raw, cured, or fully cooked.","Roast fresh ham with a thermometer and follow the label for cured ham.",whole,porkRef],
     ["","Ground pork","Stir-fry","Use a leaner blend for crumbles or a fattier blend for dumplings.","Brown in a hot skillet and break into small pieces.",ground,["Mapo Tofu","https://thewoksoflife.com/ma-po-tofu-real-deal/"]]]},
-  {id:"chicken", name:"Chicken", color:"#97613a", summary:"Breast is lean and quick. Thighs are forgiving. Choose bone-in pieces when you want more time for the skin to crisp.", reference:["USDA poultry guide","https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry"],
+  {id:"chicken", name:"Chicken", summary:"Breast is lean and quick. Thighs are forgiving. Choose bone-in pieces when you want more time for the skin to crisp.", reference:["USDA poultry guide","https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry"],
    outline:"M96 82 Q79 37 120 39 Q153 41 158 67 L201 102 Q250 76 317 95 Q366 106 391 104 L436 70 L427 103 L465 84 L444 120 L463 113 L423 146 Q414 183 365 188 L335 195 L342 218 L363 226 L328 226 L315 199 L293 195 L284 229 L310 236 L265 237 L270 192 Q220 184 181 167 Q141 151 123 110 L103 100 L82 91 Z",
    accents:["M114 59 l3 0","M107 43 q-5-16 6-15 q6 0 9 11 q4-16 12-10 q4 4 3 15","M151 103 q12 26 28 36"],
    zones:[
@@ -68,7 +68,7 @@ export const meats = [
     ["","Chicken feet","Braise","Look for cleaned feet with the outer skin removed.","Trim any claws and blanch first. Braise gently until the skin and connective tissue are tender.",poultry,internal("dim-sum-black-bean-chicken-feet")],
     ["","Ground chicken","Skillet","A blend with dark meat stays juicier than all breast.","Break it into fine crumbles for rice bowls or cook patties gently.",poultry,internal("soboro-don")],
     ["","Whole chicken","Roast","A compact bird with intact skin roasts evenly.","Pat dry and season. Check both breast and the innermost thigh without touching bone.",poultry,["Roast Chicken","https://www.recipetineats.com/roast-chicken/"]]]},
-  {id:"lamb", name:"Lamb", color:"#975a51", summary:"Rack and loin chops cook quickly. Shoulder and shank are better with time and moisture.", reference:lambRef,
+  {id:"lamb", name:"Lamb", summary:"Rack and loin chops cook quickly. Shoulder and shank are better with time and moisture.", reference:lambRef,
    outline:"M139 83 Q165 60 195 78 Q217 61 244 76 Q268 61 298 77 Q332 64 359 82 Q407 74 431 109 L443 137 L433 166 L429 211 L410 211 L402 171 L376 170 Q293 199 214 169 L182 170 L174 212 L153 212 L149 169 L135 149 L111 151 L73 141 L56 124 L60 107 L77 95 L89 76 L108 90 L123 69 Z",
    accents:["M431 110 q32-1 30 19 q-5 10-15 5","M81 114 l5 0","M95 94 q14-14 24-8"],
    zones:[
@@ -86,7 +86,7 @@ export const meats = [
     ["breast","Lamb breast","Slow-roast","Choose a flat slab with good layers of lean meat.","Roast slowly so the fat renders, then crisp at high heat.",whole,lambRef],
     ["shank","Lamb shank","Braise","Choose uniform pieces that fit snugly in your pot.","Brown first, then braise in stock until fork-tender.",whole,["Slow Cooked Lamb Shanks","https://www.recipetineats.com/slow-cooked-lamb-shanks-in-red-wine-sauce/"]],
     ["","Ground lamb","Skillet or grill","Choose a moderately fatty blend for juicy patties or kofta.","Shape gently and cook through, checking the center.",ground,lambRef]]},
-  {id:"seafood", name:"Seafood", color:"#56756c", summary:"Choose firm fish and keep it cold. Thickness matters more than weight when timing a fillet.", reference:["FDA guide to choosing seafood","https://www.fda.gov/consumers/consumer-updates/selecting-and-serving-fresh-and-frozen-seafood-safely"],
+  {id:"seafood", name:"Seafood", summary:"Choose firm fish and keep it cold. Thickness matters more than weight when timing a fillet.", reference:["FDA guide to choosing seafood","https://www.fda.gov/consumers/consumer-updates/selecting-and-serving-fresh-and-frozen-seafood-safely"],
    outline:"M52 136 Q86 100 133 90 Q191 65 249 79 Q270 57 314 53 L307 84 Q371 89 425 116 L477 80 Q462 113 470 134 Q462 156 477 189 L424 151 Q369 183 303 187 L322 214 L267 189 Q156 202 76 164 L54 151 L74 145 Z",
    accents:["M101 122 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0-6 0","M139 107 q27 34 5 61","M175 146 q50-1 62 20 q-28 6-62-20"],
    zones:[
