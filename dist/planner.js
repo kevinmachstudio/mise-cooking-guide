@@ -1,3 +1,4 @@
+import { reading, ingredientTerms } from "./cantonese.js";
 import { matchInventory, matchesText } from "./ingredient-match.js";
 import { estimatedNutrition, summarizeMeals, weeklyTemplates } from "./meal-templates.js";
 import { groceryTotals, grocerySignature, groceryQuantity, groceryChanges, groceryText, renderWeeklyGroceries } from "./weekly-groceries.js";
@@ -139,7 +140,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   const recipeIndex = new Map(recipes.map(recipe => [recipe.id,recipe]));
   const cookingOrder = [...recipes].sort((a,b) => a.time - b.time || a.name.localeCompare(b.name));
   const searchIndex = new Map(recipes.map(recipe => [recipe.id, [recipe.name, recipeContext(recipe), recipe.cuisine, recipe.animal,
-    ...recipeIngredients(recipe).map(([, ,name]) => name)].join(" ")]));
+    ...recipeIngredients(recipe).map(([, ,name]) => ingredientTerms(name))].join(" ")]));
   const findRecipes = query => cookingOrder.filter(recipe => matchesText(query,searchIndex.get(recipe.id)));
   const savedInventory = read("inventory", {});
   const slots = new Map();
@@ -211,7 +212,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       <details class="weekly-pick-shopping" data-shopping="${id}"${expanded.has(id) ? " open" : ""}>
         <summary>Ingredients &amp; where to shop</summary>
         <p>For ${recipe.servings ?? 1} ${(recipe.servings ?? 1) === 1 ? "serving" : "servings"}. Check your local store for stock.</p>
-        <ul>${items.map(item => `<li><strong>${item.name}</strong> <span>${groceryQuantity(item,measure)}</span>
+        <ul>${items.map(item => `<li><strong>${item.name}${reading(item.name)}</strong> <span>${groceryQuantity(item,measure)}</span>
           <small>${groceryStoreLinks(item).slice(0,2).map(([name,url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(" · ")}</small></li>`).join("")}</ul>
         <a href="#pantry/groceries">Open grocery guide</a>
       </details></li>`;
@@ -477,7 +478,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       ${changes.length ? '<ul class="swap-changes">' + changes.map(([a,b]) => {
         const action = !a ? "Add" : !b ? "Remove" : "Change";
         const quantity = a && b ? groceryQuantity(a,measure) + " to " + groceryQuantity(b,measure) : groceryQuantity(b ?? a,measure);
-        return '<li><span>' + action + ' ' + (b ?? a).name + '</span><strong>' + quantity + '</strong></li>';
+        return '<li><span>' + action + ' ' + (b ?? a).name + reading((b ?? a).name) + '</span><strong>' + quantity + '</strong></li>';
       }).join("") + '</ul>' : '<p>No ingredient quantities change for this week.</p>'}
       <button class="button dark" type="button" data-confirm-swap>Confirm swap</button></section>`;
     const heading = impact.querySelector("h3");
@@ -542,9 +543,9 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       return `<article class="match-card">
         <div class="match-card-header">${dishPhoto(recipe,true,"")}<div><a class="match-title" href="${recipeRoute(recipe)}">${recipe.name}</a><p>${have.length} of ${have.length + missing.length + check.length} on hand · ${duration(recipe.time)}</p></div><span class="match-percent${ready ? " ready" : ""}">${ready ? "Ready to cook" : score + "% match"}</span></div>
         <details${index === 0 ? " open" : ""}><summary>Ingredient breakdown</summary>
-          ${have.length ? `<p><strong>On hand</strong> ${have.join(", ")}</p>` : ""}
-          ${check.length ? `<p><strong>Check the type</strong> ${check.join(", ")}</p>` : ""}
-          ${missing.length ? `<p><strong>Still need</strong> ${missing.join(", ")}</p>` : ""}
+          ${have.length ? `<p><strong>On hand</strong> ${have.map(name => '<span class="match-label">' + name + reading(name) + '</span>').join("")}</p>` : ""}
+          ${check.length ? `<p><strong>Check the type</strong> ${check.map(name => '<span class="match-label">' + name + reading(name) + '</span>').join("")}</p>` : ""}
+          ${missing.length ? `<p><strong>Still need</strong> ${missing.map(name => '<span class="match-label">' + name + reading(name) + '</span>').join("")}</p>` : ""}
         </details>
         <button class="button light" type="button" data-plan-recipe="${recipe.id}">${icon("plus",15)} Add to calendar</button>
       </article>`;

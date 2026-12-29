@@ -1,7 +1,8 @@
+import { shoppingName } from "./cantonese.js";
 export function normalizeText(value) {
   return value.toLowerCase().normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[’']/g, "")
-    .replace(/[^a-z0-9]+/g," ").trim();
+    .replace(/[^a-z0-9\p{Script=Han}]+/gu," ").trim();
 }
 
 export function matchesText(query, content) {
@@ -219,7 +220,7 @@ export function matchInventory(text, recipes, recipeIngredients, assumeStaples =
     let total = 0;
     let explicit = 0;
     for (const [, ,label] of recipeIngredients(recipe)) {
-      const name = label.split(",")[0];
+      const name = shoppingName(label);
       const keys = ingredientKeys(name);
       if (keys.includes("water")) continue;
       const weight = keys.some(key => substantial.has(key)) ? 3 : 1;

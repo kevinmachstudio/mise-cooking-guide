@@ -1,3 +1,4 @@
+import { reading, ingredientTerms } from "./cantonese.js";
 import { matchesText, normalizeText } from "./ingredient-match.js";
 
 const markets = {
@@ -321,13 +322,13 @@ export function mountGroceryGuide(root, query) {
   function render() {
     const matches = groceryGuide.filter(item => (!cuisine.value || item.cuisines.includes(cuisine.value)) &&
       (!category.value || item.category === category.value) && (!store.value || item.shops.includes(store.value)) &&
-      matchesText(search.value,[item.name,...item.aliases,...item.cuisines,...item.shops,...item.shops.map(shop=>markets[shop][0])].join(" ")));
+      matchesText(search.value,[ingredientTerms(item.name),...item.aliases,...item.cuisines,...item.shops,...item.shops.map(shop=>markets[shop][0])].join(" ")));
     root.querySelector("#grocery-guide-count").textContent = matches.length + (matches.length === 1 ? " ingredient" : " ingredients");
     root.querySelector("#grocery-guide-results").innerHTML = matches.length ? categories.map(name => {
       const items = matches.filter(item=>item.category === name).sort((a,b)=>a.name.localeCompare(b.name));
       if (!items.length) return "";
       return '<section class="grocery-guide-category"><h2>' + name + '</h2><div class="grocery-guide-grid">' + items.map(item =>
-        '<article class="grocery-guide-card"><h3>' + item.name + '</h3><p class="grocery-guide-cuisines">' + item.cuisines.join(" · ") +
+        '<article class="grocery-guide-card"><h3>' + item.name + reading(item.name) + '</h3><p class="grocery-guide-cuisines">' + item.cuisines.join(" · ") +
         '</p><p>' + item.tip + '</p><div class="grocery-guide-stores" aria-label="Stores to check">' + item.shops.map(shop => {
           const [name,url] = markets[shop];
           return '<a href="' + url + '" target="_blank" rel="noopener">' + name + '</a>';

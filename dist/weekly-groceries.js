@@ -1,3 +1,4 @@
+import { reading, shoppingName } from "./cantonese.js";
 import { normalizeText } from "./ingredient-match.js";
 import { cuisineForGroceries, groceryStores } from "./grocery-guide.js";
 
@@ -27,7 +28,7 @@ const aisleRules = [
 const pantryWords = /\b(?:sauce|stock|broth|flakes|seeds|ground black pepper|ground white pepper|dried chile|juice|zest|oil|vinegar|starch|flour|paste|wine|sesame|salt|sugar|syrup|dried shrimp|dried mushrooms|coconut milk|fermented black beans|kombu)\b/;
 
 function groceryName(label) {
-  const name = label.split(",")[0];
+  const name = shoppingName(label);
   const plain = normalizeText(name);
   if (/^(?:(?:cold|warm|hot|lukewarm|boiling|just boiled) )?water\b/.test(plain)) return null;
   return aliases.find(([,pattern])=>pattern.test(plain))?.[0] ?? name;
@@ -102,7 +103,7 @@ export function renderWeeklyGroceries(items, checked, measure, grouping) {
   return items.length ? '<p data-weekly-progress aria-live="polite">' + completed + ' of ' + items.length + ' ingredients checked</p><div class="grocery-grid">' +
     groceryGroups(items,grouping).map(([group,list]) =>
       '<section class="grocery-group"><h3>' + group + '</h3>' + list.map(item=>
-        '<label class="grocery-item"><input type="checkbox" data-weekly-item="' + item.key + '"' + (checked[item.key] === grocerySignature(item) ? ' checked' : '') + '><span>' + item.name + '</span><strong>' +
+        '<label class="grocery-item"><input type="checkbox" data-weekly-item="' + item.key + '"' + (checked[item.key] === grocerySignature(item) ? ' checked' : '') + '><span>' + item.name + reading(item.name) + '</span><strong>' +
         groceryQuantity(item,measure) + '</strong><small>' + groceryStores(item).slice(0,2).join(" · ") + '</small>' +
         (group === shared ? '<small>' + item.cuisines.join(" · ") + '</small>' : '') + '</label>'
       ).join("") + '</section>'

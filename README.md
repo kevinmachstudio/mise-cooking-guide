@@ -24,13 +24,19 @@ Open **Groceries** on the weekly planner and group the list by **Store aisle** o
 
 Drag from anywhere in a filled meal cell to transfer it to a different day or meal slot. On a touchscreen, touch and hold the cell before dragging. A filled destination swaps the two meals. Drop on a day heading to keep the same meal time, or press **Move** to pick a slot.
 
-Each recipe has **Original**, **Restaurant-style**, and **Fitness** versions. The chosen version has its own measured quantities and directions and scales with the recipe's serving control. The calendar and groceries use Original quantities.
+Where available, switch between **Original**, **Restaurant-style**, and **Fitness** versions. The chosen version has its own measured quantities and directions and scales with the recipe's serving control. The calendar and groceries use Original quantities.
 
 Weekday calendar slots use the lunch plan until edited. Weekly templates preview and apply a full week of meals with daily estimated protein and calories. The sauce calculator filters by style and use, and the seafood directory links to five recipes or transferable methods per fish.
 
 The Nutrition & Longevity guide links to primary studies and public-health guidance. Its hero uses a generated editorial photo of a Japanese-inspired lunch with tofu, greens, sweet potato, and noodles.
 
 In **Nutrition**, open **Food hacks** for seven ingredient prep techniques and **Protein orders** for example takeout builds and per-serving comparisons from published U.S. menus.
+
+## Cantonese ingredients
+
+Ingredient lists keep the English instructions and show Hong Kong Cantonese names with Jyutping. Try searching for `冬菇`, `dung1 gu1`, or `dung gu`. Readings are stored locally in `dist/cantonese.js`. Some specialty ingredients use descriptive names. The first pass used ToJyutping with manual adjustments.
+
+When adding ingredients, include the traditional characters and one numbered syllable per character. Run `node scripts/check-cantonese.mjs` to check the recipe versions, sauces, pantry, grocery lists, fish and meat cuts before rebuilding the offline cache.
 
 ## Deploy
 

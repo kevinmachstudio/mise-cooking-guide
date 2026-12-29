@@ -1,3 +1,4 @@
+import { reading, ingredientTerms } from "./cantonese.js";
 import { pantry, sauces, recipes, ingredients, days, macros } from "./food.js";
 import { meats } from "./cuts.js";
 import { restaurants, restaurantRecipes } from "./restaurants.js";
@@ -8,21 +9,15 @@ import { templateRecipes, estimatedNutrition, estimatedVersionNutrition } from "
 import { fish, fishGroups } from "./fish.js";
 import { nutritionPage, nutritionSections } from "./nutrition-guide.js";
 import { favoriteRecipesKey, triedRecipesKey, mountKitchenData, recipeNoteKey } from "./kitchen-data.js";
-import { recipeVersion } from "./recipe-versions.js";
+import { recipeVersion, recipeVersions } from "./recipe-versions.js";
 import { groceryGuide, groceryGuidePage, mountGroceryGuide } from "./grocery-guide.js";
 import { italianRecipes } from "./italian-fusion.js";
-import { homeRecipes } from "./home-recipes.js";
-import { breakfastRecipes } from "./breakfast-recipes.js";
-import { blackSesameRecipes, blackSesameVideos } from "./black-sesame-recipes.js";
-import { nashvilleSandwich } from "./nashville-sandwich.js";
-import { asianCutRecipes } from "./asian-cut-recipes.js";
-import { savedRecipeAdditions, savedRecipeVideos, savedRecipeReferences } from "./saved-recipe-additions.js";
-
-import { regionalChickenRice, vietnameseFiveSpiceChicken } from "./regional-chicken-rice.js";
-
-import { mealGroups, mealPicks, mealSources, mealVideos } from "./meal-picks.js";
-
-import { culinaryClips, sweetPotatoFries } from "./culinary-clips.js";
+import { homeCollection, allRecipes, recipeIngredients } from "./recipe-catalog.js";
+import { blackSesameVideos } from "./black-sesame-recipes.js";
+import { savedRecipeVideos, savedRecipeReferences } from "./saved-recipe-additions.js";
+import { regionalChickenRice } from "./regional-chicken-rice.js";
+import { mealGroups, mealSources, mealVideos } from "./meal-picks.js";
+import { culinaryClips } from "./culinary-clips.js";
 
 const shapes = {
   mark:'<path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
@@ -66,8 +61,6 @@ const write = (key, value) => {
   try { localStorage.setItem("mise-" + key, JSON.stringify(value)); return true; } catch { return false; }
 };
 const byId = (items, id) => items.find(item => item.id === id);
-const homeCollection = [sweetPotatoFries, ...mealPicks, ...regionalChickenRice, vietnameseFiveSpiceChicken, ...savedRecipeAdditions, nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
-const allRecipes = [...restaurantRecipes, ...regionalRecipes, ...italianRecipes, ...homeCollection, ...recipes, ...templateRecipes];
 const favoriteIds = () => new Set(read(favoriteRecipesKey, []));
 const starterKey = "favorites-dec14-v1";
 if (!read(starterKey, false)) {
@@ -146,10 +139,10 @@ function pantryPage() {
   const visible = pantry.filter(p => pantryRegion === "All" || p.region === pantryRegion);
   const related = allRecipes.filter(r => r.cuisine.toLowerCase().startsWith(item.name.toLowerCase()));
   return sectionIntro("Pantry", "Pantry staples", "Browse " + pantryIndex.length + " ingredient entries across " + pantry.length + " cuisines, with uses and substitutions.", "jar") +
-    '<section class="wrap page-body"><div class="guide-navigation pills"><a href="#pantry" aria-current="page">Pantry staples</a><a href="#pantry/groceries">Grocery guide</a></div><div class="pantry-search"><label class="field-search">' + icon("search",19) + '<input id="pantry-search" type="search" autocomplete="off" placeholder="Try kombu, chile paste, or rice noodles" aria-label="Search pantry ingredients across all cuisines"></label><button class="button light" type="button" data-clear-pantry hidden>Clear</button></div><div id="pantry-matches" hidden><p id="pantry-search-count" aria-live="polite"></p><div id="pantry-results" class="pantry-result-grid"></div></div><div id="pantry-browse"><div class="pills" aria-label="Filter by region">' + regions.map(region => '<button data-region="' + region + '" aria-pressed="' + (pantryRegion === region) + '">' + region + '</button>').join("") + '</div><div class="pantry-layout"><aside class="cuisine-list" aria-label="Choose a cuisine">' +
+    '<section class="wrap page-body"><div class="guide-navigation pills"><a href="#pantry" aria-current="page">Pantry staples</a><a href="#pantry/groceries">Grocery guide</a></div><div class="pantry-search"><label class="field-search">' + icon("search",19) + '<input id="pantry-search" type="search" autocomplete="off" placeholder="Try shiitake, 冬菇, or dung1 gu1" aria-label="Search pantry ingredients across all cuisines"></label><button class="button light" type="button" data-clear-pantry hidden>Clear</button></div><div id="pantry-matches" hidden><p id="pantry-search-count" aria-live="polite"></p><div id="pantry-results" class="pantry-result-grid"></div></div><div id="pantry-browse"><div class="pills" aria-label="Filter by region">' + regions.map(region => '<button data-region="' + region + '" aria-pressed="' + (pantryRegion === region) + '">' + region + '</button>').join("") + '</div><div class="pantry-layout"><aside class="cuisine-list" aria-label="Choose a cuisine">' +
     visible.map(p => '<a href="#pantry/' + p.id + '" class="cuisine-choice" ' + (p.id === item.id ? 'aria-current="true"' : '') + '><span class="emblem" aria-hidden="true">' + p.emblem + '</span><span>' + p.name + '</span>' + icon("arrow",16) + '</a>').join("") +
     '</aside><article class="pantry-content"><header class="detail-banner ' + item.color + '"><span class="emblem" aria-hidden="true">' + item.emblem + '</span><div><h2>' + item.name + ' pantry</h2><p>' + item.summary + '</p></div></header><div class="staples">' +
-    item.staples.map(([name,desc,swap],i) => '<div class="staple" id="ingredient-' + i + '"><h3>' + name + '</h3><p>' + desc + '</p><p class="swap"><strong>Swap</strong> ' + swap + '</p></div>').join("") +
+    item.staples.map(([name,desc,swap],i) => '<div class="staple" id="ingredient-' + i + '"><h3>' + name + reading(name) + '</h3><p>' + desc + '</p><p class="swap"><strong>Swap</strong> ' + swap + '</p></div>').join("") +
     '</div><div class="related"><h3>Put it to work</h3><div>' + item.sauces.map(id => '<a class="text-link" href="#sauces/' + id + '">' + byId(sauces,id).name + icon("arrow-up",15) + '</a>').join("") +
     related.map(r => '<a class="text-link" href="' + recipeRoute(r) + '">' + r.name + icon("arrow-up",15) + '</a>').join("") + '</div></div></article></div></div></section>';
 }
@@ -165,10 +158,10 @@ function updatePantrySearch(input) {
     const title = normalizeText(item.name);
     const weight = title === query ? 4 : title.startsWith(query) ? 3 : matchesText(query,item.name) ? 2 : 1;
     return {item,weight};
-  }).filter(({item}) => matchesText(query,[item.name,item.desc,item.swap,item.cuisine,item.region].join(" ")))
+  }).filter(({item}) => matchesText(query,[ingredientTerms(item.name),item.desc,item.swap,item.cuisine,item.region].join(" ")))
     .sort((a,b) => b.weight - a.weight);
   view.querySelector("#pantry-search-count").textContent = results.length + (results.length === 1 ? " ingredient entry" : " ingredient entries") + " across all cuisines";
-  view.querySelector("#pantry-results").innerHTML = results.length ? results.map(({item}) => '<a class="pantry-result staple" href="' + item.link + '"><span class="mini">' + item.cuisine + '</span><h3>' + item.name + '</h3><p>' + item.desc + '</p><p class="swap"><strong>Swap</strong> ' + item.swap + '</p></a>').join("") : '<p class="empty">No ingredients match. Try a shorter name or a cuisine such as Korean.</p>';
+  view.querySelector("#pantry-results").innerHTML = results.length ? results.map(({item}) => '<a class="pantry-result staple" href="' + item.link + '"><span class="mini">' + item.cuisine + '</span><h3>' + item.name + reading(item.name) + '</h3><p>' + item.desc + '</p><p class="swap"><strong>Swap</strong> ' + item.swap + '</p></a>').join("") : '<p class="empty">No ingredients match. Try a shorter name or a cuisine such as Korean.</p>';
 }
 
 const fractions = new Map([[0.125,"⅛"],[0.25,"¼"],[0.375,"⅜"],[0.5,"½"],[0.625,"⅝"],[0.75,"¾"],[0.875,"⅞"]]);
@@ -205,10 +198,10 @@ const sauceUses = {Marinade:"Marinades",Dipping:"Dipping sauces","Stir-fry":"Sti
 function sauceCards(focus) {
   const visible = sauces.filter(s => (sauceFilter === "All" || s.use === sauceFilter) &&
     (sauceCuisine === "All" || (sauceCuisine === "Other" ? !/^(Chinese|Japanese|Taco-style)/.test(s.cuisine) : s.cuisine.startsWith(sauceCuisine))) &&
-    matchesText(sauceQuery,[s.name,s.cuisine,sauceUses[s.use],s.desc,...s.items.map(([name]) => name)].join(" ")));
+    matchesText(sauceQuery,[s.name,s.cuisine,sauceUses[s.use],s.desc,...s.items.map(([name]) => ingredientTerms(name))].join(" ")));
   const card = s =>
     '<article class="sauce-card ' + (focus === s.id ? "target" : "") + '" id="sauce-' + s.id + '"><div class="sauce-head ' + s.color + '"><span class="sauce-icon">' + icon("whisk",25) + '</span><div><div class="mini">' + s.cuisine + ' <b>·</b> ' + s.time + ' min</div><h2>' + s.name + '</h2></div></div><div class="sauce-body"><p>' + s.desc + '</p><div class="ratio"><strong>Ratio</strong> ' + s.ratio + '</div><ul class="measure-list">' +
-    s.items.map(([ingredient,base]) => '<li><span>' + ingredient + '</span><strong>' + measure(base * saucePortions / 2, "tsp") + '</strong></li>').join("") +
+    s.items.map(([ingredient,base]) => '<li><span>' + ingredient + reading(ingredient) + '</span><strong>' + measure(base * saucePortions / 2, "tsp") + '</strong></li>').join("") +
     '</ul><p class="method">' + s.method + '</p><p class="swap"><strong>Swap</strong> ' + s.swap + '</p>' + (s.recipe ? '<a class="text-link" href="#recipe/' + s.recipe + '">Try it on ' + byId(allRecipes,s.recipe).name + '</a>' : '') + '</div></article>';
   return '<p class="sauce-count" aria-live="polite">' + visible.length + (visible.length === 1 ? ' sauce' : ' sauces') + '</p>' +
     (visible.length ? Object.entries(sauceUses).map(([key,label]) => {
@@ -385,7 +378,7 @@ function groceryList() {
   return '<div class="list-intro"><div><h2>Your grocery list</h2><p>For ' + (portions * 5) + ' lunches. Meat and seafood weights are raw. For rice, buy about ' + numberLabel(Math.ceil((totals.get("rice") ?? 0) / 30) * 10) + ' g dry or use the cooked amount below.</p></div><button type="button" class="button light" data-print>' + icon("printer",18) + ' Print list</button></div><div class="grocery-grid" data-grocery-key="' + key + '">' +
     groups.map(group => '<section class="grocery-group"><h3>' + group + '</h3>' + [...totals].filter(([id]) => ingredients[id][2] === group).map(([id,n]) => {
       const [label,unit] = ingredients[id];
-      return '<label class="grocery-item"><input type="checkbox" data-grocery="' + id + '" ' + (checked.includes(id) ? "checked" : "") + '><span>' + label + '</span><strong>' + (["clove","chile","egg"].includes(unit) ? numberLabel(n) : measure(n,unit)) + '</strong></label>';
+      return '<label class="grocery-item"><input type="checkbox" data-grocery="' + id + '" ' + (checked.includes(id) ? "checked" : "") + '><span>' + label + reading(label) + '</span><strong>' + (["clove","chile","egg"].includes(unit) ? numberLabel(n) : measure(n,unit)) + '</strong></label>';
     }).join("") + '</section>').join("") + '</div>';
 }
 function prep() {
@@ -422,7 +415,7 @@ function externalRecipe([name, url]) {
 function fishDirectory(active) {
   return '<section id="fish-guide" class="fish-guide" aria-labelledby="fish-title"><div class="fish-intro"><h2 id="fish-title">Fish directory</h2><p>Compare ' + fish.length + ' kinds of fish. Each entry has buying tips, cooking methods, and five recipe links.</p></div>' +
     '<div class="fish-controls"><label class="field-search">' + icon("search",18) + '<input id="fish-search" type="search" placeholder="Try sablefish, halibut, or tuna" aria-label="Search types of fish" autocomplete="off"></label><label>Texture &amp; form <select id="fish-filter" aria-label="Filter fish by texture or form"><option value="">All fish</option>' + Object.entries(fishGroups).map(([key,label])=>'<option value="' + key + '">' + label + '</option>').join("") + '</select></label></div>' +
-    '<p id="fish-count" class="reference" aria-live="polite">' + fish.length + ' kinds of fish</p><div class="fish-grid">' + fish.map(item=>'<details class="fish-card" id="fish-' + item.id + '" data-fish="' + item.id + '"' + (active === item.id ? ' open' : '') + '><summary><strong>' + item.name + '</strong><small>' + fishGroups[item.group] + '</small></summary><div class="fish-detail"><p><strong>Choose</strong> ' + item.buy + '</p><p><strong>Cook</strong> ' + item.cook + '</p><h3>5 recipes to try</h3><p>Use this fish in the linked method and adjust for thickness.</p><ul>' + item.recipes.map(([title,url])=>'<li><a href="' + url + '">' + title + '</a></li>').join("") + '</ul></div></details>').join("") +
+    '<p id="fish-count" class="reference" aria-live="polite">' + fish.length + ' kinds of fish</p><div class="fish-grid">' + fish.map(item=>'<details class="fish-card" id="fish-' + item.id + '" data-fish="' + item.id + '"' + (active === item.id ? ' open' : '') + '><summary><strong>' + item.name + reading(item.name) + '</strong><small>' + fishGroups[item.group] + '</small></summary><div class="fish-detail"><p><strong>Choose</strong> ' + item.buy + '</p><p><strong>Cook</strong> ' + item.cook + '</p><h3>5 recipes to try</h3><p>Use this fish in the linked method and adjust for thickness.</p><ul>' + item.recipes.map(([title,url])=>'<li><a href="' + url + '">' + title + '</a></li>').join("") + '</ul></div></details>').join("") +
     '</div><p class="reference">Cook fish to 145°F / 63°C. For self-caught fish, check local advisories. <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov temperatures</a> · <a href="https://www.fda.gov/food/consumers/advice-about-eating-fish">FDA fish and mercury advice</a></p></section>';
 }
 
@@ -431,7 +424,7 @@ function updateFishSearch() {
   const group = view.querySelector("#fish-filter").value;
   let count = 0;
   for (const item of fish) {
-    const visible = (!group || item.group === group) && matchesText(query,[item.name,fishGroups[item.group],item.buy,item.cook].join(" "));
+    const visible = (!group || item.group === group) && matchesText(query,[ingredientTerms(item.name),fishGroups[item.group],item.buy,item.cook].join(" "));
     view.querySelector("#fish-" + item.id).hidden = !visible;
     if (visible) count++;
   }
@@ -444,7 +437,7 @@ function meatPage(animal, active, fishId) {
     '<section class="wrap page-body"><div class="pills species" aria-label="Choose a protein">' + meats.map(m => '<a href="#meat/' + m.id + '" ' + (animal === m ? 'aria-current="page"' : '') + '>' + m.name + '</a>').join("") +
     (animal.id === "seafood" ? '<a href="#meat/seafood/fish">Fish directory</a>' : '') + '</div><div class="meat-layout"><article class="map-panel"><div class="map-head"><h2>' + animal.name + ' cuts</h2><p>' + animal.summary + '</p></div><div class="animal-map"><canvas id="cut-map" width="1060" height="510" aria-hidden="true"></canvas></div><div class="map-legend">' +
     animal.zones.map(([region], index) => '<a href="' + cutRoute(animal,animal.cuts.find(c => c[0] === region)) + '" ' + (zone === region ? 'aria-current="true"' : '') + '><span>' + (index+1) + '</span>' + region + '</a>').join("") + '</div></article>' +
-    '<article class="cut-detail"><div class="eyebrow"><i></i> ' + (zone || animal.name).toUpperCase() + '</div><h2>' + name + '</h2>' + chip(method,"flame") +
+    '<article class="cut-detail"><div class="eyebrow"><i></i> ' + (zone || animal.name).toUpperCase() + '</div><h2>' + name + '</h2>' + reading(name) + chip(method,"flame") +
     '<div class="cut-facts"><div><h3>What to buy</h3><p>' + choose + '</p></div><div><h3>How to cook it</h3><p>' + prepare + '</p></div><div><h3>Safe minimum</h3><p>' + temp + '</p></div></div><div class="related"><h3>Try it in the kitchen</h3>' + externalRecipe(reference) + '</div></article></div>' +
     '<div class="all-cuts"><h2>Explore all ' + animal.name.toLowerCase() + ' cuts</h2><div class="pills">' + animal.cuts.map(cut => '<a href="' + cutRoute(animal,cut) + '" ' + (cut === active ? 'aria-current="true"' : '') + '>' + cut[1] + '</a>').join("") + '</div><p class="reference">Cut references and safety guidance · ' + externalRecipe(animal.reference) + ' · <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov</a></p></div>' + (animal.id === "seafood" ? fishDirectory(fishId) : '') + '</section>';
 }
@@ -494,12 +487,6 @@ function nutrition(estimate) {
   return '<div class="macro-grid" aria-label="Estimated macros per serving">' +
     [[kcal,"Calories"],[protein + " g","Protein"],[carbs + " g","Carbs"],[fat + " g","Fat"]].map(([value,label]) => '<div><strong>' + value + '</strong><span>' + label + '</span></div>').join("") +
     '</div><p class="reference">Estimates per serving from typical ingredient values. Brands and substitutions vary. <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a></p>';
-}
-
-function recipeIngredients(r) {
-  if (r.displayItems) return r.displayItems;
-  if (r.servings) return r.items;
-  return r.items.map(([id,amount]) => [amount,ingredients[id][1],ingredients[id][0]]);
 }
 
 function recipeVideo(r) {
@@ -557,7 +544,7 @@ function recipeIngredientList(recipe, scale) {
     const name = photo === "chicken" ? "Boneless, skinless chicken breasts" : label;
     const quantity = measure(amount * scale, unit) + (photo === "chicken" ? " · about " + Math.round(680 * scale) + " g" : "");
     return '<li' + (photo === "chicken" ? ' class="ingredient-main"' : '') + '>' + image +
-      '<span>' + name + '</span><strong>' + quantity + '</strong></li>';
+      '<span>' + name + reading(label) + '</span><strong>' + quantity + '</strong></li>';
   });
   return '<ul class="' + (flatLay ? "ingredient-flat-lay" : "measure-list") + '">' + items.join("") + '</ul>';
 }
@@ -565,7 +552,7 @@ function recipeIngredientList(recipe, scale) {
 function recipeIngredientSection(r) {
   const scale = recipePortions / (r.servings ?? 1);
   const yieldNote = r.pieces ? '<p class="reference recipe-yield">Makes about ' + Math.round(r.pieces * scale) + ' pieces</p>' : '';
-  return '<div class="recipe-ingredients"><h3>Ingredients</h3><div class="count-control"><span>Servings</span>' + counter("recipe",recipePortions,recipePortionLimit,"servings") + '</div></div>' + yieldNote + recipeIngredientList(r, scale);
+  return '<div class="recipe-ingredients"><h3>Ingredients</h3><div class="count-control"><span>Servings</span>' + counter("recipe",recipePortions,recipePortionLimit,"servings") + '</div></div><p class="canto-guide">Cantonese · Numbers in Jyutping show tones.</p>' + yieldNote + recipeIngredientList(r, scale);
 }
 
 const savedNoteStatus = "Notes save automatically in this browser.";
@@ -596,7 +583,7 @@ function showRecipe(r) {
   displayedVersion = "original";
   displayedRecipe = r;
   const versionOptions = [["original","Original"],["restaurant","Restaurant-style"],["fitness","Fitness"]];
-  const versions = versionOptions.map(([value,label]) => '<button type="button" data-recipe-version="' + value + '" aria-pressed="' + (value === displayedVersion) + '" aria-controls="recipe-cooking">' + label + '</button>').join("");
+  const versions = versionOptions.filter((option, index) => index === 0 || recipeVersions[r.id]?.[index - 1]).map(([value,label]) => '<button type="button" data-recipe-version="' + value + '" aria-pressed="' + (value === displayedVersion) + '" aria-controls="recipe-cooking">' + label + '</button>').join("");
   recipeDialog.innerHTML = '<div class="recipe-cover">' + dishPhoto(r,false) + '<button class="icon-button" type="button" data-close aria-label="Close recipe">' + icon("x") + '</button></div><div class="recipe-content"><div class="eyebrow"><i></i> ' + byline.toUpperCase() + '</div><h2 id="recipe-title">' + r.name + '</h2><div class="recipe-toolbar"><div class="recipe-version-picker" role="group" aria-label="Recipe version">' + versions +
     '</div><div class="recipe-personal-actions">' + favoriteButton(r,favoriteIds().has(r.id)) +
     '<button class="button light recipe-tried" type="button" data-tried-recipe="' + r.id + '" aria-pressed="' + triedIds().has(r.id) + '">' + icon("check",16) + ' Tried it</button>' +
@@ -628,12 +615,12 @@ const entries = [
   {title:"Italian recipes", kind:"Recipes", link:"#restaurants/italian", desc:"Polenta, pasta, Tuscan soup, and more", terms:"italian regional cooking"},
   {title:"Asian fusion", kind:"Recipes", link:"#restaurants/fusion", desc:"Home adaptations from notable restaurants", terms:"fine dining nikkei bay area asian fusion"},
   {title:"Grocery guide", kind:"Guide", link:"#pantry/groceries", desc:"Vegetables, meats, seafood, and where to shop", terms:"shopping markets grocery stores where to buy"},
-  ...recipes.map(r => ({title:r.name, kind:"Recipe", link:recipeRoute(r), desc:r.cuisine + " · " + r.time + " min · " + macros(r)[0] + " g protein", terms:r.items.map(([id]) => ingredients[id][0]).join(" ")})),
-  ...templateRecipes.map(r => ({title:r.name,kind:"Recipe",link:recipeRoute(r),desc:"Weekly templates · " + Math.round(r.nutrition[0]) + " g protein",terms:[r.cuisine,r.animal,...r.items.map(([, ,label])=>label)].join(" ")})),
-  ...restaurantRecipes.map(r => ({title:r.name, kind:"Recipe", link:recipeRoute(r), desc:restaurants[r.restaurant].name + " · " + restaurants[r.restaurant].place + " · " + duration(r.time), terms:[r.inspiration,r.cuisine,r.animal,r.dimSum ? "dim sum yum cha" : "",r.collection === "fusion" ? "asian fusion" : "",...recipeIngredients(r).map(([, ,label]) => label)].join(" ")})),
-  ...regionalRecipes.map(r => ({title:r.name, kind:"Recipe", link:recipeRoute(r), desc:r.origin + " · " + duration(r.time), terms:[r.inspiration,r.cuisine,r.animal,"regional Chinese",chineseRegions[r.region],r.dimSum ? "dim sum yum cha" : "",...recipeIngredients(r).map(([, ,label]) => label)].join(" ")})),
-  ...[...italianRecipes,...homeCollection].map(r => ({title:r.name,kind:"Recipe",link:recipeRoute(r),desc:r.origin + " · " + duration(r.time),terms:[r.desc,r.cuisine,r.animal,r.collection,r.dimSum ? "dim sum yum cha" : "",...r.items.map(([, ,label]) => label)].join(" ")})),
-  ...sauces.map(s => ({title:s.name, kind:"Sauce", link:"#sauces/" + s.id, desc:s.cuisine + " · " + sauceUses[s.use] + " · " + s.time + " min", terms:s.items.map(([name]) => name).join(" ") + " " + s.use})),
+  ...recipes.map(r => ({title:r.name, kind:"Recipe", link:recipeRoute(r), desc:r.cuisine + " · " + r.time + " min · " + macros(r)[0] + " g protein", terms:r.items.map(([id]) => ingredientTerms(ingredients[id][0])).join(" ")})),
+  ...templateRecipes.map(r => ({title:r.name,kind:"Recipe",link:recipeRoute(r),desc:"Weekly templates · " + Math.round(r.nutrition[0]) + " g protein",terms:[r.cuisine,r.animal,...r.items.map(([, ,label])=>ingredientTerms(label))].join(" ")})),
+  ...restaurantRecipes.map(r => ({title:r.name, kind:"Recipe", link:recipeRoute(r), desc:restaurants[r.restaurant].name + " · " + restaurants[r.restaurant].place + " · " + duration(r.time), terms:[r.inspiration,r.cuisine,r.animal,r.dimSum ? "dim sum yum cha" : "",r.collection === "fusion" ? "asian fusion" : "",...recipeIngredients(r).map(([, ,label]) => ingredientTerms(label))].join(" ")})),
+  ...regionalRecipes.map(r => ({title:r.name, kind:"Recipe", link:recipeRoute(r), desc:r.origin + " · " + duration(r.time), terms:[r.inspiration,r.cuisine,r.animal,"regional Chinese",chineseRegions[r.region],r.dimSum ? "dim sum yum cha" : "",...recipeIngredients(r).map(([, ,label]) => ingredientTerms(label))].join(" ")})),
+  ...[...italianRecipes,...homeCollection].map(r => ({title:r.name,kind:"Recipe",link:recipeRoute(r),desc:r.origin + " · " + duration(r.time),terms:[r.desc,r.cuisine,r.animal,r.collection,r.dimSum ? "dim sum yum cha" : "",...r.items.map(([, ,label]) => ingredientTerms(label))].join(" ")})),
+  ...sauces.map(s => ({title:s.name, kind:"Sauce", link:"#sauces/" + s.id, desc:s.cuisine + " · " + sauceUses[s.use] + " · " + s.time + " min", terms:s.items.map(([name]) => ingredientTerms(name)).join(" ") + " " + s.use})),
   ...pantryIndex.map(({name,desc,swap,cuisine,link}) => ({title:name,kind:"Pantry",link,desc:cuisine + " pantry · " + desc,terms:swap})),
   ...groceryGuide.map(item => ({title:item.name,kind:"Grocery",link:"#pantry/groceries/" + normalizeText(item.name).replaceAll(" ","-"),desc:item.category + " · " + item.tip,terms:item.aliases.join(" ")})),
   ...meats.flatMap(m => m.cuts.map(c => ({title:c[1], kind:"Meat cut", link:cutRoute(m,c), desc:m.name + " · " + c[2], terms:c.slice(3,5).join(" ")}))),
@@ -644,7 +631,7 @@ function search() {
   const tokens = query.split(" ").filter(Boolean);
   const results = tokens.length ? entries.map(item => {
     const title = normalizeText(item.title);
-    const searchable = normalizeText([item.title,item.kind,item.desc,item.terms].join(" "));
+    const searchable = normalizeText([ingredientTerms(item.title),item.kind,item.desc,item.terms].join(" "));
     const score = tokens.every(token => searchable.includes(token)) ? (title === query ? 9 : title.startsWith(query) ? 6 : title.includes(query) ? 3 : 1) : 0;
     return {item,score};
   }).filter(result => result.score).sort((a,b) => b.score-a.score).map(result => result.item) : ["Seolleongtang","Pork & Shrimp Siu Mai","Teriyaki glaze","Flank steak"].map(title => entries.find(e => e.title === title));
