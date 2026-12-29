@@ -212,7 +212,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       <details class="weekly-pick-shopping" data-shopping="${id}"${expanded.has(id) ? " open" : ""}>
         <summary>Ingredients &amp; where to shop</summary>
         <p>For ${recipe.servings ?? 1} ${(recipe.servings ?? 1) === 1 ? "serving" : "servings"}. Check your local store for stock.</p>
-        <ul>${items.map(item => `<li><strong>${item.name}${reading(item.name)}</strong> <span>${groceryQuantity(item,measure)}</span>
+        <ul>${items.map(item => `<li><strong>${item.name}</strong> <span>${groceryQuantity(item,measure)}</span>${reading(item.name)}
           <small>${groceryStoreLinks(item).slice(0,2).map(([name,url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(" · ")}</small></li>`).join("")}</ul>
         <a href="#pantry/groceries">Open grocery guide</a>
       </details></li>`;
@@ -478,7 +478,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       ${changes.length ? '<ul class="swap-changes">' + changes.map(([a,b]) => {
         const action = !a ? "Add" : !b ? "Remove" : "Change";
         const quantity = a && b ? groceryQuantity(a,measure) + " to " + groceryQuantity(b,measure) : groceryQuantity(b ?? a,measure);
-        return '<li><span>' + action + ' ' + (b ?? a).name + reading((b ?? a).name) + '</span><strong>' + quantity + '</strong></li>';
+        return '<li><span>' + action + ' ' + (b ?? a).name + '</span><strong>' + quantity + '</strong>' + reading((b ?? a).name) + '</li>';
       }).join("") + '</ul>' : '<p>No ingredient quantities change for this week.</p>'}
       <button class="button dark" type="button" data-confirm-swap>Confirm swap</button></section>`;
     const heading = impact.querySelector("h3");

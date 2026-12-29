@@ -811,7 +811,7 @@ dialog::backdrop { background:#171e18a8; backdrop-filter:blur(4px); }
 
 #potato-hack { scroll-margin-top:115px; }
 .recipe-video { margin-top:20px; }
-.recipe-video-frame { aspect-ratio:16/9; max-width:680px; min-height:200px; margin:12px 0; background:#201d19; border-radius:10px; overflow:hidden; }
+.recipe-video-frame { aspect-ratio:16/9; width:100%; max-width:680px; margin:12px 0; background:#201d19; border-radius:10px; overflow:hidden; }
 .recipe-video-frame.recipe-video-short { aspect-ratio:9/16; width:min(100%,320px); }
 .recipe-video-frame iframe { display:block; width:100%; height:100%; border:0; }
 
@@ -820,9 +820,9 @@ dialog::backdrop { background:#171e18a8; backdrop-filter:blur(4px); }
 
 .ingredient-flat-lay {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem 1rem;
-  padding: clamp(.75rem, 3vw, 1.5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 8px;
+  padding: 10px;
   list-style: none;
   background: #f7f3eb;
   color: #241e17;
@@ -839,9 +839,6 @@ dialog::backdrop { background:#171e18a8; backdrop-filter:blur(4px); }
 }
 .ingredient-flat-lay span, .ingredient-flat-lay strong { display: block; }
 .ingredient-flat-lay strong { font-size: .875rem; color: #654936; }
-@media (max-width: 520px) {
-  .ingredient-flat-lay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 .cooking-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem; }
 .cooking-levels ol { padding-inline-start: 1.6rem; }
@@ -850,24 +847,77 @@ dialog::backdrop { background:#171e18a8; backdrop-filter:blur(4px); }
 .cooking-levels li p { margin: .35rem 0 0; }
 .cooking-levels small { font-size: .75rem; }
 
-/* Ingredient readings stay with the name, independent of the scaled amount. */
-.canto {
-  display:block;
-  margin-top:2px;
-  font:400 13px/1.55 var(--sans);
-  color:var(--muted);
+/* Keep quantities aligned independently of the bilingual pronunciation buttons. */
+.measure-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 10px; padding:11px 0; }
+.measure-list li > span:first-child { font-size:14px; font-weight:600; }
+.measure-list li > span,.grocery-item > span { min-width:0; overflow-wrap:anywhere; }
+.measure-list li > strong { color:#4b5e40; }
+.canto-guide { margin:6px 0 3px; font-size:13px; color:var(--muted); }
+.match-label { display:block; margin-top:5px; }
+.pronunciations,.ingredient-flat-lay .pronunciations {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-column:1/-1;
+  gap:6px;
+  width:100%;
+  min-width:0;
+}
+.listen {
+  --voice-color:#3d5e41;
+  --voice-tint:#eff3e9;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  min-width:0;
+  padding:8px 10px;
+  text-align:left;
+  color:var(--ink);
+  background:var(--voice-tint);
+  border:1px solid transparent;
+  border-radius:9px;
+  font:400 13px/1.35 var(--sans);
   letter-spacing:normal;
   text-transform:none;
   overflow-wrap:anywhere;
+  touch-action:manipulation;
 }
-.canto b {
-  font:500 15px/1.5 "PingFang HK","Noto Sans CJK HK",sans-serif;
-  color:#364e39;
-  margin-right:.35em;
+.listen.mandarin { --voice-color:#834826; --voice-tint:#fbefe4; }
+.listen .voice-label {
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px;
+  color:var(--voice-color);
+  font-size:12px;
+  font-weight:650;
 }
-.canto i { font-style:normal; }
-.ingredient-flat-lay .canto b { display:block; margin:0; }
-.measure-list li > span,.grocery-item > span { min-width:0; overflow-wrap:anywhere; }
-.cut-detail > .canto { margin-bottom:12px; }
-.match-label { display:block; margin-top:5px; }
-.canto-guide { margin:5px 0 10px; font-size:12px; color:var(--muted); }
+.voice-label svg {
+  fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+}
+.listen b { font:500 16px/1.4 "PingFang HK","Noto Sans CJK HK",sans-serif; }
+.listen.mandarin b { font-family:"PingFang SC","Noto Sans CJK SC",sans-serif; }
+.listen i { font-style:normal; color:#474d42; }
+.listen:focus-visible { outline:2px solid var(--voice-color); outline-offset:1px; }
+@media (hover:hover) { .listen:hover { border-color:var(--voice-color); } }
+.listen[aria-pressed=true] { background:var(--voice-color); color:white; }
+.listen[aria-pressed=true] :is(.voice-label,i) { color:inherit; }
+.listen[aria-busy=true] svg { opacity:.55; }
+.listen-error { grid-column:1/-1; font:500 13px/1.4 var(--sans); color:#943913; }
+.ingredient-flat-lay .pronunciations { margin-top:6px; }
+.ingredient-flat-lay li:not(.ingredient-main) .pronunciations { grid-template-columns:1fr; }
+.ingredient-flat-lay li:not(.ingredient-main) .listen { padding:7px; }
+.ingredient-flat-lay li:not(.ingredient-main) img { height:90px; }
+.ingredient-flat-lay .listen { background:var(--white); }
+.ingredient-flat-lay .listen[aria-pressed=true] { background:var(--voice-color); }
+.grocery-line { padding:0 11px 10px; border-bottom:1px solid var(--line); }
+.grocery-line .grocery-item { border:0; padding-inline:0; }
+.staple .pronunciations,.cut-detail .pronunciations,.match-label .pronunciations { margin:6px 0 10px; }
+.fish-card .pronunciations { padding:0 8px 8px; }
+.fish-card[open] .pronunciations { padding-top:8px; }
+.pantry-result > a:hover h3 { text-decoration:underline; }
+@media print {
+  .listen .voice-label svg,.canto-guide { display:none; }
+  .listen { padding:0; background:none; }
+  .measure-list li,.grocery-line { break-inside:avoid; }
+}

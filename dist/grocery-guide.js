@@ -328,7 +328,7 @@ export function mountGroceryGuide(root, query) {
       const items = matches.filter(item=>item.category === name).sort((a,b)=>a.name.localeCompare(b.name));
       if (!items.length) return "";
       return '<section class="grocery-guide-category"><h2>' + name + '</h2><div class="grocery-guide-grid">' + items.map(item =>
-        '<article class="grocery-guide-card"><h3>' + item.name + reading(item.name) + '</h3><p class="grocery-guide-cuisines">' + item.cuisines.join(" · ") +
+        '<article class="grocery-guide-card"><h3>' + item.name + '</h3>' + reading(item.name) + '<p class="grocery-guide-cuisines">' + item.cuisines.join(" · ") +
         '</p><p>' + item.tip + '</p><div class="grocery-guide-stores" aria-label="Stores to check">' + item.shops.map(shop => {
           const [name,url] = markets[shop];
           return '<a href="' + url + '" target="_blank" rel="noopener">' + name + '</a>';

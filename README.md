@@ -32,11 +32,17 @@ The Nutrition & Longevity guide links to primary studies and public-health guida
 
 In **Nutrition**, open **Food hacks** for seven ingredient prep techniques and **Protein orders** for example takeout builds and per-serving comparisons from published U.S. menus.
 
-## Cantonese ingredients
+## Ingredient names and audio
 
-Ingredient lists keep the English instructions and show Hong Kong Cantonese names with Jyutping. Try searching for `冬菇`, `dung1 gu1`, or `dung gu`. Readings are stored locally in `dist/cantonese.js`. Some specialty ingredients use descriptive names. The first pass used ToJyutping with manual adjustments.
+Tap **Cantonese** or **Mandarin** beside an ingredient to hear its name. Tap again to stop. English quantities and preparation notes stay visible. Hong Kong Cantonese uses traditional characters and numbered Jyutping. Mandarin uses simplified characters and tone-marked Pinyin. Try searching the pantry for `冬菇`, `dung1 gu1`, `香菇` or `xiang gu`.
 
-When adding ingredients, include the traditional characters and one numbered syllable per character. Run `node scripts/check-cantonese.mjs` to check the recipe versions, sauces, pantry, grocery lists, fish and meat cuts before rebuilding the offline cache.
+Mise caches the clips with the rest of the app for offline playback. If a clip cannot play, Mise tries an installed local voice for the selected language. Audio is synthetic and some regional names or pronunciations may vary. The readings were prepared with ToJyutping, OpenCC, pypinyin and manual corrections. The [sherpa-onnx speech models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) used were [xiaomaiiwn's Cantonese VITS](https://huggingface.co/xiaomaiiwn/vits-cantonese) and Mandarin Matcha Icefall Baker with [Vocos](https://github.com/k2-fsa/sherpa-onnx/releases/tag/vocoder-models). This is a personal guide. The Mandarin model was trained on [DataBaker's noncommercial dataset](https://en.data-baker.com/datasets/freeDatasets/).
+
+### Adding ingredients
+
+Add an English key to `dist/ingredient-names.js` with both Chinese names and one romanized syllable per character. An existing pronunciation automatically shares the same audio. For new pronunciations, save standalone MP3 clips without ID3 tags under a working folder outside `dist/`. Use the exact spelling on the button as the file name, for example `yue/dung1 gu1.mp3` and `cmn/gān xiāng gū.mp3`.
+
+Run `node scripts/pack-pronunciations.mjs PATH_TO_FOLDER` to incorporate the new recordings. The script keeps the other clips and indexes complete MP3 byte ranges in packs of up to 32. Run `node scripts/check-cantonese.mjs` to check both languages across recipes, variants, groceries, sauces, the pantry and cut guides. Rebuild the offline cache before deploying.
 
 ## Deploy
 

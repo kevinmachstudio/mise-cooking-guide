@@ -1,3 +1,4 @@
+import { pronounce, stopReading } from "./pronunciation.js";
 import { reading, ingredientTerms } from "./cantonese.js";
 import { pantry, sauces, recipes, ingredients, days, macros } from "./food.js";
 import { meats } from "./cuts.js";
@@ -139,10 +140,10 @@ function pantryPage() {
   const visible = pantry.filter(p => pantryRegion === "All" || p.region === pantryRegion);
   const related = allRecipes.filter(r => r.cuisine.toLowerCase().startsWith(item.name.toLowerCase()));
   return sectionIntro("Pantry", "Pantry staples", "Browse " + pantryIndex.length + " ingredient entries across " + pantry.length + " cuisines, with uses and substitutions.", "jar") +
-    '<section class="wrap page-body"><div class="guide-navigation pills"><a href="#pantry" aria-current="page">Pantry staples</a><a href="#pantry/groceries">Grocery guide</a></div><div class="pantry-search"><label class="field-search">' + icon("search",19) + '<input id="pantry-search" type="search" autocomplete="off" placeholder="Try shiitake, 冬菇, or dung1 gu1" aria-label="Search pantry ingredients across all cuisines"></label><button class="button light" type="button" data-clear-pantry hidden>Clear</button></div><div id="pantry-matches" hidden><p id="pantry-search-count" aria-live="polite"></p><div id="pantry-results" class="pantry-result-grid"></div></div><div id="pantry-browse"><div class="pills" aria-label="Filter by region">' + regions.map(region => '<button data-region="' + region + '" aria-pressed="' + (pantryRegion === region) + '">' + region + '</button>').join("") + '</div><div class="pantry-layout"><aside class="cuisine-list" aria-label="Choose a cuisine">' +
+    '<section class="wrap page-body"><div class="guide-navigation pills"><a href="#pantry" aria-current="page">Pantry staples</a><a href="#pantry/groceries">Grocery guide</a></div><div class="pantry-search"><label class="field-search">' + icon("search",19) + '<input id="pantry-search" type="search" autocomplete="off" placeholder="Try 冬菇, dung1 gu1, or xiāng gū" aria-label="Search pantry ingredients across all cuisines"></label><button class="button light" type="button" data-clear-pantry hidden>Clear</button></div><div id="pantry-matches" hidden><p id="pantry-search-count" aria-live="polite"></p><div id="pantry-results" class="pantry-result-grid"></div></div><div id="pantry-browse"><div class="pills" aria-label="Filter by region">' + regions.map(region => '<button data-region="' + region + '" aria-pressed="' + (pantryRegion === region) + '">' + region + '</button>').join("") + '</div><div class="pantry-layout"><aside class="cuisine-list" aria-label="Choose a cuisine">' +
     visible.map(p => '<a href="#pantry/' + p.id + '" class="cuisine-choice" ' + (p.id === item.id ? 'aria-current="true"' : '') + '><span class="emblem" aria-hidden="true">' + p.emblem + '</span><span>' + p.name + '</span>' + icon("arrow",16) + '</a>').join("") +
     '</aside><article class="pantry-content"><header class="detail-banner ' + item.color + '"><span class="emblem" aria-hidden="true">' + item.emblem + '</span><div><h2>' + item.name + ' pantry</h2><p>' + item.summary + '</p></div></header><div class="staples">' +
-    item.staples.map(([name,desc,swap],i) => '<div class="staple" id="ingredient-' + i + '"><h3>' + name + reading(name) + '</h3><p>' + desc + '</p><p class="swap"><strong>Swap</strong> ' + swap + '</p></div>').join("") +
+    item.staples.map(([name,desc,swap],i) => '<div class="staple" id="ingredient-' + i + '"><h3>' + name + '</h3>' + reading(name) + '<p>' + desc + '</p><p class="swap"><strong>Swap</strong> ' + swap + '</p></div>').join("") +
     '</div><div class="related"><h3>Put it to work</h3><div>' + item.sauces.map(id => '<a class="text-link" href="#sauces/' + id + '">' + byId(sauces,id).name + icon("arrow-up",15) + '</a>').join("") +
     related.map(r => '<a class="text-link" href="' + recipeRoute(r) + '">' + r.name + icon("arrow-up",15) + '</a>').join("") + '</div></div></article></div></div></section>';
 }
@@ -161,7 +162,7 @@ function updatePantrySearch(input) {
   }).filter(({item}) => matchesText(query,[ingredientTerms(item.name),item.desc,item.swap,item.cuisine,item.region].join(" ")))
     .sort((a,b) => b.weight - a.weight);
   view.querySelector("#pantry-search-count").textContent = results.length + (results.length === 1 ? " ingredient entry" : " ingredient entries") + " across all cuisines";
-  view.querySelector("#pantry-results").innerHTML = results.length ? results.map(({item}) => '<a class="pantry-result staple" href="' + item.link + '"><span class="mini">' + item.cuisine + '</span><h3>' + item.name + reading(item.name) + '</h3><p>' + item.desc + '</p><p class="swap"><strong>Swap</strong> ' + item.swap + '</p></a>').join("") : '<p class="empty">No ingredients match. Try a shorter name or a cuisine such as Korean.</p>';
+  view.querySelector("#pantry-results").innerHTML = results.length ? results.map(({item}) => '<article class="pantry-result staple"><a href="' + item.link + '"><span class="mini">' + item.cuisine + '</span><h3>' + item.name + '</h3></a>' + reading(item.name) + '<p>' + item.desc + '</p><p class="swap"><strong>Swap</strong> ' + item.swap + '</p></article>').join("") : '<p class="empty">No ingredients match. Try a shorter name or a cuisine such as Korean.</p>';
 }
 
 const fractions = new Map([[0.125,"⅛"],[0.25,"¼"],[0.375,"⅜"],[0.5,"½"],[0.625,"⅝"],[0.75,"¾"],[0.875,"⅞"]]);
@@ -201,7 +202,7 @@ function sauceCards(focus) {
     matchesText(sauceQuery,[s.name,s.cuisine,sauceUses[s.use],s.desc,...s.items.map(([name]) => ingredientTerms(name))].join(" ")));
   const card = s =>
     '<article class="sauce-card ' + (focus === s.id ? "target" : "") + '" id="sauce-' + s.id + '"><div class="sauce-head ' + s.color + '"><span class="sauce-icon">' + icon("whisk",25) + '</span><div><div class="mini">' + s.cuisine + ' <b>·</b> ' + s.time + ' min</div><h2>' + s.name + '</h2></div></div><div class="sauce-body"><p>' + s.desc + '</p><div class="ratio"><strong>Ratio</strong> ' + s.ratio + '</div><ul class="measure-list">' +
-    s.items.map(([ingredient,base]) => '<li><span>' + ingredient + reading(ingredient) + '</span><strong>' + measure(base * saucePortions / 2, "tsp") + '</strong></li>').join("") +
+    s.items.map(([ingredient,base]) => '<li><span>' + ingredient + '</span><strong>' + measure(base * saucePortions / 2, "tsp") + '</strong>' + reading(ingredient) + '</li>').join("") +
     '</ul><p class="method">' + s.method + '</p><p class="swap"><strong>Swap</strong> ' + s.swap + '</p>' + (s.recipe ? '<a class="text-link" href="#recipe/' + s.recipe + '">Try it on ' + byId(allRecipes,s.recipe).name + '</a>' : '') + '</div></article>';
   return '<p class="sauce-count" aria-live="polite">' + visible.length + (visible.length === 1 ? ' sauce' : ' sauces') + '</p>' +
     (visible.length ? Object.entries(sauceUses).map(([key,label]) => {
@@ -378,7 +379,7 @@ function groceryList() {
   return '<div class="list-intro"><div><h2>Your grocery list</h2><p>For ' + (portions * 5) + ' lunches. Meat and seafood weights are raw. For rice, buy about ' + numberLabel(Math.ceil((totals.get("rice") ?? 0) / 30) * 10) + ' g dry or use the cooked amount below.</p></div><button type="button" class="button light" data-print>' + icon("printer",18) + ' Print list</button></div><div class="grocery-grid" data-grocery-key="' + key + '">' +
     groups.map(group => '<section class="grocery-group"><h3>' + group + '</h3>' + [...totals].filter(([id]) => ingredients[id][2] === group).map(([id,n]) => {
       const [label,unit] = ingredients[id];
-      return '<label class="grocery-item"><input type="checkbox" data-grocery="' + id + '" ' + (checked.includes(id) ? "checked" : "") + '><span>' + label + reading(label) + '</span><strong>' + (["clove","chile","egg"].includes(unit) ? numberLabel(n) : measure(n,unit)) + '</strong></label>';
+      return '<div class="grocery-line"><label class="grocery-item"><input type="checkbox" data-grocery="' + id + '" ' + (checked.includes(id) ? "checked" : "") + '><span>' + label + '</span><strong>' + (["clove","chile","egg"].includes(unit) ? numberLabel(n) : measure(n,unit)) + '</strong></label>' + reading(label) + '</div>';
     }).join("") + '</section>').join("") + '</div>';
 }
 function prep() {
@@ -415,7 +416,7 @@ function externalRecipe([name, url]) {
 function fishDirectory(active) {
   return '<section id="fish-guide" class="fish-guide" aria-labelledby="fish-title"><div class="fish-intro"><h2 id="fish-title">Fish directory</h2><p>Compare ' + fish.length + ' kinds of fish. Each entry has buying tips, cooking methods, and five recipe links.</p></div>' +
     '<div class="fish-controls"><label class="field-search">' + icon("search",18) + '<input id="fish-search" type="search" placeholder="Try sablefish, halibut, or tuna" aria-label="Search types of fish" autocomplete="off"></label><label>Texture &amp; form <select id="fish-filter" aria-label="Filter fish by texture or form"><option value="">All fish</option>' + Object.entries(fishGroups).map(([key,label])=>'<option value="' + key + '">' + label + '</option>').join("") + '</select></label></div>' +
-    '<p id="fish-count" class="reference" aria-live="polite">' + fish.length + ' kinds of fish</p><div class="fish-grid">' + fish.map(item=>'<details class="fish-card" id="fish-' + item.id + '" data-fish="' + item.id + '"' + (active === item.id ? ' open' : '') + '><summary><strong>' + item.name + reading(item.name) + '</strong><small>' + fishGroups[item.group] + '</small></summary><div class="fish-detail"><p><strong>Choose</strong> ' + item.buy + '</p><p><strong>Cook</strong> ' + item.cook + '</p><h3>5 recipes to try</h3><p>Use this fish in the linked method and adjust for thickness.</p><ul>' + item.recipes.map(([title,url])=>'<li><a href="' + url + '">' + title + '</a></li>').join("") + '</ul></div></details>').join("") +
+    '<p id="fish-count" class="reference" aria-live="polite">' + fish.length + ' kinds of fish</p><div class="fish-grid">' + fish.map(item=>'<details class="fish-card" id="fish-' + item.id + '" data-fish="' + item.id + '"' + (active === item.id ? ' open' : '') + '><summary><strong>' + item.name + '</strong><small>' + fishGroups[item.group] + '</small></summary>' + reading(item.name) + '<div class="fish-detail"><p><strong>Choose</strong> ' + item.buy + '</p><p><strong>Cook</strong> ' + item.cook + '</p><h3>5 recipes to try</h3><p>Use this fish in the linked method and adjust for thickness.</p><ul>' + item.recipes.map(([title,url])=>'<li><a href="' + url + '">' + title + '</a></li>').join("") + '</ul></div></details>').join("") +
     '</div><p class="reference">Cook fish to 145°F / 63°C. For self-caught fish, check local advisories. <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov temperatures</a> · <a href="https://www.fda.gov/food/consumers/advice-about-eating-fish">FDA fish and mercury advice</a></p></section>';
 }
 
@@ -544,7 +545,7 @@ function recipeIngredientList(recipe, scale) {
     const name = photo === "chicken" ? "Boneless, skinless chicken breasts" : label;
     const quantity = measure(amount * scale, unit) + (photo === "chicken" ? " · about " + Math.round(680 * scale) + " g" : "");
     return '<li' + (photo === "chicken" ? ' class="ingredient-main"' : '') + '>' + image +
-      '<span>' + name + reading(label) + '</span><strong>' + quantity + '</strong></li>';
+      '<span>' + name + '</span><strong>' + quantity + '</strong>' + reading(label) + '</li>';
   });
   return '<ul class="' + (flatLay ? "ingredient-flat-lay" : "measure-list") + '">' + items.join("") + '</ul>';
 }
@@ -552,7 +553,7 @@ function recipeIngredientList(recipe, scale) {
 function recipeIngredientSection(r) {
   const scale = recipePortions / (r.servings ?? 1);
   const yieldNote = r.pieces ? '<p class="reference recipe-yield">Makes about ' + Math.round(r.pieces * scale) + ' pieces</p>' : '';
-  return '<div class="recipe-ingredients"><h3>Ingredients</h3><div class="count-control"><span>Servings</span>' + counter("recipe",recipePortions,recipePortionLimit,"servings") + '</div></div><p class="canto-guide">Cantonese · Numbers in Jyutping show tones.</p>' + yieldNote + recipeIngredientList(r, scale);
+  return '<div class="recipe-ingredients"><h3>Ingredients</h3><div class="count-control"><span>Servings</span>' + counter("recipe",recipePortions,recipePortionLimit,"servings") + '</div></div><p class="canto-guide">Tap to listen. Cantonese uses Jyutping and Mandarin uses Pinyin.</p>' + yieldNote + recipeIngredientList(r, scale);
 }
 
 const savedNoteStatus = "Notes save automatically in this browser.";
@@ -773,7 +774,12 @@ function renderRoute(reset = false, requestedFocus = "") {
     window.scrollTo(0,0);
   }
 }
-window.addEventListener("hashchange", () => renderRoute(true));
+window.addEventListener("hashchange", () => {
+  stopReading();
+  renderRoute(true);
+});
+window.addEventListener("pagehide", stopReading);
+document.addEventListener("close", stopReading, true);
 window.addEventListener("storage", event => {
   if (event.key === "mise-" + favoriteRecipesKey || event.key === null) refreshFavorites();
   if (event.key === "mise-" + triedRecipesKey || event.key === null) refreshTried();
@@ -795,6 +801,7 @@ recipeDialog.addEventListener("input", event => {
 recipeDialog.addEventListener("click", event => {
   const version = event.target.closest("[data-recipe-version]");
   if (version && version.dataset.recipeVersion !== displayedVersion) {
+    stopReading();
     displayedVersion = version.dataset.recipeVersion;
     displayedRecipe = recipeVersion(recipeToOpen,displayedVersion,recipeIngredients(recipeToOpen));
     for (const option of recipeDialog.querySelectorAll("[data-recipe-version]")) option.setAttribute("aria-pressed",String(option === version));
@@ -859,6 +866,7 @@ document.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
   const d = button.dataset;
+  if (d.voice) return pronounce(button);
   if (d.triedRecipe) {
     const tried = triedIds();
     const wasTried = tried.delete(d.triedRecipe);
@@ -913,6 +921,7 @@ document.addEventListener("click", event => {
     renderRoute(false,'[data-week-tab="' + d.weekTab + '"]');
   }
   if (d.adjust) {
+    stopReading();
     const step = Number(d.step);
     const selector = '[data-adjust="' + d.adjust + '"][data-step="' + d.step + '"]';
     const alternate = '[data-adjust="' + d.adjust + '"][data-step="' + -step + '"]';

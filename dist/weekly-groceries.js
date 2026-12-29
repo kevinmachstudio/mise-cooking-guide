@@ -103,9 +103,9 @@ export function renderWeeklyGroceries(items, checked, measure, grouping) {
   return items.length ? '<p data-weekly-progress aria-live="polite">' + completed + ' of ' + items.length + ' ingredients checked</p><div class="grocery-grid">' +
     groceryGroups(items,grouping).map(([group,list]) =>
       '<section class="grocery-group"><h3>' + group + '</h3>' + list.map(item=>
-        '<label class="grocery-item"><input type="checkbox" data-weekly-item="' + item.key + '"' + (checked[item.key] === grocerySignature(item) ? ' checked' : '') + '><span>' + item.name + reading(item.name) + '</span><strong>' +
+        '<div class="grocery-line"><label class="grocery-item"><input type="checkbox" data-weekly-item="' + item.key + '"' + (checked[item.key] === grocerySignature(item) ? ' checked' : '') + '><span>' + item.name + '</span><strong>' +
         groceryQuantity(item,measure) + '</strong><small>' + groceryStores(item).slice(0,2).join(" · ") + '</small>' +
-        (group === shared ? '<small>' + item.cuisines.join(" · ") + '</small>' : '') + '</label>'
+        (group === shared ? '<small>' + item.cuisines.join(" · ") + '</small>' : '') + '</label>' + reading(item.name) + '</div>'
       ).join("") + '</section>'
     ).join("") + '</div>' : '<p class="matcher-empty">Add a meal to this week to build your grocery list.</p>';
 }
