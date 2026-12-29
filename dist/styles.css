@@ -45,8 +45,6 @@ button,input,select { font:inherit; color:inherit; }
 button { cursor:pointer; }
 button:disabled { cursor:default; opacity:.4; }
 img { display:block; width:100%; height:100%; object-fit:cover; }
-/* Keep the original photos and videos intact, including for offline use. */
-img,video,iframe,.emblem { filter:grayscale(1); }
 ::selection { background:var(--ink); color:var(--paper); }
 input[type="search"]::-webkit-search-cancel-button { filter:grayscale(1); }
 svg { flex:none; vertical-align:middle; }

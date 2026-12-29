@@ -449,27 +449,27 @@ function drawMeat(animal, active) {
   if (!ctx) return;
   ctx.scale(2,2);
   const outline = new Path2D(animal.outline);
-  ctx.fillStyle = "#eee";
-  ctx.strokeStyle = "#444";
+  ctx.fillStyle = "#f4e2d4";
+  ctx.strokeStyle = "#9f6b58";
   ctx.lineWidth = 2.2;
   ctx.fill(outline); ctx.stroke(outline);
   for (const [i,[zone,path,x,y]] of animal.zones.entries()) {
     const region = new Path2D(path);
-    ctx.fillStyle = active[0] === zone ? "#000" : ["#bcbcbc","#dedede","#cecece"][i % 3];
+    ctx.fillStyle = active[0] === zone ? animal.color : ["#e8b9a4","#edc7ae","#ead6b4"][i % 3];
     ctx.fill(region);
-    ctx.strokeStyle = "#fff";
+    ctx.strokeStyle = "#fff4e8";
     ctx.lineWidth = 1.35;
     ctx.stroke(region);
     ctx.beginPath(); ctx.arc(x,y,9,0,2*Math.PI);
-    ctx.fillStyle = "#fff";
+    ctx.fillStyle = active[0] === zone ? "#fff8ee" : "#f9e7d8";
     ctx.fill();
-    ctx.fillStyle = "#000";
+    ctx.fillStyle = "#513629";
     ctx.textBaseline = "middle";
     ctx.textAlign = "center";
     ctx.font = "bold 10px sans-serif";
     ctx.fillText(i+1,x,y+0.5);
   }
-  ctx.strokeStyle = "#333"; ctx.lineWidth = 2; ctx.lineCap = "round";
+  ctx.strokeStyle = "#976e5d"; ctx.lineWidth = 2; ctx.lineCap = "round";
   animal.accents.forEach(path => ctx.stroke(new Path2D(path)));
   const spot = event => {
     const bounds = canvas.getBoundingClientRect();
