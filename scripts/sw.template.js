@@ -9,6 +9,8 @@ self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
     await cache.addAll([...precache].map(url => new Request(url, { cache: "reload" })));
+    // Serve the new build on the next navigation even if a planner tab stays open.
+    await self.skipWaiting();
   })());
 });
 

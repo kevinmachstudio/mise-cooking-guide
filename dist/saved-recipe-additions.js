@@ -21,6 +21,20 @@ export const savedRecipeReferences = [
 
 export const savedRecipeAdditions = [
   {
+    id:"coconut-shrimp",name:"Coconut Shrimp",origin:"Mise home kitchen",cuisine:"American",animal:"Seafood",time:30,active:25,servings:4,
+    desc:"Juicy shrimp in a crisp coconut and panko crust, with a sweet chili and lime dip.",
+    items:[[450,"g","Large raw shrimp, peeled and deveined"],[50,"g","All-purpose flour"],[.5,"tsp","Fine salt"],[2,"","Large eggs"],[65,"g","Unsweetened shredded coconut"],[45,"g","Panko breadcrumbs"],[500,"mL","Neutral frying oil, as needed"],[4,"tbsp","Thai sweet chile sauce"],[1,"tbsp","Fresh lime juice"]],
+    steps:[
+      "Stir the sweet chile sauce and lime juice together in a small serving bowl. Set the dip aside. Pat the thawed shrimp dry, leaving the tails on if you like.",
+      "Mix the flour and salt in one shallow bowl. Beat the eggs in a second bowl. Mix the coconut and panko in a third.",
+      "Dust each shrimp with flour, shake off the excess, then dip it in the egg. Press the coconut mixture onto both sides. Let the breaded shrimp rest on a tray for 5 minutes so the coating sticks.",
+      "Heat ½ inch (1.25 cm) of oil in a deep, heavy skillet to 340°F / 170°C. Fry a few shrimp at a time for 1–2 minutes per side, until golden and opaque throughout, about 145°F / 63°C inside. Skim off loose coconut between batches so it doesn’t burn.",
+      "Drain on a wire rack and serve hot with the sweet chili and lime dip."
+    ],
+    swap:"If you have large coconut flakes, chop them into short shreds so they cling to the shrimp.",
+    store:"Keep the dip in a separate container. For a crisp coating, reheat the shrimp on a rack in a 375°F / 190°C oven."
+  },
+  {
     id:"sweet-and-sour-ribs",name:"Sweet and Sour Pork Ribs",origin:"Chinese home cooking",cuisine:"Chinese",animal:"Pork",time:65,active:20,servings:4,
     desc:"Tender pork ribs glazed with sugar, soy sauce, and Chinese black vinegar.",
     items:[[900,"g","Pork spare ribs, cut into individual ribs"],[1,"tbsp","Neutral oil"],[4,"","Slices fresh ginger"],[2,"tbsp","Shaoxing wine"],[2,"tbsp","Light soy sauce"],[3,"tbsp","Sugar"],[3,"tbsp","Chinkiang black vinegar, divided"],[400,"mL","Water"],[1,"tsp","Toasted sesame seeds (optional)"]],
