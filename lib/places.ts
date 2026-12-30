@@ -99,6 +99,9 @@ export const recommended: PassportEntry[] = [
 ]
 
 export const wantToTry: PassportEntry[] = [
+  { type: "Food", name: "Neul", location: "Lower Pacific Heights · San Francisco", city: "San Francisco", category: "Korean brunch", address: "1535 Franklin St, San Francisco, CA" },
+  { type: "Food", name: "La Once Mil", location: "Roma Norte · Mexico City, Mexico", city: "Mexico City", category: "Tacos", address: "Roma Norte, Mexico City, Mexico" },
+  { type: "Food", name: "Bánh Cuốn Nóng Hào Hoa", location: "Bến Thành · Ho Chi Minh City, Vietnam", city: "Ho Chi Minh City", category: "Vietnamese", order: "Bánh cuốn nóng (freshly steamed rice rolls)", address: "177/1 Lý Tự Trọng, Bến Thành, Ho Chi Minh City, Vietnam" },
   { type: "Food", name: "Paku", location: "Ingleside · San Francisco", city: "San Francisco", category: "Japanese café", note: "Build-your-own poke bowls, inari sushi, and shaved snow.", address: "1250 Ocean Ave, San Francisco, CA 94112", menu: "https://www.doordash.com/store/paku-san-francisco-53022545/" },
   { type: "Food", name: "Kasama Cà Phê", location: "The Alameda · San Jose", city: "San Jose", category: "Southeast Asian coffee", note: "Must try", website: "https://www.kasamacaphe.com/" },
   { type: "Food", name: "Solsot", city: "Hong Kong", category: "Korean", order: "Stone-pot rice (솥밥)" },
