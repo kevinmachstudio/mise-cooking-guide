@@ -99,6 +99,7 @@ export const recommended: PassportEntry[] = [
 ]
 
 export const wantToTry: PassportEntry[] = [
+  { type: "Food", name: "Paku", location: "Ingleside · San Francisco", city: "San Francisco", category: "Japanese café", note: "Build-your-own poke bowls, inari sushi, and shaved snow.", address: "1250 Ocean Ave, San Francisco, CA 94112", menu: "https://www.doordash.com/store/paku-san-francisco-53022545/" },
   { type: "Food", name: "Kasama Cà Phê", location: "The Alameda · San Jose", city: "San Jose", category: "Southeast Asian coffee", note: "Must try", website: "https://www.kasamacaphe.com/" },
   { type: "Food", name: "Solsot", city: "Hong Kong", category: "Korean", order: "Stone-pot rice (솥밥)" },
   { type: "Food", name: "Sushi Tempura Taimatsu", location: "Osaka, Japan", city: "Osaka", category: "Japanese sushi and tempura", note: "@sushi.tempura.taimatsu", website: "https://www.instagram.com/sushi.tempura.taimatsu/" },
