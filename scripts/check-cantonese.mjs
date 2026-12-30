@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { ingredientNames } from "../dist/ingredient-names.js";
 import { translations, ingredientTerms, shoppingName, reading } from "../dist/cantonese.js";
-import { allRecipes, recipeIngredients } from "../dist/recipe-catalog.js";
+import { localRecipes, recipeIngredients } from "../dist/recipe-catalog.js";
 import { recipeVersion } from "../dist/recipe-versions.js";
 import { pantry, sauces } from "../dist/food.js";
 import { groceryGuide } from "../dist/grocery-guide.js";
@@ -12,15 +12,15 @@ import { meats } from "../dist/cuts.js";
 import { fish } from "../dist/fish.js";
 
 const labels = new Set();
-for (const recipe of allRecipes) {
+for (const recipe of localRecipes) {
   for (const version of ["original","restaurant","fitness"]) {
     const variant = recipeVersion(recipe, version, recipeIngredients(recipe));
     for (const [,,label] of recipeIngredients(variant)) labels.add(label);
   }
 }
 const recipeLabels = labels.size;
-const index = new Map(allRecipes.map(recipe => [recipe.id, recipe]));
-const cooks = allRecipes.map(({id}) => ({id, servings:1}));
+const index = new Map(localRecipes.map(recipe => [recipe.id, recipe]));
+const cooks = localRecipes.map(({id}) => ({id, servings:1}));
 for (const {name} of groceryTotals(cooks, index, recipeIngredients)) labels.add(name);
 for (const {staples} of pantry) for (const [label] of staples) labels.add(label);
 for (const {items} of sauces) for (const [label] of items) labels.add(label);
@@ -72,5 +72,5 @@ assert.deepEqual(translations("Dry mung bean glass noodles"), ["綠豆粉絲","l
 assert.deepEqual(translations("Butter"), ["牛油","ngau4 jau4","黄油","huáng yóu"]);
 assert.match(ingredientTerms("Light soy sauce"), /生抽 saang1 cau1 saang cau/);
 assert.match(ingredientTerms("Butter"), /黄油 huáng yóu/);
-console.log(`Checked ${allRecipes.filter(r=>!r.web).length} measured recipes, ${recipeLabels} recipe labels and ${labels.size} total labels.`);
+console.log(`Checked ${localRecipes.length} built-in recipes, ${recipeLabels} recipe labels and ${labels.size} total labels.`);
 console.log(`Verified ${expected.yue.size} Cantonese and ${expected.cmn.size} Mandarin clips across ${packs.size} packs.`);

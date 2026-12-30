@@ -1,3 +1,5 @@
+import { pantryCards } from "./publisher-pantry.js";
+import { buildFood } from "./publisher-food.js";
 import { recipeIndex } from "./recipe-index.js";
 import { ingredientTerms } from "./cantonese.js";
 import { normalizeText } from "./ingredient-match.js";
@@ -34,9 +36,10 @@ export function combineRecipes(local) {
     const cuisine = first.site === "lau" ? "Cantonese" :
       first.site === "maangchi" && !first.tags?.includes("not-korean") ? "Korean" : "";
     const alias = first.alias ?? "";
+    const food = buildFood(pantryCards[id]);
     const desc = alias || (normalizeText(name) !== normalizeText(first.title) ? first.title : "");
     byId.set(id,{id,name,sources,web:true,desc,cuisine,origin:publishers[first.site],
-      time:first.minutes,items:[],servings:1,dimSum:sources.some(s=>s.tags?.includes("dim-sum"))});
+      time:first.minutes,...food,dimSum:sources.some(s=>s.tags?.includes("dim-sum"))});
   }
   return [...byId.values()];
 }
@@ -102,22 +105,20 @@ export function searchRecipes(recipes, input, site = "", type = "") {
   return hits.sort((a,b)=>b.rank-a.rank).map(hit=>hit.r);
 }
 
-// These publisher lists have no guaranteed yield. Never scale them as if they
-// were Mise quantities or combine different versions into one shopping list.
+// The first source is the cooking edition. Keep alternate publishers separate.
 export function sourceLinks(r, duration, icon, preferred) {
   if (!r.sources?.length) return "";
-  const sources = preferred ? [...r.sources].sort((a,b)=>Number(b.site===preferred)-Number(a.site===preferred)) : r.sources;
+  const editions = r.web ? r.sources.slice(1) : r.sources;
+  if (!editions.length) return "";
+  const sources = preferred ? [...editions].sort((a,b)=>Number(b.site===preferred)-Number(a.site===preferred)) : editions;
   const links = sources.map(s=>{
-    const ingredients = s.ingredients?.length ?
-      '<details><summary>Ingredient preview · partial</summary><p>' + s.ingredients.join(" · ") + '</p></details>' : "";
     return '<li><a href="' + s.url + '" target="_blank" rel="noopener noreferrer"><span><strong>' +
       publishers[s.site] + '</strong> ' + (s.minutes ? duration(s.minutes) : "") +
       '<small>' + s.title + (s.alias && s.alias.length < 50 && !s.title.includes(s.alias) ? " · " + s.alias : "") +
-      '</small></span>' + icon("arrow-up",18) + '</a>' + ingredients + '</li>';
+      '</small></span>' + icon("arrow-up",18) + '</a></li>';
   }).join("");
-  return '<section class="source-links"><h3>' + (r.web ? 'Open the recipe' : sources.length === 1 ? 'Source recipe' : 'Publisher versions') +
-    '</h3><ul>' + links + '</ul>' +
-    (r.web ? '<p class="reference">Open the publisher’s site for quantities and instructions. Your saved plan and notes work offline.</p>' : '') + '</section>';
+  return '<section class="source-links"><h3>' + (r.web ? 'Other versions' : sources.length === 1 ? 'Source recipe' : 'Publisher versions') +
+    '</h3><ul>' + links + '</ul></section>';
 }
 
 export function directoryPhoto(r, lazy, alt) {

@@ -52,7 +52,7 @@ function korean($, ingredients, method) {
   // A few archived articles present their list as a comma-separated paragraph.
   const paragraph = value=>{
     value=value.replace(/^[:* ]*/,"").replace(/^\(?for [\d -]+ servings?\)?[.:]?\s*/i,"");
-    if (/^(tip|equipment|serves?|cooking time|you can|if you|makes? )/i.test(value)) return;
+    if (/^(tip|equipment|serves?|cooking time|you can|if you|makes? |this |i |, or |you |my |in the video|for details)/i.test(value)) return;
     for (const bit of value.split(/,(?![^(]*\))/)) {
       const label=bit.trim().replace(/^and /i,"").replace(/\.$/,"");
       if (label && label.length<180) ingredients.line(label);
@@ -60,25 +60,40 @@ function korean($, ingredients, method) {
   };
   const ing = $(".recipe-card-ingredients").first();
   const steps = $(".recipe-card-directions").first();
-  const header = $(".entry.module h2,.entry.module h3,.entry.module h4").filter((_,h)=>/^ingredients?\b/i.test(text($(h)))).first();
+  const header = $(".entry.module h2,.entry.module h3,.entry.module h4").filter((_,h)=>/^(ingredients?|what you need)\b/i.test(text($(h)))).first();
   const collect = (nodes,group) => {
     for (const child of nodes) {
       const el = $(child);
-      const content = text(el);
+      const content = text(el).replaceAll("¦"," ");
       if (el.is("button,.module,.related,.post-meta,footer,aside")) break;
       if (!content) continue;
+      if (el.is("ol") && group===ingredients && ingredients.list.length) inMethod = true;
+      if (el.is("ol") && el.closest(".recipe-card-ingredients").length && steps.find(el).length) continue;
+      if (el.is("h2") && /^how to/i.test(content)) inMethod=true;
+      if (/^(mitbanchan|related recipes|side dishes to go)/i.test(content)) break;
       if (!group && /^ingredients?\s*:?$/i.test(content)) { inMethod=false; continue; }
       if (!group && !inMethod && (el.is("ol") ||
           el.is("h2") && !/^(for |ingredients|sauce|seasonings|garnish)/i.test(content) ||
           /^(directions?|instructions?|preparation|method)\b/i.test(content))) inMethod = true;
-      const dest = group ?? (inMethod ? method : ingredients);
+      const dest = inMethod ? method : (group ?? ingredients);
       if (/^(directions?|instructions?|ingredients?|method)\s*:?$/i.test(content)) continue;
       if (el.is("ul,ol")) {
         el.children("li").each((_,li)=>dest.line(text($(li))));
       } else if (el.is("h2,h3,h4,strong") || (el.is("p") && content.length<120 && /:$/.test(content))) {
         dest.heading(content);
       } else if (el.is("p") && dest===method) dest.line(content);
-      else if (el.is("p") && !nodes.filter("ul").length && !/utensils|equipment/i.test(text(el.prev("h3")))) paragraph(content);
+      else if (el.is("p") && !/utensils|equipment/i.test(text(el.prev("h3")))) {
+        if (el.text().includes("¦")) {
+          for (const part of el.text().split("¦").map(clean)) {
+            if (!part || /^[:*]$|^\(?for [\d -]+ servings?\)?[.:]?$|^(?:serve|makes?) /i.test(part)) continue;
+            if (part.split(",").length>4 && !/^\d/.test(part)) paragraph(part);
+            else ingredients.line(part);
+          }
+        } else if (!nodes.filter("ul").length) {
+          if (/^[0-9¼½⅓⅔¾]/.test(content) && nodes.filter("p").length>5) ingredients.line(content);
+          else paragraph(content);
+        }
+      }
     }
   };
   if (ing.length && steps.length) {
@@ -95,7 +110,7 @@ function korean($, ingredients, method) {
       collect(start.add(start.nextAll()),method);
     }
   }
-  return [text(header), text(header.next("p"))].find(s=>s.length<90 && /\d/.test(s) && /serv|makes?|yield|portion/i.test(s));
+  return [text(header), text(header.next("p")).split("¦")[0]].find(s=>s.length<90 && /\d/.test(s) && /serv|makes?|yield|portion/i.test(s));
 }
 
 function dooby($,ingredients,method) {
@@ -136,6 +151,7 @@ export function readCard(html, site) {
   const ingredients=groups(), method=groups();
   let yieldText=clean([recipe.recipeYield].flat().filter(Boolean).at(-1));
   $("script,style,noscript,svg,iframe,.wprm-checkbox-container").remove();
+  if (site==="maangchi") $(".recipe-card-ingredients > p br").replaceWith("¦");
   $("br").replaceWith(" ");
   if (site==="woks") {
     const card=$(".wprm-recipe").has(".wprm-recipe-ingredients").first();

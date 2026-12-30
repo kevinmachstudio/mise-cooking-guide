@@ -30,7 +30,7 @@ const pantryWords = /\b(?:sauce|stock|broth|flakes|seeds|ground black pepper|gro
 function groceryName(label, includeWater) {
   const name = shoppingName(label);
   const plain = normalizeText(name);
-  if (/^(?:(?:cold|warm|hot|lukewarm|boiling|just boiled) )?water$/.test(plain)) return includeWater ? "Water" : null;
+  if (/^(?:(?:cold|warm|hot|lukewarm|boiling|just boiled|icy cold|ice|hot boiling|tepid|filtered|pasta|pot boiling|basin|bean soaked) )?water$/.test(plain)) return includeWater ? "Water" : null;
   return aliases.find(([,pattern])=>pattern.test(plain))?.[0] ?? name;
 }
 
@@ -45,30 +45,58 @@ export function groceryTotals(cooks, recipes, recipeIngredients, {includeWater =
   for (const cook of cooks) {
     const recipe = recipes.get(cook.id);
     if (!recipe) continue;
-    const portions = cook.servings / (recipe.servings ?? 1);
-    const cuisine = cuisineForGroceries(recipe.cuisine);
-    for (const [amount,unit,label] of recipeIngredients(recipe)) {
-      const name = groceryName(label, includeWater);
+    const portions = recipe.batchOnly ? 1 : cook.servings / (recipe.servings ?? 1);
+    const cuisine = cuisineForGroceries(recipe.cuisine || recipe.origin || "Other");
+    for (const [amount,unit,label,max,optional] of recipeIngredients(recipe)) {
+      const base = groceryName(label, includeWater);
+      const name = base && optional === true ? base + " (optional)" : base;
       if (!name) continue;
       const key = normalizeText(name);
+      if (!key) continue;
       const [quantity,unitKey] = groceryUnit(amount * portions,unit);
       const aisle = (!pantryWords.test(key) && aisleRules.find(([,regex])=>regex.test(key))?.[0]) || "Pantry & seasonings";
       if (!items.has(key)) items.set(key,{key,name,aisle,units:new Map(),cuisines:new Set()});
       const item = items.get(key);
       item.cuisines.add(cuisine);
+      if (amount == null) {
+        item.asNeeded = true;
+        continue;
+      }
       item.units.set(unitKey,(item.units.get(unitKey) ?? 0) + quantity);
+      if (typeof max === "number" && max > amount) {
+        const [delta] = groceryUnit((max - amount) * portions,unit);
+        item.extra ??= new Map();
+        item.extra.set(unitKey,(item.extra.get(unitKey) ?? 0)+delta);
+      }
     }
   }
   return [...items.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(item=>({
-    ...item, cuisines:[...item.cuisines].sort(), units:[...item.units].sort(([a],[b])=>a.localeCompare(b)).map(([unit,n])=>[unit,Math.round(n*100)/100])
+    ...item, cuisines:[...item.cuisines].sort(), units:[...item.units].sort(([a],[b])=>a.localeCompare(b)).map(([unit,n])=>{
+      const range = item.extra?.get(unit);
+      const round = value => Math.round(value*100)/100 || value;
+      return range ? [unit,round(n),round(n+range)] : [unit,round(n)];
+    })
   }));
 }
 
 export function grocerySignature(item) {
-  return JSON.stringify(item.units);
+  return JSON.stringify(item.units) + (item.asNeeded ? "+as-needed" : "");
 }
 
-export const groceryQuantity = (item, measure) => item.units.map(([unit,amount]) => measure(amount,unit)).join(" + ");
+export function groceryQuantity(item, measure) {
+  const qty = (amount,unit) => {
+    if (amount>0 && amount<.01) return "under 0.01 " + unit;
+    if (unit==="tsp" && amount>=24) {
+      const cups=Math.floor(amount/12)/4;
+      const remainder=Math.round((amount-cups*48)*100)/100;
+      return measure(cups,"cup") + (remainder ? " + "+measure(remainder,"tsp") : "");
+    }
+    return measure(amount,unit);
+  };
+  const labels = item.units.map(([unit,n,max]) => max ? qty(n,unit) + " to " + qty(max,unit) : qty(n,unit));
+  if (item.asNeeded) labels.push(labels.length ? "as needed" : "As needed");
+  return labels.join(" + ");
+}
 const shared = "Shared across cuisines";
 function groceryGroups(items, grouping) {
   if (grouping === "cuisine") {

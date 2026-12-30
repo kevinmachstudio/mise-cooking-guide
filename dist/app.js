@@ -13,6 +13,7 @@ import { nutritionPage, nutritionSections } from "./nutrition-guide.js";
 import { favoriteRecipesKey, triedRecipesKey, mountKitchenData, recipeNoteKey } from "./kitchen-data.js";
 import { recipeVersion, recipeVersions } from "./recipe-versions.js";
 import { groceryGuide, groceryGuidePage, mountGroceryGuide } from "./grocery-guide.js";
+import { cookingCard, publisherIngredients, showDirections } from "./publisher-view.js";
 import { recipeBrowser, mountRecipeBrowser } from "./recipe-browser.js";
 import { prepareRecipeSearch, recipeSearchData, matchRecipe, sourceNames, sourceLinks, directoryPhoto, publishers } from "./recipe-directory.js";
 import { homeCollection, localRecipes, allRecipes, recipeIngredients } from "./recipe-catalog.js";
@@ -118,6 +119,7 @@ let recipePortionLimit = 8;
 let displayedRecipe;
 let displayedVersion = "original";
 let plannedPortion;
+let plannedServings;
 let planner;
 
 const recipeRoute = recipe => "#recipe/" + recipe.id;
@@ -200,7 +202,9 @@ function measure(amount, unit) {
     return numberLabel(tbsp) + " tbsp" + (remain ? " + " + numberLabel(remain) + " tsp" : "");
   }
   if (unit === "cloves" || unit === "stalks") unit = unit.slice(0,-1);
-  const plural = ["egg","clove","chile","stalk"].includes(unit) && amount > 1;
+  if (amount>1 && ["bunch","inch","dash","pinch"].includes(unit)) return numberLabel(amount) + " " + unit + "es";
+  if (amount>1 && unit==="leaf") return numberLabel(amount)+" leaves";
+  const plural = ["egg","clove","chile","stalk","sprig","slice","head","stick","sheet","piece","pack","can","block","pod","handful","bag","strip","pint","quart","rice cup"].includes(unit) && amount > 1;
   return numberLabel(amount) + " " + unit + (plural ? "s" : "");
 }
 
@@ -271,8 +275,7 @@ function restaurantCards(items, favorites, compact = false, source = "") {
       const primary = selected ? publishers[source] : r.web ? names[0] : "Mise";
       const count = names.length + (r.web ? 0 : 1) - 1;
       const external = selected ?? (r.web ? r.sources[0] : null);
-      const footer = external ? '<a href="' + external.url + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + external.title + ' on ' + primary + '">Recipe ' + icon("arrow-up",13) + '</a>' :
-        '<small>' + icon("clock",14) + ' ' + duration(r.time) + '</small>';
+      const footer = '<a href="' + recipeRoute(r) + '" aria-label="View recipe for ' + r.name + '">View recipe</a>';
       const detail = r.web ? (selected?.alias ?? r.desc) : r.cuisine;
       return '<article class="restaurant-recipe dish-card"><a class="library-card restaurant-card" href="' + recipeRoute(r) + '">' +
         dishPhoto(r,true,"") + '<div><div class="restaurant-origin">' + primary + (count > 0 ? ' <span>+ ' + count + '</span>' : '') +
@@ -585,6 +588,7 @@ function recipeIngredientList(recipe, scale) {
 }
 
 function recipeIngredientSection(r) {
+  if (r.web) return publisherIngredients(r,recipePortions,{measure,counter,limit:recipePortionLimit});
   const scale = recipePortions / (r.servings ?? 1);
   const yieldNote = r.pieces ? '<p class="reference recipe-yield">Makes about ' + Math.round(r.pieces * scale) + ' pieces</p>' : '';
   return '<div class="recipe-ingredients"><h3>Ingredients</h3><div class="count-control"><span>Servings</span>' + counter("recipe",recipePortions,recipePortionLimit,"servings") + '</div></div><p class="canto-guide">Tap to listen. Cantonese uses Jyutping and Mandarin uses Pinyin.</p>' + yieldNote + recipeIngredientList(r, scale);
@@ -619,7 +623,8 @@ function showRecipe(r) {
   displayedRecipe = r;
   const versionOptions = [["original","Original"],["restaurant","Restaurant-style"],["fitness","Fitness"]];
   const versions = versionOptions.filter((option, index) => index === 0 || recipeVersions[r.id]?.[index - 1]).map(([value,label]) => '<button type="button" data-recipe-version="' + value + '" aria-pressed="' + (value === displayedVersion) + '" aria-controls="recipe-cooking">' + label + '</button>').join("");
-  const cooking = r.web ? "" : '<div id="recipe-cooking">' + cookingSection(r,displayedVersion) + '</div>' + recipeVideo(r);
+  const cooking = r.web ? cookingCard(r,recipePortions,{measure,counter,duration,limit:recipePortionLimit}) : '<div id="recipe-cooking">' + cookingSection(r,displayedVersion) + '</div>' + recipeVideo(r);
+  const links = sourceLinks(r,duration,icon,new URLSearchParams(returnRoute.split("?")[1]).get("source"));
   const notes = r.web ? "" : '<div class="recipe-notes"><div class="sage"><h3>Substitutions</h3><p>' + (r.swap ?? "Adjust the seasoning to taste.") + '</p></div><div class="gold"><h3>Storage & reheating</h3><p>' + (r.store ?? '') +
     '</p><p>Chill within 2 hours, use within 3–4 days or freeze, and reheat cooked leftovers to 165°F / 74°C.</p></div></div>' + recipeSource(r) + mealRecipeLink(r);
   recipeDialog.innerHTML = '<div class="recipe-cover">' + dishPhoto(r,false) + '<button class="icon-button" type="button" data-close aria-label="Close recipe">' + icon("x") + '</button></div><div class="recipe-content"><div class="eyebrow"><i></i> ' + byline.toUpperCase() + '</div><h2 id="recipe-title">' + r.name + '</h2>' +
@@ -627,7 +632,7 @@ function showRecipe(r) {
     '<div class="recipe-personal-actions">' + planButton(r, "Add to week") + favoriteButton(r,favoriteIds().has(r.id)) +
     '<button class="button light recipe-tried" type="button" data-tried-recipe="' + r.id + '" aria-pressed="' + triedIds().has(r.id) + '">' + icon("check",16) + ' Tried it</button>' +
     '<button class="button light note-jump" type="button" data-jump-note aria-controls="personal-note">' + icon("note",16) + ' My notes</button></div></div><p class="reference" data-favorite-error role="status" hidden></p>' +
-    sourceLinks(r,duration,icon,new URLSearchParams(returnRoute.split("?")[1]).get("source")) + cooking + recipeNoteSection() + notes +
+    (r.web ? cooking + links : links + cooking) + recipeNoteSection() + notes +
     (r.sauce ? '<a class="text-link recipe-sauce" href="#sauces/' + r.sauce + '">Related sauce calculator</a>' : '') + '</div>';
   recipeDialog.scrollTop = 0;
   const note = read(recipeNoteKey(r), "");
@@ -635,6 +640,7 @@ function showRecipe(r) {
   recipeDialog.querySelector("[data-copy-note]").disabled = !note.trim();
   recipeDialog.dataset.draft = "false";
   if (!recipeDialog.open) recipeDialog.showModal();
+  if (r.web) showDirections(recipeDialog,r);
 }
 
 const potatoHack = {
@@ -724,7 +730,7 @@ function renderRoute(reset = false, requestedFocus = "") {
       if (recipeToOpen !== r) {
         returnRoute = currentRoute;
         recipePortions = plannedPortion?.hash === location.hash ? plannedPortion.servings : r.servings ?? (currentRoute.startsWith("lunches") ? portions : 1);
-        recipePortionLimit = Math.max(8,Math.ceil(recipePortions));
+        recipePortionLimit = Math.max(r.web ? 12 : 8,Math.ceil(recipePortions));
         plannedPortion = undefined;
         recipeToOpen = r;
       }
@@ -810,7 +816,8 @@ function renderRoute(reset = false, requestedFocus = "") {
     const meal = byId(allRecipes,sub);
     currentRoute = "plan";
     history.replaceState(null,"","#plan");
-    if (meal) planner.openSchedule(meal);
+    if (meal) planner.openSchedule(meal,plannedServings);
+    plannedServings=undefined;
   }
   if (haul) mountHaul(view.querySelector("#haul-page"),haul,{read,write,notice,measure,stopReading});
   if (route === "plan" && id === "haul") {
@@ -946,8 +953,12 @@ document.addEventListener("click", event => {
   if (d.planDish) {
     if (planner && recipeDialog.open) {
       recipeDialog.close();
-      planner.openSchedule(byId(allRecipes,d.planDish));
-    } else location.hash = "plan/add/" + d.planDish;
+      planner.openSchedule(byId(allRecipes,d.planDish),recipePortions);
+    } else {
+      const r=byId(allRecipes,d.planDish);
+      if (recipeDialog.open && r.web && !r.batchOnly) plannedServings=recipePortions;
+      location.hash = "plan/add/" + d.planDish;
+    }
     return;
   }
   if (d.voice) return pronounce(button);

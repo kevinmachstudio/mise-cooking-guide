@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { localRecipes, allRecipes, recipeIngredients } from "../dist/recipe-catalog.js";
 import { recipeIndex } from "../dist/recipe-index.js";
 import { prepareRecipeSearch, publishers, searchRecipes, sourceNames, sourceLinks, directoryPhoto } from "../dist/recipe-directory.js";
+import { cookingCard } from "../dist/publisher-view.js";
 import { normalizeText } from "../dist/ingredient-match.js";
 import { groceryTotals } from "../dist/weekly-groceries.js";
 
@@ -39,10 +40,10 @@ for (const {id,name,sources} of recipeIndex) {
   const r = recipes.get(id);
   assert.ok(sources.length && r.sources===sources,id);
   if (name) {
-    assert.ok(r.web && !recipeIngredients(r).length);
+    assert.ok(r.web && recipeIngredients(r).length, id);
     assert.match(directoryPhoto(r,true,""),/loading="lazy"/);
   }
-  const html = sourceLinks(r, n=>n+" min", ()=>"");
+  const html = sourceLinks(r, n=>n+" min", ()=>"") + (r.web ? cookingCard(r,r.servings,{duration:String,counter:()=>""}) : "");
   assert.doesNotMatch(html,/undefined|NaN/);
   for (const site of new Set(sources.map(s=>s.site))) counts[site]++;
   for (const s of sources) {
@@ -90,10 +91,13 @@ assert.ok(search("prawns heavy cream","dooby").some(r=>r.id==="dooby-gochujang-p
 const cook = {id:lion.id,servings:4};
 const web = {id:"maangchi-bibimbap",servings:2};
 const groceries = groceryTotals([cook],recipes,recipeIngredients);
-assert.deepEqual(groceryTotals([cook,web],recipes,recipeIngredients),groceries);
+const together = groceryTotals([cook,web],recipes,recipeIngredients);
+assert.ok(together.length>groceries.length);
+assert.deepEqual(together.find(t=>t.name==="Cooked short-grain rice").units,[["tsp",120]]);
+assert.deepEqual(together.find(t=>t.name==="Eggs").units,[["",3]]);
 assert.deepEqual(groceries.find(t=>t.name==="Water chestnuts")?.units,[["g",100]]);
 assert.ok(!groceries.some(t=>t.name==="Water"));
 const app = readFileSync(new URL("../dist/app.js",import.meta.url),"utf8");
 for (const match of app.matchAll(/"#recipe\/([\w-]+)"/g)) assert.ok(recipes.has(match[1]),match[1]);
 console.log(totals);
-console.log(`Checked ${urls.size} unique recipe links across ${recipeIndex.length} groups. ${allRecipes.length} dishes, ${local.size} measured recipes and ${recipes.size-local.size} linked dishes.`);
+console.log(`Checked ${urls.size} unique recipe links across ${recipeIndex.length} groups. ${allRecipes.length} dishes, ${local.size} built-in recipes and ${recipes.size-local.size} imported dishes.`);
