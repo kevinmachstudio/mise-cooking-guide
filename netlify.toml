@@ -2,6 +2,9 @@
   command = "node scripts/build-offline.mjs"
   publish = "dist"
 
+[build.environment]
+  NODE_VERSION = "24"
+
 [[headers]]
   for = "/sw.js"
   [headers.values]

@@ -54,7 +54,9 @@ Run `node scripts/pack-pronunciations.mjs PATH_TO_FOLDER` to incorporate the new
 
 ## Deploy
 
-GitHub Pages uses the checked-in Actions workflow and serves `dist/`. In the repository’s Pages settings, choose **GitHub Actions** as the source. Netlify reads `netlify.toml` and publishes the same directory. Both builds run `node scripts/build-offline.mjs`. For direct uploads, run that command before uploading `dist/`.
+Push to `main` on `kevinmachstudio/mise-cooking-guide` to publish [Mise](https://mise-cooking-guide.netlify.app/). Netlify's GitHub App builds the commit using `netlify.toml` and publishes `dist/` automatically. No local Netlify login or manual upload is needed for a normal release. Check the commit and build result in [Netlify deploys](https://app.netlify.com/projects/mise-cooking-guide/deploys).
+
+GitHub Pages publishes separately through the existing Actions workflow. Both builds run `node scripts/build-offline.mjs` so the offline cache reflects the published files.
 
 ## Recipe and image sources
 
