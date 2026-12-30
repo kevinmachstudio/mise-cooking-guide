@@ -2,7 +2,7 @@ import { shoppingName } from "./cantonese.js";
 export function normalizeText(value) {
   return value.toLowerCase().normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[’']/g, "")
-    .replace(/[^a-z0-9\p{Script=Han}]+/gu," ").trim();
+    .normalize("NFC").replace(/[^a-z0-9\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]+/gu," ").trim();
 }
 
 export function matchesText(query, content) {

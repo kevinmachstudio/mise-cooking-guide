@@ -1,5 +1,6 @@
-import { reading, ingredientTerms } from "./cantonese.js";
-import { matchInventory, matchesText } from "./ingredient-match.js";
+import { searchRecipes, sourceNames } from "./recipe-directory.js";
+import { reading } from "./cantonese.js";
+import { matchInventory } from "./ingredient-match.js";
 import { estimatedNutrition, summarizeMeals, weeklyTemplates } from "./meal-templates.js";
 import { groceryTotals, grocerySignature, groceryQuantity, groceryChanges, groceryText, renderWeeklyGroceries } from "./weekly-groceries.js";
 import { groceryStoreLinks } from "./grocery-guide.js";
@@ -94,7 +95,7 @@ export function plannerPage(icon) {
             <button class="button light shelf-favorites" type="button" data-shelf-favorites aria-pressed="false" aria-controls="shelf-results">${icon("heart",16)} Favorites</button>
           </div>
           <p>Drag a recipe to a meal or tap to plan.</p>
-          <label class="field-search">${icon("search",17)}<input type="search" id="shelf-search" placeholder="Find a recipe" aria-label="Search the recipe shelf" autocomplete="off"></label>
+          <label class="field-search">${icon("search",17)}<input type="search" id="shelf-search" placeholder="Dish, ingredient or source" aria-label="Search the recipe shelf" autocomplete="off"></label>
           <div id="shelf-results" class="shelf-results"></div>
         </section>
         <section class="weekly-picks" aria-labelledby="weekly-picks-title">
@@ -127,7 +128,7 @@ export function plannerPage(icon) {
   </section>`;
 }
 
-export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIngredients, recipeRoute, dishPhoto, duration, recipeContext, weekRecipes, numberLabel, measure, copyText, favoriteIds, triedIds}) {
+export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIngredients, recipeRoute, dishPhoto, duration, weekRecipes, numberLabel, measure, copyText, favoriteIds, triedIds}) {
   const grid = root.querySelector("#calendar-grid");
   const picks = root.querySelector("#weekly-picks-list");
   const shelf = root.querySelector("#shelf-results");
@@ -146,10 +147,17 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   groceryGrouping.value = read("grocery-grouping","aisle") === "cuisine" ? "cuisine" : "aisle";
   let shoppingItems = [];
   const recipeIndex = new Map(recipes.map(recipe => [recipe.id,recipe]));
-  const cookingOrder = [...recipes].sort((a,b) => a.time - b.time || a.name.localeCompare(b.name));
-  const searchIndex = new Map(recipes.map(recipe => [recipe.id, [recipe.name, recipeContext(recipe), recipe.cuisine, recipe.animal,
-    ...recipeIngredients(recipe).map(([, ,name]) => ingredientTerms(name))].join(" ")]));
-  const findRecipes = query => cookingOrder.filter(recipe => matchesText(query,searchIndex.get(recipe.id)));
+  const local = recipes.filter(r=>!r.web);
+  const localIndex = new Map(local.map(r=>[r.id,r]));
+  const cookingOrder = [...recipes].sort((a,b) => Number(!!a.web)-Number(!!b.web) ||
+    (a.time ?? Infinity) - (b.time ?? Infinity) || a.name.localeCompare(b.name));
+  const findRecipes = query => searchRecipes(cookingOrder,query);
+  const caption = r => [r.time && duration(r.time), r.web ? sourceNames(r).join(" · ") : r.cuisine].filter(Boolean).join(" · ");
+  const pageSize = 36;
+  function moreButton(list, limit, target) {
+    return list.length > limit ? '<button type="button" class="button light more-meals" data-more-meals="' +
+      target + '" data-next-limit="' + (limit + pageSize) + '">More recipes (' + (list.length-limit) + ')</button>' : "";
+  }
   const savedInventory = read("inventory", {});
   const slots = new Map();
   const defaultMeals = new Map();
@@ -205,7 +213,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
 
   function renderWeeklyPicks() {
     const tried = triedIds();
-    const ids = recommendedRecipeIds(start,recipeIndex,tried);
+    const ids = recommendedRecipeIds(start,localIndex,tried);
     const signature = ids.map(id => id + ":" + tried.has(id)).join("|");
     if (signature === previousPicks) return;
     previousPicks = signature;
@@ -215,7 +223,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       const items = groceryTotals([{id,servings:recipe.servings ?? 1}],recipeIndex,recipeIngredients);
       return `<li class="weekly-pick-card"><div class="weekly-pick-head"><a class="weekly-pick" href="${recipeRoute(recipe)}" draggable="false" data-drag-recipe="${id}">
         ${dishPhoto(recipe,true,"")}
-        <span><strong>${recipe.name}</strong><small>${duration(recipe.time)} · ${recipe.cuisine} · ${tried.has(id) ? "Tried" : "To try"}</small></span>
+        <span><strong>${recipe.name}</strong><small>${caption(recipe)} · ${tried.has(id) ? "Tried" : "To try"}</small></span>
       </a><button class="button light weekly-pick-plan" type="button" data-plan-recipe="${id}" aria-label="Plan ${recipe.name}">Plan</button></div>
       <details class="weekly-pick-shopping" data-shopping="${id}"${expanded.has(id) ? " open" : ""}>
         <summary>Ingredients &amp; where to shop</summary>
@@ -277,10 +285,21 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
 
   function groceryKey() { return "weekly-grocery-" + dateKey(start); }
 
+  function webMeals(cooks) {
+    const planned = new Set([...cooks.values()].map(entry=>recipeIndex.get(entry.id)));
+    return [...planned].filter(recipe=>recipe?.web);
+  }
+
   function renderGroceries() {
     shoppingItems = groceryItems(calendar);
     root.querySelector("#weekly-groceries-range").textContent = range.formatRange(start,shiftDay(start,6));
-    root.querySelector("#weekly-grocery-items").innerHTML = renderWeeklyGroceries(shoppingItems,read(groceryKey(),{}),measure,groceryGrouping.value);
+    const web = webMeals(weekCooks(calendar));
+    const links = web.map(r=>'<li><a href="' + recipeRoute(r) + '">' + r.name + '</a>' +
+      (r.sources[0].ingredients?.length ? '<small>' + r.sources[0].ingredients.join(" · ") + '</small>' : '') + '</li>');
+    const note = web.length ? '<section class="source-shopping"><h3>Check at the source</h3><p>These meals are separate from the measured list. Open each recipe for the full ingredients and quantities.</p><ul>' +
+      links.join("") + '</ul></section>' : "";
+    root.querySelector("#weekly-grocery-items").innerHTML = note + (shoppingItems.length || !web.length ?
+      renderWeeklyGroceries(shoppingItems,read(groceryKey(),{}),measure,groceryGrouping.value) : "");
   }
 
   function stageCalendar(latest, changes, recordDefaults = false) {
@@ -332,14 +351,14 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     notice(changedElsewhere ? "The calendar changed in another tab" : "Calendar change undone");
   }
 
-  function renderShelf() {
+  function renderShelf(limit = pageSize) {
     const favorites = favoritesOnly ? favoriteIds() : null;
     const list = findRecipes(shelfSearch.value).filter(recipe => !favorites || favorites.has(recipe.id));
     const empty = !favorites ? "No recipes match that search." : favorites.size ? "No favorites match that search." :
       'No favorites yet. <a href="#restaurants">Browse recipes</a> and tap a heart.';
-    shelf.innerHTML = list.length ? list.map(recipe => `<button class="shelf-recipe" type="button" draggable="true" data-drag-recipe="${recipe.id}" data-plan-recipe="${recipe.id}">
-      ${dishPhoto(recipe,true,"")}<span><strong>${recipe.name}</strong><small>${duration(recipe.time)} · ${recipe.cuisine}</small></span>${icon("plus",15)}
-    </button>`).join("") : '<p class="shelf-empty">' + empty + '</p>';
+    shelf.innerHTML = list.length ? list.slice(0,limit).map(recipe => `<button class="shelf-recipe" type="button" draggable="true" data-drag-recipe="${recipe.id}" data-plan-recipe="${recipe.id}">
+      ${dishPhoto(recipe,true,"")}<span><strong>${recipe.name}</strong><small>${caption(recipe)}</small></span>${icon("plus",15)}
+    </button>`).join("") + moreButton(list,limit,"shelf") : '<p class="shelf-empty">' + empty + '</p>';
   }
 
   function showDialog(title, body) {
@@ -353,12 +372,12 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     return Array.from(dialog.querySelectorAll("select"),field=>field.value).join("|");
   }
 
-  function renderPicker() {
+  function renderPicker(limit = pageSize) {
     const field = dialog.querySelector("#picker-search");
     const list = findRecipes(field.value);
-    dialog.querySelector("#picker-results").innerHTML = list.length ? list.map(recipe => `<button type="button" class="picker-result" data-choose-recipe="${recipe.id}">
-      ${dishPhoto(recipe,true,"")}<span><strong>${recipe.name}</strong><small>${duration(recipe.time)} · ${recipe.cuisine}</small></span>${icon("plus",16)}
-    </button>`).join("") : '<p class="shelf-empty">No recipes match that search.</p>';
+    dialog.querySelector("#picker-results").innerHTML = list.length ? list.slice(0,limit).map(recipe => `<button type="button" class="picker-result" data-choose-recipe="${recipe.id}">
+      ${dishPhoto(recipe,true,"")}<span><strong>${recipe.name}</strong><small>${caption(recipe)}</small></span>${icon("plus",16)}
+    </button>`).join("") + moreButton(list,limit,"picker") : '<p class="shelf-empty">No recipes match that search.</p>';
   }
 
   function openPicker(slot) {
@@ -395,7 +414,9 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       });
       return lines.length ? [fullDate.format(day),...lines].join("\n") : "";
     }).filter(Boolean).join("\n\n");
-    const groceries = groceryText(groceryItems(current),read(groceryKey(),{}),measure,groceryGrouping.value);
+    const check = webMeals(cooks).map(r=>r.name + " · " + (r.sources.length > 1 ? new URL(recipeRoute(r),location.href).href : r.sources[0].url));
+    const groceries = [groceryText(groceryItems(current),read(groceryKey(),{}),measure,groceryGrouping.value),
+      check.length ? "Check ingredients and quantities at the source\n" + check.join("\n") : ""].filter(Boolean).join("\n\n");
     showDialog("Share this week", `<textarea class="transfer-text" id="share-week-text" rows="13" aria-label="Meal plan and grocery list" readonly></textarea>
       <div class="transfer-actions"><button class="button dark" type="button" data-copy-week>${icon("copy",16)} Copy plan and groceries</button><p role="status" data-copy-week-status></p></div>`);
     dialog.querySelector("#share-week-text").value = ["Mise meal plan · " + range.formatRange(start,shiftDay(start,6)),
@@ -420,6 +441,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       <select id="swap-priority"><option value="faster">Faster to make</option><option value="protein">Higher in protein</option><option value="ingredients">Closer to my ingredients</option></select></label>
       <button class="button light" type="button" data-back-to-picker>Back to recipe search</button></div>
       <div id="swap-options" class="picker-results"></div><div id="swap-impact"></div>`);
+    if (!current.time) dialog.querySelector("#swap-priority").value = "protein";
     renderSwaps();
     dialog.querySelector("#swap-priority").focus();
   }
@@ -431,10 +453,10 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     const priority = dialog.querySelector("#swap-priority").value;
     const inventory = read("inventory",{});
     const protein = proteinFor(current,existing?.servings);
-    const alternatives = cookingOrder.filter(recipe => recipe !== current);
+    const alternatives = cookingOrder.filter(recipe => !recipe.web && recipe !== current);
     let suggestions;
     if (priority === "ingredients") {
-      const matches = inventory.input?.trim() ? matchInventory(inventory.input,recipes,recipeIngredients,inventory.assumeStaples) : [];
+      const matches = inventory.input?.trim() ? matchInventory(inventory.input,local,recipeIngredients,inventory.assumeStaples) : [];
       const currentScore = matches.find(({recipe}) => recipe === current)?.score ?? 0;
       suggestions = matches.filter(({recipe,score}) => recipe !== current && score > currentScore)
         .map(({recipe,score,missing,check}) => ({recipe,label:score + "% ingredient match · " + (missing.length + check.length) + " to get or check"}));
@@ -508,7 +530,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     plannedRecipe = recipe;
     const today = dateKey(new Date());
     const week = weekDates();
-    showDialog("Plan this recipe", `<p class="planner-dialog-context">${recipe.name}</p><form id="schedule-recipe" class="schedule-recipe">
+    showDialog("Plan this recipe", `<p class="planner-dialog-context">${recipe.name}${recipe.web ? " · " + sourceNames(recipe).join(" · ") : ""}</p><form id="schedule-recipe" class="schedule-recipe">
       <label>Day<select name="day">${week.map(date => `<option value="${dateKey(date)}"${dateKey(date) === today ? " selected" : ""}>${fullDate.format(date)}</option>`).join("")}</select></label>
       <label>Meal<select name="meal">${Object.entries(meals).map(([key,label]) => `<option value="${key}"${key === "dinner" ? " selected" : ""}>${label}</option>`).join("")}</select></label>
       <label>Portion${portionsMenu()}</label>
@@ -547,7 +569,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       inventoryResults.innerHTML = '<p class="matcher-empty">Your closest recipe matches will appear here.</p>';
       return;
     }
-    const list = matchInventory(input,recipes,recipeIngredients,inventoryStaples.checked);
+    const list = matchInventory(input,local,recipeIngredients,inventoryStaples.checked);
     inventoryStatus.textContent = list.length ? list.length + (list.length === 1 ? " recipe match" : " recipe matches") : "No recipe matches yet";
     inventoryResults.innerHTML = list.length ? list.map(({recipe,have,missing,check,score}, index) => {
       const ready = missing.length + check.length === 0;
@@ -821,6 +843,16 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     }
     if (!button) return;
     const data = button.dataset;
+    if (data.moreMeals) {
+      const target = button.parentElement;
+      const previous = target.children.length - 1;
+      const pos = target.scrollTop;
+      if (data.moreMeals === "shelf") renderShelf(Number(data.nextLimit));
+      else renderPicker(Number(data.nextLimit));
+      target.scrollTop = pos;
+      target.children[previous]?.focus({preventScroll:true});
+      return;
+    }
     if (button === groceryButton || button.hasAttribute("data-hide-groceries")) {
       groceryPanel.hidden = !groceryPanel.hidden;
       groceryButton.setAttribute("aria-expanded",String(!groceryPanel.hidden));
@@ -988,6 +1020,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   renderMatches();
   return {
     favorites() { if (favoritesOnly) renderShelf(); },
+    openSchedule,
     openTemplates,
     recommendations:renderWeeklyPicks
   };

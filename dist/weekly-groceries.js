@@ -30,7 +30,7 @@ const pantryWords = /\b(?:sauce|stock|broth|flakes|seeds|ground black pepper|gro
 function groceryName(label, includeWater) {
   const name = shoppingName(label);
   const plain = normalizeText(name);
-  if (/^(?:(?:cold|warm|hot|lukewarm|boiling|just boiled) )?water\b/.test(plain)) return includeWater ? "Water" : null;
+  if (/^(?:(?:cold|warm|hot|lukewarm|boiling|just boiled) )?water$/.test(plain)) return includeWater ? "Water" : null;
   return aliases.find(([,pattern])=>pattern.test(plain))?.[0] ?? name;
 }
 

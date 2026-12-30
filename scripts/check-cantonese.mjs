@@ -72,5 +72,5 @@ assert.deepEqual(translations("Dry mung bean glass noodles"), ["綠豆粉絲","l
 assert.deepEqual(translations("Butter"), ["牛油","ngau4 jau4","黄油","huáng yóu"]);
 assert.match(ingredientTerms("Light soy sauce"), /生抽 saang1 cau1 saang cau/);
 assert.match(ingredientTerms("Butter"), /黄油 huáng yóu/);
-console.log(`Checked ${allRecipes.length} recipes, ${recipeLabels} recipe labels and ${labels.size} total labels.`);
+console.log(`Checked ${allRecipes.filter(r=>!r.web).length} measured recipes, ${recipeLabels} recipe labels and ${labels.size} total labels.`);
 console.log(`Verified ${expected.yue.size} Cantonese and ${expected.cmn.size} Mandarin clips across ${packs.size} packs.`);

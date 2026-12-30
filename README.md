@@ -41,6 +41,16 @@ The Nutrition & Longevity guide links to primary studies and public-health guida
 
 In **Nutrition**, open **Food hacks** for seven ingredient prep techniques and **Protein orders** for example takeout builds and per-serving comparisons from published U.S. menus.
 
+## Recipe library
+
+Open the [library](https://mise-cooking-guide.netlify.app/#restaurants) to search by recipe name, alternate spelling, publisher, or available ingredients. Filters are part of the URL. For example, [Made With Lau chicken recipes](https://mise-cooking-guide.netlify.app/#restaurants?source=lau&type=Chicken) opens a filtered list. Select **Recipe ↗** to visit the publisher, open a card to compare versions, or choose **Plan** to schedule a meal.
+
+The December 2026 snapshot has 2,101 links from The Woks of Life, Doobydobap, Made With Lau, and Maangchi. It draws on their public recipe directories, categories, and sitemaps. It is a curated selection. New posts require an index update. Matching dishes share a card, calendar identity, notes, and favorites. Different fillings or preparations may have their own card. The library contains 143 measured Mise recipes including [Lion’s Head Meatballs](https://mise-cooking-guide.netlify.app/#recipe/lions-head-meatballs) and 1,859 dishes that open on the publishers’ sites.
+
+The directory is available offline. External photos and full publisher recipes require a connection. If a photo cannot load, Mise displays a bowl illustration. Ingredient previews are partial and searchable where available. The shopping list shows linked dishes under **Check at the source**. Only measured Mise recipes contribute to automatic grocery totals and inventory matches.
+
+To update the catalog, edit `dist/recipe-index.js`. Use one entry per dish. For a match to a built-in recipe, reuse its ID and omit `name`. For a new dish, provide a unique ID, a display name and an array of sources. Keep IDs stable across changes so saved meals and notes still resolve. Add alternate versions to the same array and retain the original titles and links. The first entry provides default metadata. Run `node scripts/check-directory.mjs` to check merge targets, publisher hosts, duplicate URLs, titles, search, and grocery handling. Then run `node scripts/build-offline.mjs` to refresh the offline files.
+
 ## Asian grocery haul
 
 Open [one day](https://mise-cooking-guide.netlify.app/#haul) or [seven days](https://mise-cooking-guide.netlify.app/#haul/week) to shop for one person. The week repeats the three recipes daily. The list groups groceries by aisle or meal, includes the original quantities, and keeps a separate checklist for each period on this device. The dry rice estimate assumes about 2.6 times its weight after cooking. Use the cooked weight in the recipe.

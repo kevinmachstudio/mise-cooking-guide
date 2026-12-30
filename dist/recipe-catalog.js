@@ -1,3 +1,4 @@
+import { combineRecipes } from "./recipe-directory.js";
 import { recipes, ingredients } from "./food.js";
 import { restaurantRecipes } from "./restaurants.js";
 import { regionalRecipes } from "./chinese-recipes.js";
@@ -14,7 +15,8 @@ import { mealPicks } from "./meal-picks.js";
 import { sweetPotatoFries } from "./culinary-clips.js";
 
 export const homeCollection = [sweetPotatoFries, ...mealPicks, ...regionalChickenRice, vietnameseFiveSpiceChicken, ...savedRecipeAdditions, nashvilleSandwich, ...breakfastRecipes, ...blackSesameRecipes, ...asianCutRecipes, ...homeRecipes];
-export const allRecipes = [...restaurantRecipes, ...regionalRecipes, ...italianRecipes, ...homeCollection, ...recipes, ...templateRecipes];
+export const localRecipes = [...restaurantRecipes, ...regionalRecipes, ...italianRecipes, ...homeCollection, ...recipes, ...templateRecipes];
+export const allRecipes = combineRecipes(localRecipes);
 
 export function recipeIngredients(r) {
   if (r.displayItems) return r.displayItems;

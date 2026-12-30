@@ -46,6 +46,34 @@ export const koiRecipes = [
 
 export const regionalRecipes = [
   {
+    id:"lions-head-meatballs", region:"east", origin:"Jiangsu", name:"Lion’s Head Meatballs",
+    cuisine:"Jiangsu Chinese", animal:"Pork", time:80, active:30, servings:4, pieces:8,
+    desc:"紅燒獅子頭 · Tender pork meatballs with crunchy water chestnuts, braised in ginger and soy and served with baby bok choy.",
+    inspiration:"This red-braised version of hóng shāo shī zi tóu uses a shallow sear and a covered simmer.",
+    reference:wok("Lion’s Head Meatballs","lions-head-meatballs"),
+    items:[
+      [450,"g","Ground pork, about 20% fat"],[100,"g","Water chestnuts, drained and finely diced"],
+      [1,"","Egg"],[25,"g","Panko breadcrumbs"],[20,"g","Fresh ginger"],[3,"","Scallions"],
+      [1,"tbsp","Shaoxing wine, for the pork"],[1,"tbsp","Light soy sauce, for the pork"],[1,"tbsp","Oyster sauce, for the pork"],
+      [0.5,"tsp","White pepper"],[0.25,"tsp","Five-spice powder"],[1.5,"tsp","Cornstarch, for the pork"],
+      [60,"mL","Water, cold for mixing"],[3,"tbsp","Neutral oil"],[10,"g","Rock sugar"],
+      [1,"tbsp","Shaoxing wine, for the braise"],[1.5,"tbsp","Light soy sauce, for the braise"],
+      [1,"tbsp","Oyster sauce, for the braise"],[360,"mL","Water, for the braise"],
+      [1,"tsp","Cornstarch, for the slurry"],[15,"mL","Water, for the slurry"],
+      [0.25,"tsp","Dark soy sauce"],[0.25,"tsp","Sesame oil"],[300,"g","Baby bok choy, halved"]
+    ],
+    steps:[
+      "Mince a third of the ginger and scallions. Slice the rest, keeping the scallion greens for the finish.",
+      "Stir the minced aromatics into the pork with the egg, panko, white pepper and five-spice. Add the wine, soy, oyster sauce and starch marked for the pork. Beat in the cold mixing water a spoonful at a time until the mixture is tacky. Fold in the water chestnuts.",
+      "Shape two large balls per serving with damp hands. Heat the neutral oil in a deep skillet over medium heat. Brown the meatballs in batches, turning gently. Set them on a plate.",
+      "Leave a thin film of oil and soften the sliced ginger and scallion whites. Add the rock sugar, dark soy, and the wine, sauces and water measured for the braise. Stir to dissolve the sugar.",
+      "Return the meatballs and any juices. Cover and simmer gently for 30–40 minutes, turning halfway through. Check that the centers reach 160°F / 71°C. Steam the bok choy until tender and arrange it around the meatballs.",
+      "Whisk the slurry ingredients until smooth. Stir into the bubbling braising liquid a little at a time until glossy. Finish with sesame oil and scallion greens and spoon over the pork."
+    ],
+    swap:"Finely diced peeled lotus root also gives the meatballs a little crunch.",
+    store:"Keep the meatballs in their braising liquid and cook fresh greens when serving."
+  },
+  {
     id:"di-san-xian",region:"north",origin:"Dongbei",name:"Di San Xian",cuisine:"Northeastern Chinese",animal:"Vegetables",time:35,active:25,servings:3,
     desc:"Eggplant, potato, and green pepper in a glossy garlic-soy sauce.",
     inspiration:"In this Dongbei dish, the three vegetables cook separately first so each keeps its texture.",

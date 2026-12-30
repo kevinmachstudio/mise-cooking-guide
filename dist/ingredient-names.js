@@ -944,4 +944,5 @@ export const ingredientNames = new Map([
   ["za’atar", ["中東香草粉", "zung1 dung1 hoeng1 cou2 fan2", "中东香草粉", "zhōng dōng xiāng cǎo fěn"]],
   ["zucchini", ["翠玉瓜", "ceoi3 juk6 gwaa1", "西葫芦", "xī hú lú"]],
   ["unsweetened shredded coconut", ["無糖椰絲", "mou4 tong4 je4 si1", "无糖椰丝", "wú táng yē sī"]],
+  ["water chestnuts", ["馬蹄", "ma5 tai4", "马蹄", "mǎ tí"]],
 ]);
