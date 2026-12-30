@@ -15,7 +15,7 @@ import { recipeVersion, recipeVersions } from "./recipe-versions.js";
 import { groceryGuide, groceryGuidePage, mountGroceryGuide } from "./grocery-guide.js";
 import { cookingCard, publisherIngredients, showDirections } from "./publisher-view.js";
 import { recipeBrowser, mountRecipeBrowser } from "./recipe-browser.js";
-import { prepareRecipeSearch, recipeSearchData, matchRecipe, sourceNames, sourceLinks, directoryPhoto, publishers } from "./recipe-directory.js";
+import { prepareRecipeSearch, recipeSearchData, matchRecipe, sourceNames, sourceLinks, directoryPhoto, publishers, isCreatorVideo } from "./recipe-directory.js";
 import { homeCollection, localRecipes, allRecipes, recipeIngredients } from "./recipe-catalog.js";
 import { blackSesameVideos } from "./black-sesame-recipes.js";
 import { savedRecipeVideos, savedRecipeReferences } from "./saved-recipe-additions.js";
@@ -24,6 +24,7 @@ import { mealGroups, mealSources, mealVideos } from "./meal-picks.js";
 import { culinaryClips } from "./culinary-clips.js";
 
 const shapes = {
+  play:'<path d="M6 4v16l13-8z" fill="currentColor"/>',
   mark:'<path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
   arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
@@ -134,7 +135,7 @@ const dishPhoto = (recipe, lazy = true, alt = recipe.name) => recipe.web ? direc
 const dayOptions = index => recipes.filter(recipe => recipe.day === index);
 const weekRecipes = () => days.map((_, index) => dayOptions(index).find(recipe => recipe.id === selected[index]) ?? dayOptions(index)[0]);
 const typeLinks = [
-  ["restaurants","bowl","Recipe library","Browse Mise, The Woks of Life, Doobydobap, Made With Lau, and Maangchi.","fern"],
+  ["restaurants","bowl","Recipe library","Browse by dish, ingredient or creator, including W2 Kitchen and Chef Lee.","fern"],
   ["pantry","jar","Pantry staples","The ingredients that build a cuisine.","sage"],
   ["sauces","whisk","Sauce calculator","Easy sauces, scaled to your table.","peach"],
   ["lunches","bowl","5-day lunch plan","Ten high-protein recipes to mix and match.","gold"],
@@ -616,8 +617,21 @@ function cookingSection(r, version) {
     '</ol>' + (r.servings ? '' : '<p class="reference">For larger batches, sear in batches to avoid crowding the pan.</p>') + '</section></div>';
 }
 
+function creatorCaption(r, video) {
+  if (!video) return "";
+  const primary = r.web && r.sources[0] === video;
+  const note = !primary ? "This demonstration is an alternate version. Groceries follow the ingredients below." :
+    video.note ?? (video.site === "ding" ? "Mise suggests the quantities and timing for this home version of Chef Lee’s TVB dish." :
+      "Ingredients from W2 Kitchen’s video description. Steps adapted by Mise.");
+  const reference = video.reference ? ' <a target="_blank" rel="noopener noreferrer" href="'+video.reference+'">Avec Eric recipe ↗</a>' : '';
+  return '<p class="creator-caption"><strong>'+video.alias+'</strong> '+note+reference+'</p>';
+}
+
 function showRecipe(r) {
   const place = restaurants[r.restaurant];
+  const video = r.sources?.find(isCreatorVideo);
+  const watch = video ? '<button class="watch-creator" type="button" data-watch-creator="'+new URL(video.url).searchParams.get("v")+'">'+
+    icon("play",16)+' Watch '+publishers[video.site]+'</button>' : "";
   const byline = r.web ? sourceNames(r).join(" · ") : place ? place.name + " · " + place.place : r.origin ? r.origin + " · " + r.cuisine : r.cuisine;
   displayedVersion = "original";
   displayedRecipe = r;
@@ -627,12 +641,12 @@ function showRecipe(r) {
   const links = sourceLinks(r,duration,icon,new URLSearchParams(returnRoute.split("?")[1]).get("source"));
   const notes = r.web ? "" : '<div class="recipe-notes"><div class="sage"><h3>Substitutions</h3><p>' + (r.swap ?? "Adjust the seasoning to taste.") + '</p></div><div class="gold"><h3>Storage & reheating</h3><p>' + (r.store ?? '') +
     '</p><p>Chill within 2 hours, use within 3–4 days or freeze, and reheat cooked leftovers to 165°F / 74°C.</p></div></div>' + recipeSource(r) + mealRecipeLink(r);
-  recipeDialog.innerHTML = '<div class="recipe-cover">' + dishPhoto(r,false) + '<button class="icon-button" type="button" data-close aria-label="Close recipe">' + icon("x") + '</button></div><div class="recipe-content"><div class="eyebrow"><i></i> ' + byline.toUpperCase() + '</div><h2 id="recipe-title">' + r.name + '</h2>' +
+  recipeDialog.innerHTML = '<div class="recipe-cover">' + dishPhoto(r,false) + watch + '<button class="icon-button" type="button" data-close aria-label="Close recipe">' + icon("x") + '</button></div><div class="recipe-content"><div class="eyebrow"><i></i> ' + byline.toUpperCase() + '</div><h2 id="recipe-title">' + r.name + '</h2>' +
     '<div class="recipe-toolbar">' + (recipeVersions[r.id]?.some(Boolean) ? '<div class="recipe-version-picker" role="group" aria-label="Recipe version">' + versions + '</div>' : "") +
     '<div class="recipe-personal-actions">' + planButton(r, "Add to week") + favoriteButton(r,favoriteIds().has(r.id)) +
     '<button class="button light recipe-tried" type="button" data-tried-recipe="' + r.id + '" aria-pressed="' + triedIds().has(r.id) + '">' + icon("check",16) + ' Tried it</button>' +
     '<button class="button light note-jump" type="button" data-jump-note aria-controls="personal-note">' + icon("note",16) + ' My notes</button></div></div><p class="reference" data-favorite-error role="status" hidden></p>' +
-    (r.web ? cooking + links : links + cooking) + recipeNoteSection() + notes +
+    creatorCaption(r,video) + (r.web ? cooking + links : links + cooking) + recipeNoteSection() + notes +
     (r.sauce ? '<a class="text-link recipe-sauce" href="#sauces/' + r.sauce + '">Related sauce calculator</a>' : '') + '</div>';
   recipeDialog.scrollTop = 0;
   const note = read(recipeNoteKey(r), "");
@@ -869,6 +883,7 @@ window.addEventListener("storage", event => {
   if (event.key === "mise-" + triedRecipesKey || event.key === null) refreshTried();
 });
 recipeDialog.addEventListener("close", () => {
+  if (!recipeDialog.open) recipeDialog.querySelectorAll("iframe").forEach(frame=>frame.remove());
   if (location.hash.startsWith("#recipe/") && !recipeDialog.open) location.hash = returnRoute;
 });
 recipeDialog.addEventListener("input", event => {
@@ -950,6 +965,31 @@ document.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
   const d = button.dataset;
+  if (d.watchCreator) {
+    if (!navigator.onLine) {
+      const caption = recipeDialog.querySelector(".creator-caption");
+      if (!caption.querySelector("[role=status]")) {
+        const status = document.createElement("strong");
+        status.setAttribute("role","status");
+        status.textContent = "Reconnect to watch. You can still use the ingredients and steps below.";
+        caption.prepend(status);
+      }
+      return;
+    }
+    recipeDialog.querySelector(".creator-caption [role=status]")?.remove();
+    const cover = button.closest(".recipe-cover");
+    const player = document.createElement("iframe");
+    player.title = displayedRecipe.name + " · Cooking demonstration";
+    player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    player.allowFullscreen = true;
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    player.src = "https://www.youtube-nocookie.com/embed/" + d.watchCreator + "?playsinline=1&rel=0&autoplay=1";
+    cover.classList.add("playing");
+    cover.querySelector("img").remove();
+    button.replaceWith(player);
+    player.focus({preventScroll:true});
+    return;
+  }
   if (d.planDish) {
     if (planner && recipeDialog.open) {
       recipeDialog.close();

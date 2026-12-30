@@ -305,6 +305,14 @@ dialog::backdrop { background:#122d2899; backdrop-filter:blur(4px); }
 .recipe-cover { position:relative; height:205px; background:var(--soft); }
 .recipe-cover>img { object-position:center 50%; }
 .recipe-cover .icon-button { position:absolute; top:12px; right:12px; }
+.watch-creator { position:absolute; left:16px; bottom:13px; display:inline-flex; align-items:center; gap:7px; min-height:40px; max-width:calc(100% - 32px); padding:8px 15px; background:var(--pine); color:var(--paper); border:1px solid var(--paper); border-radius:28px; font-size:14px; font-weight:700; }
+.watch-creator:hover { background:var(--ink); }
+.recipe-cover.playing { height:auto; padding-top:52px; }
+.recipe-cover.playing .icon-button { top:7px; }
+.recipe-cover.playing iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:var(--ink); }
+.recipe-content .creator-caption { font-size:14px; line-height:1.45; margin:12px 0; }
+.creator-caption strong { display:block; margin-bottom:3px; color:var(--pine); }
+.creator-caption a { text-decoration:underline; }
 .recipe-content { padding:22px 26px; }
 .recipe-content h2 { font:400 clamp(39px,6vw,62px)/.91 var(--serif); letter-spacing:-.022em; margin:9px 0; }
 .recipe-content>p:not(.reference) { color:var(--muted); }

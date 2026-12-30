@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { localRecipes, allRecipes, recipeIngredients } from "../dist/recipe-catalog.js";
 import { recipeIndex } from "../dist/recipe-index.js";
-import { prepareRecipeSearch, publishers, searchRecipes, sourceNames, sourceLinks, directoryPhoto } from "../dist/recipe-directory.js";
+import { prepareRecipeSearch, publishers, searchRecipes, sourceNames, sourceLinks, directoryPhoto, isCreatorVideo } from "../dist/recipe-directory.js";
 import { cookingCard } from "../dist/publisher-view.js";
 import { normalizeText } from "../dist/ingredient-match.js";
 import { groceryTotals } from "../dist/weekly-groceries.js";
@@ -11,13 +11,19 @@ const roots = {
   woks:"https://thewoksoflife.com/",
   maangchi:"https://www.maangchi.com/recipe/",
   dooby:"https://doobydobap.com/recipe/",
-  lau:"https://www.madewithlau.com/recipes/"
+  lau:"https://www.madewithlau.com/recipes/",
+  w2:"https://www.youtube.com/watch?v=",
+  ding:"https://www.youtube.com/watch?v="
 };
 const recipes = new Map(allRecipes.map(r=>[r.id,r]));
 const local = new Set(localRecipes.map(r=>r.id));
 const ids = new Set();
 const titles = new Set();
 const urls = new Set();
+const sharedEpisodes = new Map([
+  ["5OIR0AGIHD4",["ding-fish-maw-cotton-chicken","ding-golden-egg-fish-maw"]],
+  ["nB1IvTkpYho",["ding-sweet-vinegar-chicken","sweet-and-sour-ribs"]]
+]);
 const totals = Object.fromEntries(Object.keys(roots).map(k=>[k,0]));
 const counts = Object.fromEntries(Object.keys(roots).map(k=>[k,0]));
 const safeText = s=>{
@@ -50,21 +56,36 @@ for (const {id,name,sources} of recipeIndex) {
     const {site,url,title,image,alias,ingredients,minutes} = s;
     [url,title,image].forEach(safeText);
     if (alias) safeText(alias);
+    if (s.note) safeText(s.note);
+    if (s.reference) assert.equal(s.reference,"https://www.aveceric.com/all-recipes/anthony-bourdains-seafood-stew");
     ingredients?.forEach(safeText);
     if (minutes!==undefined) assert.ok(Number.isFinite(minutes) && minutes>0);
     assert.ok(Object.hasOwn(roots,site) && url.startsWith(roots[site]) && url!==roots[site],url);
     const img = new URL(image);
     assert.equal(img.protocol,"https:");
-    assert.equal(img.origin,site==="lau" ? "https://cdn.sanity.io" : new URL(roots[site]).origin);
-    const unique = new URL(url).pathname.replace(/\/$/,"");
-    const key = site + unique;
-    assert.ok(!urls.has(key),"Duplicate URL "+url);
-    urls.add(key);
+    if (isCreatorVideo(s)) {
+      const video=new URL(url).searchParams.get("v");
+      assert.match(video,/^[A-Za-z0-9_-]{11}$/);
+      assert.equal(url,roots[site]+video);
+      assert.equal(image,"https://i.ytimg.com/vi/"+video+"/hqdefault.jpg");
+      if (s.sharedEpisode) {
+        const ids=sharedEpisodes.get(video);
+        assert.ok(ids?.includes(id));
+        ids.splice(ids.indexOf(id),1);
+      } else assert.ok(!sharedEpisodes.has(video) && !urls.has(url),url);
+      urls.add(url);
+    } else {
+      assert.equal(img.origin,site==="lau" ? "https://cdn.sanity.io" : new URL(roots[site]).origin);
+      const key=site + new URL(url).pathname.replace(/\/$/,"");
+      assert.ok(!urls.has(key),"Duplicate URL "+url);
+      urls.add(key);
+    }
     totals[site]++;
     assert.ok(html.includes('href="'+url+'"') && html.includes(publishers[site]));
   }
 }
 
+for (const rows of sharedEpisodes.values()) assert.equal(rows.length,0);
 prepareRecipeSearch(allRecipes,recipeIngredients,r=>r.origin);
 const search = (...args)=>searchRecipes(allRecipes,...args);
 for (const [site,total] of Object.entries(counts)) {
@@ -78,8 +99,24 @@ assert.equal(lion.sources[0].url,"https://thewoksoflife.com/lions-head-meatballs
 for (const term of ["lion's head meatball","lion head meatballs","獅子頭","狮子头","shizitou","water chestnuts"]) {
   assert.equal(search(term,"woks","Pork")[0]?.id,lion.id,term);
 }
-assert.deepEqual(search("mapo tofu").map(r=>r.id),["sichuan-mapo-tofu"]);
-assert.deepEqual(new Set(sourceNames(search("麻婆豆腐")[0])),new Set(Object.values(publishers)));
+assert.deepEqual(search("mapo tofu").slice(0,2).map(r=>r.id),["sichuan-mapo-tofu","w2-shiitake-mapo-tofu"]);
+for (const [q,site] of [["Evan Yu","w2"],["W2Kitchen","w2"],["李家鼎","ding"],["鼎爺","ding"]]) {
+  const ids=rows=>new Set(rows.map(r=>r.id));
+  assert.deepEqual(ids(search(q)),ids(search("",site)),q);
+}
+const pasta=recipes.get("w2-sichuan-bolognese"),rice=recipes.get("ding-salted-egg-claypot-rice");
+assert.equal(search("Sichuan Bolognese","w2")[0],pasta);
+assert.equal(search("鹹蛋膶腸肉餅煲仔飯","ding")[0],rice);
+assert.equal(search("豉油王炒麵","ding")[0].id,"woks-cantonese-soy-sauce-pan-fried-noodles");
+assert.equal(pasta.sources[0].url,roots.w2+"cs9P0icFvQE");
+assert.equal(rice.sources[0].url,roots.ding+"3qC-6eSMxhs");
+const dinner=groceryTotals([{id:pasta.id,servings:3},{id:rice.id,servings:1}],recipes,recipeIngredients);
+assert.deepEqual(dinner.find(i=>i.name==="Ground beef").units,[["g",400]]);
+assert.deepEqual(dinner.find(i=>i.name==="Ground pork").units,[["g",90]]);
+assert.deepEqual(dinner.find(i=>i.name==="Dried spaghetti").units,[["g",300,320]]);
+assert.ok(dinner.some(i=>i.name==="Chinese liver sausage"));
+assert.ok(!dinner.some(i=>/chili oil|reserved|rendered/i.test(i.name)));
+assert.deepEqual(new Set(sourceNames(search("麻婆豆腐")[0])),new Set(["woks","dooby","lau","maangchi"].map(k=>publishers[k])));
 for (const [term,expected] of [
   ["비빔밥","maangchi-bibimbap"],["Maangchi kimchi jjigae","maangchi-kimchi-jjigae"],
   ["doobydobap gochujang pasta","dooby-gochujang-pasta-with-prawns"],

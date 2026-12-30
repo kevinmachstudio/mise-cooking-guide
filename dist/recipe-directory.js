@@ -5,8 +5,15 @@ import { ingredientTerms } from "./cantonese.js";
 import { normalizeText } from "./ingredient-match.js";
 
 export const publishers = {
-  woks:"The Woks of Life", dooby:"Doobydobap", lau:"Made With Lau", maangchi:"Maangchi"
+  woks:"The Woks of Life", dooby:"Doobydobap", lau:"Made With Lau", maangchi:"Maangchi",
+  w2:"W2 Kitchen", ding:"Chef Lee · 鼎爺"
 };
+const creatorTerms = {
+  w2:"W2Kitchen Evan Yu W2 Kitchn",
+  ding:"Chef Lee Ka-ting Lee Ka Ting Steve Lee 李家鼎 鼎爺食譜 TVB 健康 生活 360"
+};
+export const isCreatorVideo = source => Object.hasOwn(creatorTerms,source.site);
+
 const dishTypes = [
   ["Noodles", /\b(noodles?|lo mein|chow (?:fun|mein)|ramen|udon|soba|pho|pasta|spaghetti|japchae|kalguksu|guksu|vermicelli|jajangmyeon|jjajangmyeon)\b/],
   ["Rice", /\b(rice|bibimbap|congee|gimbap|kimbap|porridge|juk|sushi|donburi|risotto)\b/],
@@ -33,8 +40,8 @@ export function combineRecipes(local) {
       continue;
     }
     const first = sources[0];
-    const cuisine = first.site === "lau" ? "Cantonese" :
-      first.site === "maangchi" && !first.tags?.includes("not-korean") ? "Korean" : "";
+    const cuisine = first.cuisine ?? (first.site === "lau" ? "Cantonese" :
+      first.site === "maangchi" && !first.tags?.includes("not-korean") ? "Korean" : "");
     const alias = first.alias ?? "";
     const food = buildFood(pantryCards[id]);
     const desc = alias || (normalizeText(name) !== normalizeText(first.title) ? first.title : "");
@@ -65,7 +72,7 @@ export function prepareRecipeSearch(recipes, recipeIngredients, context) {
     const compact = aliases.map(title=>title.replaceAll(" ",""));
     const terms = normalizeText([topic,context(r),r.cuisine,r.origin,r.desc,r.inspiration,
       r.collection === "fusion" ? "Asian fusion" : "",r.web ? "" : "Mise",
-      ...sources.map(s=>s.site),...names,...names.map(n=>n.replaceAll(" ","")),
+      ...sources.flatMap(s=>[s.site,creatorTerms[s.site]]),...names,...names.map(n=>n.replaceAll(" ","")),
       ...ingredients,...extra].join(" "));
     searchData.set(r,{terms,types,title:aliases[0],aliases,compact});
   }

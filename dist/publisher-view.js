@@ -1,6 +1,6 @@
 import { batchLabel } from "./publisher-food.js";
 import { reading } from "./cantonese.js";
-import { publishers } from "./recipe-directory.js";
+import { isCreatorVideo, publishers } from "./recipe-directory.js";
 
 const escape = s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const methodFiles = new Map();
@@ -25,7 +25,7 @@ async function localMethod(r) {
 // also be read on demand and saved locally, keyed to the same edition.
 async function fetchEdition(r) {
   const source = r.sources[0];
-  if (source.site==="maangchi" || r.id==="woks-pupu-platter" || r.id==="woks-duo-jiao-chinese-salted-pickled-chilies") return;
+  if (isCreatorVideo(source) || source.site==="maangchi" || r.id==="woks-pupu-platter" || r.id==="woks-duo-jiao-chinese-salted-pickled-chilies") return;
   const key = new URL("saved-cards/"+r.id,document.baseURI).href;
   const cache = await globalThis.caches?.open("mise-personal-cards-v1").catch(()=>null);
   const stored = await cache?.match(key).catch(()=>null);
