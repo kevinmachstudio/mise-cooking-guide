@@ -1,5 +1,14 @@
 # Mise
 
+This repository serves two independent Netlify sites. Each branch has its own history and build configuration. Keep them separate when publishing changes.
+
+| Site | Production branch | Published directory |
+| --- | --- | --- |
+| [Mise](https://mise-cooking-guide.netlify.app/) | [`main`](https://github.com/kevinmachstudio/mise-cooking-guide/tree/main) | `dist/` |
+| [Bites & Detours](https://bitesanddetours.netlify.app/) | [`bites-and-detours`](https://github.com/kevinmachstudio/mise-cooking-guide/tree/bites-and-detours) | `out/` |
+
+For restaurant and activity updates, edit `lib/places.ts` on `bites-and-detours` and push that branch. The rest of this page covers Mise.
+
 A static field guide for home cooking. Plan meals for the week, match recipes to the ingredients you have, browse regional and restaurant-inspired recipes, and look up pantry staples.
 
 ## Run locally
