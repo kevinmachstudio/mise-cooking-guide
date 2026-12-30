@@ -28,6 +28,7 @@ const aliasGroups = {
   "chicken breast": ["chicken breasts","boneless chicken breast","boneless skinless chicken breast","boneless skinless chicken breasts","chicken cutlet","chicken cutlets"],
   "ground chicken": ["lean ground chicken","chicken mince","minced chicken"],
   "salmon": ["salmon fillet","salmon fillets","skin on salmon","skinless salmon"],
+  "canned tuna": ["canned albacore tuna","canned light tuna","canned tuna in oil or water","tinned tuna","can of tuna"],
   "shrimp": ["prawn","prawns","peeled shrimp","deveined shrimp","peeled and deveined shrimp","jumbo shrimp"],
   "cod": ["skinless cod","cod fillet","cod fillets"],
   "sea bass": ["sea bass fillet","sea bass fillets","black sea bass"],
@@ -113,6 +114,7 @@ const aliasGroups = {
   "white miso": ["shiro miso","white miso paste"],
   "gochujang": ["gochujang paste","korean red pepper paste","korean chili paste"],
   "gochugaru": ["korean chile flakes","korean red pepper flakes"],
+  "dried oregano": ["oregano"],
   "doubanjiang": ["pixian doubanjiang","sichuan chile bean paste","spicy broad bean paste","chili bean paste"],
   "huangdoujiang": ["fermented yellow soybean paste","yellow soybean paste"],
   "tianmianjiang": ["sweet flour sauce","sweet bean sauce"],
@@ -219,9 +221,10 @@ export function matchInventory(text, recipes, recipeIngredients, assumeStaples =
     let matched = 0;
     let total = 0;
     let explicit = 0;
-    for (const [, ,label] of recipeIngredients(recipe)) {
+    for (const [,unit,label] of recipeIngredients(recipe)) {
       const name = shoppingName(label);
-      const keys = ingredientKeys(name);
+      const canned = unit === "can" && aliases.get("canned " + cleanIngredient(name));
+      const keys = canned ? [canned] : ingredientKeys(name);
       if (keys.includes("water")) continue;
       const weight = keys.some(key => substantial.has(key)) ? 3 : 1;
       total += weight;

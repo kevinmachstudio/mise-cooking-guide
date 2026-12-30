@@ -608,8 +608,10 @@ function recipeNoteSection() {
 
 function cookingSection(r, version) {
   const estimate = version === "original" ? estimatedNutrition(r) : estimatedVersionNutrition(r.displayItems,r.servings ?? 1);
+  const variation = r.variation && byId(allRecipes,r.variation);
   return '<p class="recipe-description">' + r.desc + '</p><div class="recipe-meta">' + chip(duration(r.time) + (r.active ? " total" : ""),"clock") +
     (r.active ? chip(duration(r.active) + " hands-on") : "") + chip(r.animal,"bowl") + '</div>' +
+    (variation ? '<p class="reference">Another method · <a class="text-link" href="' + recipeRoute(variation) + '">' + variation.name + '</a></p>' : '') +
     (estimate ? nutrition(estimate) : version === "fitness" ? '<p class="reference">Macro estimate unavailable for this version.</p>' : '') +
     (version !== "original" && returnRoute === "plan" ? '<p class="reference recipe-plan-portion">The calendar uses Original recipe quantities.</p>' : '') +
     '<div class="recipe-columns"><section data-recipe-ingredients>' + recipeIngredientSection(r) + '</section><section><h3>Method</h3><ol class="steps">' +

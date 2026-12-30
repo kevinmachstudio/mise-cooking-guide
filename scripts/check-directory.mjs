@@ -4,7 +4,7 @@ import { localRecipes, allRecipes, recipeIngredients } from "../dist/recipe-cata
 import { recipeIndex } from "../dist/recipe-index.js";
 import { prepareRecipeSearch, publishers, searchRecipes, sourceNames, sourceLinks, directoryPhoto, isCreatorVideo } from "../dist/recipe-directory.js";
 import { cookingCard } from "../dist/publisher-view.js";
-import { normalizeText } from "../dist/ingredient-match.js";
+import { matchInventory, normalizeText } from "../dist/ingredient-match.js";
 import { groceryTotals } from "../dist/weekly-groceries.js";
 
 const roots = {
@@ -93,6 +93,21 @@ for (const [site,total] of Object.entries(counts)) {
   assert.equal(search("",site).length,total);
 }
 assert.equal(search("","mise").length,local.size);
+const tuna = recipes.get("gochugaru-tuna");
+const potatoes = recipes.get("parmesan-roasted-potatoes");
+assert.equal(search("canned tuna","mise","Sides & snacks")[0],tuna);
+assert.equal(search("The insane way to eat canned tuna")[0],tuna);
+assert.equal(search("parmesan roasted potatoes")[0],potatoes);
+assert.equal(recipes.get(potatoes.variation).variation,potatoes.id);
+for (const [recipe, pantry] of [
+  [tuna,"canned tuna, garlic, green onions, sesame seeds, sesame oil, soy sauce, gochugaru"],
+  [potatoes,"potatoes, olive oil, salt, pepper, oregano, garlic powder, parmesan"]
+]) {
+  assert.equal(matchInventory(pantry,[recipe],recipeIngredients,false)[0]?.score,100);
+}
+const snack = groceryTotals([{id:tuna.id,servings:2},{id:potatoes.id,servings:2}],recipes,recipeIngredients);
+assert.deepEqual(snack.find(i=>i.name.startsWith("Albacore tuna")).units,[["can",2]]);
+assert.deepEqual(snack.find(i=>i.name==="Grated Parmesan").units,[["g",20]]);
 const lion = recipes.get("lions-head-meatballs");
 assert.ok(lion.steps.length && lion.servings===4);
 assert.equal(lion.sources[0].url,"https://thewoksoflife.com/lions-head-meatballs/");

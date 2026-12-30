@@ -53,6 +53,9 @@ export function combineRecipes(local) {
 
 const searchData = new WeakMap();
 const nicknames = {
+  "gochugaru-tuna":["The insane way to eat canned tuna","Gochugaru tuna snack","Korean tuna snack"],
+  "roast-potatoes":["Crispy roasted potatoes","Roast potato side dish"],
+  "parmesan-roasted-potatoes":["Parmesan roast potatoes","Garlic and oregano potato side dish"],
   "classic-beef-pho":["Pho","Phở bò","classic beef pho"],
   "lau-chicken-congee":["雞粥","鸡粥"],
   "lions-head-meatballs":["Lion head meatballs","獅子頭","狮子头","shizi tou","si zi tau"]

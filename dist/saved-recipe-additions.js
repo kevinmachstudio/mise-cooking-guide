@@ -21,6 +21,18 @@ export const savedRecipeReferences = [
 
 export const savedRecipeAdditions = [
   {
+    id:"gochugaru-tuna",name:"Spicy Sesame Canned Tuna",origin:"Mise home kitchen",cuisine:"Korean-inspired",animal:"Seafood",time:5,active:5,servings:1,
+    desc:"A five-minute, no-cook snack with grated garlic, green onions and a little heat from gochugaru.",
+    items:[[1,"can","Albacore tuna (5 oz / 142 g), drained"],[.5,"tsp","Grated garlic"],[2,"tbsp","Green onions, thinly sliced"],[1,"tsp","Sesame seeds"],[1,"tsp","Sesame oil"],[1,"tsp","Soy sauce, to taste"],[.5,"tsp","Gochugaru"]],
+    steps:[
+      "Drain the tuna. Leave it in large flakes so it keeps some texture.",
+      "Stir the grated garlic, sesame oil, gochugaru and half the soy sauce together in a small bowl.",
+      "Fold in the tuna and most of the green onions. Taste before adding the remaining soy sauce. Finish with the sesame seeds and the rest of the green onions."
+    ],
+    swap:"Any canned tuna works. If yours is packed in oil, start with half the sesame oil and adjust to taste.",
+    store:"Refrigerate leftovers promptly in a covered container. Serve cold with the sesame seeds sprinkled on just before eating."
+  },
+  {
     id:"coconut-shrimp",name:"Coconut Shrimp",origin:"Mise home kitchen",cuisine:"American",animal:"Seafood",time:30,active:25,servings:4,
     desc:"Juicy shrimp in a crisp coconut and panko crust, with a sweet chili and lime dip.",
     items:[[450,"g","Large raw shrimp, peeled and deveined"],[50,"g","All-purpose flour"],[.5,"tsp","Fine salt"],[2,"","Large eggs"],[65,"g","Unsweetened shredded coconut"],[45,"g","Panko breadcrumbs"],[500,"mL","Neutral frying oil, as needed"],[4,"tbsp","Thai sweet chile sauce"],[1,"tbsp","Fresh lime juice"]],
@@ -60,6 +72,7 @@ export const savedRecipeAdditions = [
   },
   {
     id:"roast-potatoes",name:"Crispy Roast Potatoes",origin:"Home cooking",cuisine:"British",animal:"Vegetables",time:65,active:15,servings:4,
+    variation:"parmesan-roasted-potatoes",
     desc:"Parboiled potatoes with rough, golden edges and fluffy centers.",
     items:[[900,"g","Russet or Yukon Gold potatoes"],[3,"tbsp","Neutral oil"],[1,"tsp","Fine salt, plus more for the boiling water"],[1,"tsp","Chopped rosemary (optional)"]],
     steps:[
@@ -69,6 +82,19 @@ export const savedRecipeAdditions = [
     ],
     swap:"Use thyme instead of rosemary, or add a little garlic powder in the final 10 minutes.",
     store:"Refrigerate for up to 3 days and reheat in a hot oven."
+  },
+  {
+    id:"parmesan-roasted-potatoes",name:"Garlic Parmesan Roasted Potatoes",origin:"Cooking with Chris",cuisine:"Italian-inspired",animal:"Vegetables",time:55,active:10,servings:4,
+    variation:"roast-potatoes",
+    desc:"Quartered potatoes go straight into the oven with garlic, oregano and grated Parmesan. Turn them every 15 minutes for crisp edges on all sides.",
+    items:[[900,"g","Yukon Gold potatoes, small"],[2,"tbsp","Olive oil"],[.75,"tsp","Fine salt"],[.5,"tsp","Ground black pepper"],[1,"tsp","Dried oregano"],[1,"tsp","Garlic powder"],[40,"g","Grated Parmesan"]],
+    steps:[
+      "Heat the oven to 425°F / 220°C. Scrub and dry the potatoes, then cut each one into quarters.",
+      "Toss the potatoes with olive oil, salt, pepper, oregano, garlic powder and grated Parmesan. Spread them cut side down in a single layer on a rimmed sheet pan.",
+      "Roast for 45 minutes, turning the pieces at 15 and 30 minutes. Serve when the edges are golden and crisp and a fork slides easily into the centers."
+    ],
+    swap:"Small red potatoes also work. Choose potatoes of a similar size so the quarters cook evenly.",
+    store:"Refrigerate leftovers in a covered container. Reheat on a sheet pan in a hot oven to crisp the edges again."
   },
   {
     id:"japanese-tofu-miso-soup",name:"Japanese Tofu & Wakame Miso Soup",origin:"Japanese home cooking",cuisine:"Japanese",animal:"Vegetables & tofu",time:15,active:10,servings:2,
