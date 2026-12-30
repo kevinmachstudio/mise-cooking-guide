@@ -3,6 +3,9 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 
 const dist = new URL("../dist/", import.meta.url);
 const template = await readFile(new URL("./sw.template.js", import.meta.url), "utf8");
+// Netlify can stage these files in dist during a Git build but does not serve
+// them. A single 404 would reject cache.addAll and prevent offline installation.
+const excluded = new Set(["sw.js", "netlify.toml", "_headers", "_redirects"]);
 
 async function listFiles(folder = "") {
   const entries = await readdir(new URL(folder, dist), { withFileTypes: true });
@@ -11,7 +14,7 @@ async function listFiles(folder = "") {
     if (entry.name.startsWith(".")) continue;
     const path = folder + entry.name;
     if (entry.isDirectory()) files.push(...await listFiles(path + "/"));
-    if (entry.isFile() && path !== "sw.js") files.push(path);
+    if (entry.isFile() && !excluded.has(path)) files.push(path);
   }
   return files;
 }
