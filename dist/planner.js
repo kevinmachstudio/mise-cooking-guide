@@ -60,39 +60,47 @@ function beforeSlot(first, second) {
 }
 
 export function plannerPage(icon) {
-  return `<div id="planner-page"><section class="planner-intro">
-    <div class="wrap planner-intro-inner">
-      <div><h1>This Week</h1><p>Plan breakfast, lunch, and dinner. Add a recipe to any day.</p></div>
-      <div class="planner-intro-actions"><button type="button" class="button planner-match-link" data-jump-matcher>${icon("basket",19)} Cook from my ingredients</button>
-        <a class="button light" href="#restaurants/breakfast">Breakfast recipes</a>
-        <button type="button" class="button light" data-kitchen-data>Kitchen data</button></div>
-    </div>
-  </section>
-  <section class="wrap planner-body" aria-label="Weekly meal planner">
-    <section class="weekly-picks" aria-labelledby="weekly-picks-title">
-      <h2 id="weekly-picks-title">Top 3 to make this week</h2>
-      <p class="calendar-hint">${icon("grip",16)} <span><span class="calendar-mouse-hint">Drag a pick onto a meal slot.</span><span class="calendar-touch-hint">Touch and hold a pick, then drag it onto a meal slot.</span> Or tap Plan to choose a slot.</span></p>
-      <ul id="weekly-picks-list" class="weekly-picks-list"></ul>
-    </section>
+  return `<section id="planner-page" class="wrap planner-body" aria-label="Weekly meal planner">
     <div class="calendar-toolbar">
-      <div><h2 id="calendar-range" aria-live="polite"></h2><p id="calendar-count"></p></div>
-      <div class="calendar-nav">
-        <button class="button light" type="button" aria-controls="weekly-groceries" aria-expanded="false" data-show-groceries>${icon("basket",17)} Groceries</button>
-        <button class="button light" type="button" data-share-week>${icon("copy",16)} Share week</button>
-        <button class="button light" type="button" data-week-templates>Weekly templates</button>
-        <button class="button light" type="button" data-plan-undo hidden>Undo</button>
+      <h1 id="calendar-range" aria-live="polite"></h1>
+      <p id="calendar-count"></p>
+      <div class="calendar-nav" role="group" aria-label="Choose a week">
         <button class="icon-button" type="button" data-week-move="-7" aria-label="Previous week">${icon("chevron-left",17)}</button>
         <button class="button light" type="button" data-week-today>Today</button>
         <button class="icon-button" type="button" data-week-move="7" aria-label="Next week">${icon("chevron-right",17)}</button>
       </div>
+      <div class="calendar-actions">
+        <button class="button light" type="button" aria-controls="weekly-groceries" aria-expanded="false" data-show-groceries>${icon("basket",17)} Groceries</button>
+        <button class="button light" type="button" data-share-week>${icon("copy",16)} Share week</button>
+        <button class="button light" type="button" data-week-templates>Weekly templates</button>
+        <button class="button light" type="button" data-plan-undo hidden>Undo</button>
+      </div>
     </div>
     <div class="planner-layout">
-      <div><p class="calendar-hint">${icon("grip",17)} <span><span class="calendar-mouse-hint">Drag any part of a meal cell.</span><span class="calendar-touch-hint">Touch and hold a meal cell to drag.</span> Drop on a day heading to keep its meal time.</span></p><div id="calendar-grid" class="calendar-grid"></div><p class="calendar-note">Weekday lunches start with your <a href="#lunches">5-day lunch plan</a>. Calendar edits are saved in this browser.</p></div>
-      <aside class="recipe-shelf" aria-labelledby="shelf-title">
-        <h2 id="shelf-title">Recipe shelf</h2><p>Drag a recipe onto the calendar, or select it to pick a day.</p>
-        <label class="field-search">${icon("search",17)}<input type="search" id="shelf-search" placeholder="Find a recipe" aria-label="Search the recipe shelf" autocomplete="off"></label>
-        <button class="button light shelf-favorites" type="button" data-shelf-favorites aria-pressed="false" aria-controls="shelf-results">${icon("heart",16)} Favorites</button>
-        <div id="shelf-results" class="shelf-results"></div>
+      <div class="planner-schedule">
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <p class="calendar-hint">${icon("grip",17)} <span><span class="calendar-mouse-hint">Drag a meal to move it.</span><span class="calendar-touch-hint">Touch and hold a meal to drag it.</span> Drop on a day heading to keep its meal time.</span></p>
+        <p class="calendar-note">Weekday lunches start with your <a href="#lunches">5-day lunch plan</a>. Calendar edits are saved in this browser.</p>
+        <div class="planner-tools">
+          <button type="button" class="button planner-match-link" data-jump-matcher>${icon("basket",19)} Cook from my ingredients</button>
+          <a class="button light" href="#restaurants/breakfast">Breakfast recipes</a>
+          <button type="button" class="button light" data-kitchen-data>Kitchen data</button>
+        </div>
+      </div>
+      <aside class="planner-sidebar" aria-label="Recipes to plan">
+        <section class="recipe-shelf" aria-labelledby="shelf-title">
+          <div class="shelf-heading">
+            <h2 id="shelf-title">Recipe shelf</h2>
+            <button class="button light shelf-favorites" type="button" data-shelf-favorites aria-pressed="false" aria-controls="shelf-results">${icon("heart",16)} Favorites</button>
+          </div>
+          <p>Drag a recipe to a meal or tap to plan.</p>
+          <label class="field-search">${icon("search",17)}<input type="search" id="shelf-search" placeholder="Find a recipe" aria-label="Search the recipe shelf" autocomplete="off"></label>
+          <div id="shelf-results" class="shelf-results"></div>
+        </section>
+        <section class="weekly-picks" aria-labelledby="weekly-picks-title">
+          <h2 id="weekly-picks-title">Top 3 to make this week</h2>
+          <ul id="weekly-picks-list" class="weekly-picks-list"></ul>
+        </section>
       </aside>
     </div>
     <section id="weekly-groceries" class="weekly-groceries" aria-labelledby="weekly-groceries-title" hidden>
@@ -116,7 +124,7 @@ export function plannerPage(icon) {
       </div>
     </section>
     <dialog id="planner-dialog" aria-labelledby="planner-dialog-title"></dialog>
-  </section></div>`;
+  </section>`;
 }
 
 export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIngredients, recipeRoute, dishPhoto, duration, recipeContext, weekRecipes, numberLabel, measure, copyText, favoriteIds, triedIds}) {
@@ -242,7 +250,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       const isToday = key === today;
       const daily = summarizeMeals(Object.keys(meals).map(meal=>mealAt(calendar,key + "|" + meal)),recipeIndex);
       return `<article class="calendar-day${isToday ? ' current-day' : ''}" data-drop-day="${key}" aria-label="${fullDate.format(day)}">
-        <h3><span class="calendar-weekday">${shortDay.format(day)}</span><time datetime="${key}"${isToday ? ' aria-current="date"' : ''}>${day.getDate()}</time></h3>
+        <h2><span class="calendar-weekday">${shortDay.format(day)}</span><time datetime="${key}"${isToday ? ' aria-current="date"' : ''}>${day.getDate()}</time></h2>
         ${Object.entries(meals).map(([meal, label]) => {
           const slot = key + "|" + meal;
           const entry = mealAt(calendar,slot);
