@@ -15,6 +15,7 @@ export type PassportEntry = {
 const gardenCreamery: PassportEntry = { type: "Food", name: "Garden Creamery", location: "Mission · San Francisco", city: "San Francisco", category: "Ice cream", address: "3566 20th St, San Francisco, CA 94110", website: "https://gardencreamery.com/home/" }
 
 export const recommended: PassportEntry[] = [
+  { type: "Food", name: "Kowloon Tong Dessert Cafe", location: "Richmond District · San Francisco", city: "San Francisco", category: "Hong Kong-style desserts", order: "Mango ice cream, black sesame soup, and egg waffle", address: "393 7th Ave, San Francisco, CA 94118", website: "https://www.kowloontongsf.com/" },
   { type: "Food", name: "Takahashi Market", location: "Downtown · San Mateo", city: "San Mateo", category: "Japanese and Hawaiian market", order: "Unagi/Crawfish Musubi", note: "Made fresh daily and sold first come, first served.", address: "221 S Claremont St, San Mateo, CA 94401", menu: "https://takahashimarket.com/docs/TMarketMenu.pdf" },
   { type: "Food", name: "Sobuneh", note: "West LA breakfast burrito stop.", location: "West Los Angeles", city: "Los Angeles", category: "Breakfast", order: "Breakfast burrito", address: "11419 Santa Monica Blvd, Los Angeles, CA 90025", yelp: "https://www.yelp.com/biz/sobuneh-los-angeles-3", website: "https://sobuneh.com/locations/west-la/" },
   { type: "Food", name: "Soowon Galbi", city: "Los Angeles", location: "Koreatown · Los Angeles", category: "Korean BBQ", address: "856 S Vermont Ave, Los Angeles, CA 90005", website: "https://soowongalbila.com/" },
