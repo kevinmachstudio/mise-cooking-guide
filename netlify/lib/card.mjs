@@ -153,7 +153,7 @@ export function readCard(html, site) {
   $("script,style,noscript,svg,iframe,.wprm-checkbox-container").remove();
   if (site==="maangchi") $(".recipe-card-ingredients > p br").replaceWith("¦");
   $("br").replaceWith(" ");
-  if (site==="woks" || site==="joc") {
+  if (site==="woks") {
     const card=$(".wprm-recipe").has(".wprm-recipe-ingredients").first();
     const amount=text(card.find(".wprm-recipe-servings").first());
     const unit=text(card.find(".wprm-recipe-servings-unit").first());

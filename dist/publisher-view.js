@@ -25,9 +25,6 @@ async function localMethod(r) {
 // also be read on demand and saved locally, keyed to the same edition.
 async function fetchEdition(r) {
   const source = r.sources[0];
-  // Keep adapted directions in sync with the selected batch or filling.
-  if (isCreatorVideo(source) || source.site==="maangchi" || source.shopping || source.tags?.includes("Japanese tableware") ||
-      r.id==="woks-pupu-platter" || r.id==="woks-duo-jiao-chinese-salted-pickled-chilies") return;
   const key = new URL("saved-cards/"+r.id,document.baseURI).href;
   const cache = await globalThis.caches?.open("mise-personal-cards-v1").catch(()=>null);
   const stored = await cache?.match(key).catch(()=>null);
@@ -47,6 +44,10 @@ async function fetchEdition(r) {
 }
 
 export function saveDirections(r) {
+  // Bundled-only editions need neither a network request nor a retry timer.
+  const source = r.sources[0];
+  if (isCreatorVideo(source) || source.site==="maangchi" || source.site==="joc" ||
+      r.id==="woks-pupu-platter" || r.id==="woks-duo-jiao-chinese-salted-pickled-chilies") return Promise.resolve();
   if (!personalCopies.has(r)) {
     const copy=fetchEdition(r).catch(()=>null);
     personalCopies.set(r,copy);

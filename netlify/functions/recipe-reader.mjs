@@ -4,8 +4,7 @@ import { readCard } from "../lib/card.mjs";
 const entries = new Map(recipeIndex.filter(r=>r.name).map(r=>[r.id,r.sources]));
 const origins = {
   woks:"https://thewoksoflife.com", maangchi:"https://www.maangchi.com",
-  lau:"https://www.madewithlau.com", dooby:"https://doobydobap.com",
-  joc:"https://www.justonecookbook.com"
+  lau:"https://www.madewithlau.com", dooby:"https://doobydobap.com"
 };
 const reply = (body,status=200)=>Response.json(body,{status,headers:{
   "Cache-Control":"private, no-store", "X-Content-Type-Options":"nosniff",

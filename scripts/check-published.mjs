@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { allRecipes, recipeIngredients } from "../dist/recipe-catalog.js";
 import { parseIngredient, servingCount } from "../dist/publisher-food.js";
 import { pantryCards } from "../dist/publisher-pantry.js";
-import { methodFile } from "../dist/publisher-view.js";
+import { methodFile, saveDirections } from "../dist/publisher-view.js";
 import { groceryTotals, groceryQuantity, grocerySignature, groceryText } from "../dist/weekly-groceries.js";
 import { recipeIndex } from "../dist/recipe-index.js";
 import { readCard } from "../netlify/lib/card.mjs";
@@ -83,14 +83,7 @@ const batch = imported.find(r=>r.batchOnly);
 assert.deepEqual(groceries(batch.id,1),groceries(batch.id,2));
 const fixture='<div class="recipe-card-ingredients"><h2>Ingredients</h2><ul><li>1 cup rice</li><li>2 eggs</li></ul></div><div class="recipe-card-directions"><ol><li>Cook rice.</li><li>Cook and add eggs.</li></ol></div>';
 assert.equal(readCard(fixture,"maangchi").ingredients[0][1].length,2);
-const japanese=readCard(`<div class="wprm-recipe"><span class="wprm-recipe-servings">4</span>
-  <span class="wprm-recipe-servings-unit">servings</span>
-  <ul class="wprm-recipe-ingredients wprm-recipe-ingredient-group"><li class="wprm-recipe-ingredient">3 eggs</li></ul>
-  <div class="wprm-recipe-instruction-group"><div class="wprm-recipe-instruction-text">Beat eggs.</div></div>
-  </div>`,"joc");
-assert.equal(japanese.yield,"4 servings");
-assert.deepEqual(japanese.ingredients[0][1],["3 eggs"]);
-assert.deepEqual(japanese.method[0][1],["Beat eggs."]);
+assert.equal(await saveDirections(index.get("joc-anpan")),undefined);
 const req=id=>new Request("https://example.org/?id="+id,{headers:{"X-Mise-Reader":"1"}});
 assert.equal((await reader(req("https://example.com/"))).status,404);
 assert.equal((await reader(req("maangchi-bibimbap&version=85"))).status,404);
