@@ -1,3 +1,6 @@
+import { goalField, goalOf, saveStock, smartWeek, stockState, validGoal } from "./meal-ideas.js";
+import { dateKey, shiftDay, weekStart } from "./local-date.js";
+export { dateKey, shiftDay, weekStart };
 import { saveDirections, groceryBasis } from "./publisher-view.js";
 import { publishers, searchRecipes, sourceNames } from "./recipe-directory.js";
 import { reading } from "./cantonese.js";
@@ -6,7 +9,7 @@ import { estimatedNutrition, summarizeMeals, weeklyTemplates } from "./meal-temp
 import { groceryTotals, grocerySignature, groceryQuantity, groceryChanges, groceryText, renderWeeklyGroceries } from "./weekly-groceries.js";
 import { groceryStoreLinks } from "./grocery-guide.js";
 
-const meals = {breakfast:"Breakfast", lunch:"Lunch", dinner:"Dinner"};
+export const meals = {breakfast:"Breakfast", lunch:"Lunch", dinner:"Dinner"};
 const shortDay = new Intl.DateTimeFormat("en-US", {weekday:"short"});
 const fullDate = new Intl.DateTimeFormat("en-US", {weekday:"long", month:"short", day:"numeric"});
 const storageKey = "meal-calendar";
@@ -30,19 +33,6 @@ export function recommendedRecipeIds(week, available, tried) {
   const rotation = remaining.length ? ((offset * 3 % remaining.length) + remaining.length) % remaining.length : 0;
   const ordered = [...curated.filter(id => available.has(id)), ...remaining.slice(rotation), ...remaining.slice(0,rotation)];
   return [...ordered.filter(id => !tried.has(id)), ...ordered.filter(id => tried.has(id))].slice(0,3);
-}
-
-export function shiftDay(date, amount) {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + amount, 12);
-}
-
-export function weekStart(date) {
-  return shiftDay(date, -((date.getDay() + 6) % 7));
-}
-
-export function dateKey(date) {
-  const pad = number => String(number).padStart(2,"0");
-  return date.getFullYear() + "-" + pad(date.getMonth()+1) + "-" + pad(date.getDate());
 }
 
 export function storedMeal(value) {
@@ -75,6 +65,7 @@ export function plannerPage(icon) {
       <div class="calendar-actions">
         <button class="button light" type="button" aria-controls="weekly-groceries" aria-expanded="false" data-show-groceries>${icon("basket",17)} Groceries</button>
         <button class="button light" type="button" data-share-week>${icon("copy",16)} Share week</button>
+        <button class="button dark" type="button" data-smart-week>Smart plan</button>
         <button class="button light" type="button" data-week-templates>Weekly templates</button>
         <button class="button light" type="button" data-plan-undo hidden>Undo</button>
       </div>
@@ -118,6 +109,7 @@ export function plannerPage(icon) {
       <div class="matcher-layout">
         <form id="inventory-form" class="inventory-form">
           <label for="ingredient-inventory">Ingredients on hand</label>
+          <a class="text-link" href="#today/tonight">Manage dates &amp; cook tonight →</a>
           <textarea id="ingredient-inventory" rows="5" placeholder="Chicken thighs, rice, scallions…" required></textarea>
           <p class="inventory-tip">Separate items with commas or new lines. Matches check ingredient names, so confirm quantities in the recipe.</p>
           <label class="staples-toggle"><input type="checkbox" id="inventory-staples" checked> Assume I have plain oil, salt, black pepper, and sugar</label>
@@ -455,6 +447,7 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     const current = recipeIndex.get(existing?.id);
     const priority = dialog.querySelector("#swap-priority").value;
     const inventory = read("inventory",{});
+    inventory.input = stockState(inventory).usable;
     const protein = proteinFor(current,existing?.servings);
     const alternatives = cookingOrder.filter(recipe => !recipe.web && recipe !== current);
     let suggestions;
@@ -542,6 +535,93 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     dialog.querySelector("select").focus();
   }
 
+  let smartDraft;
+  function openSmart() {
+    showDialog("Plan my week",`<form id="smart-week">
+      <p class="planner-dialog-context">${range.formatRange(start,shiftDay(start,6))} · One person</p>
+      ${goalField(goalOf(read))}
+      <label class="smart-keep"><input type="checkbox" name="keep" checked> Keep meals I’ve scheduled</label>
+      <p class="reference">Portions favor ingredients on hand and shared groceries. If a meal has no protein estimate, the other meals aim for their share of the goal. Totals only include known estimates.</p>
+      <div class="smart-tools"><button type="button" class="text-link" data-shuffle>↻ New mix</button>
+      <span role="status" data-smart-status></span></div>
+      <ol class="smart-days"></ol>
+      <div class="smart-confirm"><button type="submit" class="button dark">Apply plan</button>
+      <button type="button" data-close-planner class="button light">Cancel</button></div></form>`);
+    // Give each calendar week its own starting mix, including across DST.
+    smartDraft={seed:Math.floor(Date.UTC(start.getFullYear(),start.getMonth(),start.getDate())/604800000)};
+    previewSmart();
+  }
+
+  function previewSmart() {
+    const form=dialog.querySelector("#smart-week");
+    const goal=Number(form.elements.protein.value);
+    const output=form.querySelector(".smart-days");
+    const status=form.querySelector("[data-smart-status]");
+    const submit=form.querySelector('[type="submit"]');
+    output.innerHTML="";
+    submit.disabled=true;
+    smartDraft.changes=[];
+    if (!validGoal(goal)) {
+      status.textContent="Choose 60–240 g in whole grams.";
+      return;
+    }
+    const current=read(storageKey,{});
+    const locked={};
+    if (form.elements.keep.checked) {
+      const recurring=new Set(Object.keys(read("week",{})).filter(k=>/^[0-4]$/.test(k))
+        .map(i=>dateKey(shiftDay(start,Number(i)))+"|lunch"));
+      for (const slot of slots.keys()) {
+        const entry=mealAt(current,slot);
+        if ((Object.hasOwn(current,slot) || recurring.has(slot)) && recipeIndex.has(entry?.id)) {
+          locked[slot]=entry;
+          if (entry.leftoverOf) locked[entry.leftoverOf]=mealAt(current,entry.leftoverOf);
+        }
+      }
+    }
+    const dates=weekDates();
+    const suggestion=smartWeek({dates,index:recipeIndex,ingredients:recipeIngredients,goal,locked,
+      seed:smartDraft.seed,stock:read("inventory",{}),ratings:read("reviews",{})});
+    if (!suggestion.every(Boolean)) {
+      status.textContent="No eligible recipes. Check your “Make again” ratings.";
+      return;
+    }
+    smartDraft.revision=weekSnapshot(current);
+    smartDraft.goal=goal;
+    let under=0,unknown=0;
+    output.innerHTML=suggestion.map((day,i)=>{
+      const totals=summarizeMeals(Object.values(day),recipeIndex);
+      const partial=totals.count>totals.known;
+      if (partial) unknown++;
+      else if (totals.protein<goal) under++;
+      return `<li><div><b>${shortDay.format(dates[i])} ${dates[i].getDate()}</b><strong>${totals.known?Math.round(totals.protein)+" g":"—"}${partial?" · partial":totals.protein<goal?" · below goal":""}</strong></div>
+        ${Object.entries(day).map(([meal,entry])=>{
+          const slot=dateKey(dates[i])+"|"+meal;
+          if (!locked[slot]) smartDraft.changes.push([slot,entry]);
+          return `<p><span>${meals[meal]}</span>${recipeIndex.get(entry.id).name} · ${numberLabel(entry.servings)}${locked[slot]?" (kept)":""}</p>`;
+        }).join("")}</li>`;
+    }).join("");
+    const count=smartDraft.changes.length;
+    status.textContent=!count ? "All meals kept. Uncheck to replace them." :
+      [count+(count===1?" slot":" slots"),under ? under+" below goal":"",unknown ? unknown+" partial":""].filter(Boolean).join(" · ");
+    submit.textContent=form.elements.keep.checked ? "Apply plan" : "Replace all 21 meals";
+    submit.disabled=!count;
+  }
+
+  function applySmart(form) {
+    if (!smartDraft.changes.length || Number(form.elements.protein.value)!==smartDraft.goal) return;
+    if (weekSnapshot(read(storageKey,{}))!==smartDraft.revision) {
+      previewSmart();
+      form.querySelector("[data-smart-status]").textContent="Calendar changed. Review the new plan.";
+      form.scrollIntoView({block:"start"});
+      return;
+    }
+    if (changeCalendar(smartDraft.changes,"Weekly plan saved",undefined,true)) {
+      if (!write("protein-goal",smartDraft.goal)) notice("Plan saved. Goal could not be updated.");
+      dialog.close();
+    }
+  }
+
+
   function chosenTemplate() {
     return weeklyTemplates.find(item=>item.id === dialog.querySelector("#week-template").value);
   }
@@ -566,9 +646,11 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   }
 
   function renderMatches() {
-    const input = inventoryInput.value.trim();
+    const saved = read("inventory",{});
+    const stock = stockState({...saved,input:inventoryInput.value});
+    const input = stock.usable;
     if (!input) {
-      inventoryStatus.textContent = "";
+      inventoryStatus.textContent = stock.past.length ? "Past dates excluded. Check your fridge." : "";
       inventoryResults.innerHTML = '<p class="matcher-empty">Your closest recipe matches will appear here.</p>';
       return;
     }
@@ -589,7 +671,8 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   }
 
   function submitInventory() {
-    write("inventory",{input:inventoryInput.value, assumeStaples:inventoryStaples.checked});
+    const saved = read("inventory",{});
+    if (!write("inventory",saveStock(inventoryInput.value,inventoryStaples.checked,saved.dates))) notice("Could not save ingredients");
     renderMatches();
   }
 
@@ -873,6 +956,11 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
       renderWeek();
     } else if (button === undo) {
       undoCalendar();
+    } else if (button.hasAttribute("data-smart-week")) {
+      openSmart();
+    } else if (button.hasAttribute("data-shuffle")) {
+      smartDraft.seed++;
+      previewSmart();
     } else if (button.hasAttribute("data-week-templates")) {
       openTemplates();
     } else if (button.hasAttribute("data-share-week")) {
@@ -943,7 +1031,11 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     const completed = shoppingItems.filter(item=>checked[item.key] === grocerySignature(item)).length;
     groceryPanel.querySelector("[data-weekly-progress]").textContent = completed + " of " + shoppingItems.length + " ingredients checked";
   });
+  dialog.addEventListener("input", event => {
+    if (event.target.closest("#smart-week")) previewSmart();
+  });
   dialog.addEventListener("change", event => {
+    if (event.target.closest("#smart-week")) return;
     if (event.target.id === "swap-priority") {
       renderSwaps();
       return;
@@ -961,6 +1053,11 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
     }
   });
   dialog.addEventListener("submit", event => {
+    if (event.target.id === "smart-week") {
+      event.preventDefault();
+      applySmart(event.target);
+      return;
+    }
     if (event.target.id === "move-meal") {
       event.preventDefault();
       const destination = event.target.elements.destination.value;
@@ -1024,7 +1121,12 @@ export function mountPlanner(root, recipes, {icon, read, write, notice, recipeIn
   return {
     favorites() { if (favoritesOnly) renderShelf(); },
     openSchedule,
-    openTemplates,
+    openTemplates,openSmart,
+    pickToday(meal) {
+      const slot=dateKey(new Date())+"|"+meal;
+      if (slots.has(slot)) openPicker(slot);
+    },
+    groceries(){ groceryButton.click(); },
     recommendations:renderWeeklyPicks
   };
 }

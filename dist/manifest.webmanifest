@@ -3,7 +3,7 @@
   "name": "Mise — Home Cooking Guide",
   "short_name": "Mise",
   "description": "Plan your meals, find recipes for ingredients you have, and keep your cooking guide on hand offline.",
-  "start_url": "./#plan",
+  "start_url": "./#today",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fffcf5",

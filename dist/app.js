@@ -1,3 +1,6 @@
+import { showToday } from "./today.js";
+import { dateKey } from "./local-date.js";
+import { mountCooking, ratingSection } from "./cook-mode.js";
 import { buildHaul, haulPage, mountHaul } from "./haul.js";
 import { pronounce, stopReading } from "./pronunciation.js";
 import { reading, ingredientTerms } from "./cantonese.js";
@@ -23,7 +26,11 @@ import { regionalChickenRice } from "./regional-chicken-rice.js";
 import { mealGroups, mealSources, mealVideos } from "./meal-picks.js";
 import { culinaryClips } from "./culinary-clips.js";
 
+const dailyIndex = new Map(allRecipes.map(r=>[r.id,r]));
 const shapes = {
+  edit:'<path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/>',
+  spark:'<path d="M9 4q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8ZM18 2v6m-3-3h6m-2 10v6m-3-3h6"/>',
+  refresh:'<path d="M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6m-5 4a8 8 0 0 0 14 3l3-3m0 6v-6h-6"/>',
   play:'<path d="M6 4v16l13-8z" fill="currentColor"/>',
   mark:'<path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
@@ -59,6 +66,12 @@ const searchInput = document.querySelector("#search-input");
 const searchStatus = document.querySelector("#search-status");
 const searchResults = document.querySelector("#search-results");
 const recipeDialog = document.querySelector("#recipe-dialog");
+const cookDialog = document.querySelector("#cook-dialog");
+const moreNav = document.querySelector("#more-nav");
+document.addEventListener("click",e=>{
+  if (!e.target.closest("#more-nav summary")) moreNav.open=false;
+});
+document.addEventListener("focusin",e=>{if (!moreNav.contains(e.target)) moreNav.open=false;});
 const read = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem("mise-" + key)) ?? fallback; } catch { return fallback; }
 };
@@ -157,7 +170,7 @@ function pantryPage() {
   const visible = pantry.filter(p => pantryRegion === "All" || p.region === pantryRegion);
   const related = localRecipes.filter(r => r.cuisine.toLowerCase().startsWith(item.name.toLowerCase()));
   return sectionIntro("Pantry", "Pantry staples", "Browse " + pantryIndex.length + " ingredient entries across " + pantry.length + " cuisines, with uses and substitutions.", "jar") +
-    '<section class="wrap page-body"><div class="guide-navigation pills"><a href="#pantry" aria-current="page">Pantry staples</a><a href="#pantry/groceries">Grocery guide</a></div><div class="pantry-search"><label class="field-search">' + icon("search",19) + '<input id="pantry-search" type="search" autocomplete="off" placeholder="Try 冬菇, dung1 gu1, or xiāng gū" aria-label="Search pantry ingredients across all cuisines"></label><button class="button light" type="button" data-clear-pantry hidden>Clear</button></div><div id="pantry-matches" hidden><p id="pantry-search-count" aria-live="polite"></p><div id="pantry-results" class="pantry-result-grid"></div></div><div id="pantry-browse"><div class="pills" aria-label="Filter by region">' + regions.map(region => '<button data-region="' + region + '" aria-pressed="' + (pantryRegion === region) + '">' + region + '</button>').join("") + '</div><div class="pantry-layout"><aside class="cuisine-list" aria-label="Choose a cuisine">' +
+    '<section class="wrap page-body"><div class="guide-navigation pills"><a href="#today/tonight">My ingredients</a><a href="#pantry" aria-current="page">Pantry staples</a><a href="#pantry/groceries">Grocery guide</a></div><div class="pantry-search"><label class="field-search">' + icon("search",19) + '<input id="pantry-search" type="search" autocomplete="off" placeholder="Try 冬菇, dung1 gu1, or xiāng gū" aria-label="Search pantry ingredients across all cuisines"></label><button class="button light" type="button" data-clear-pantry hidden>Clear</button></div><div id="pantry-matches" hidden><p id="pantry-search-count" aria-live="polite"></p><div id="pantry-results" class="pantry-result-grid"></div></div><div id="pantry-browse"><div class="pills" aria-label="Filter by region">' + regions.map(region => '<button data-region="' + region + '" aria-pressed="' + (pantryRegion === region) + '">' + region + '</button>').join("") + '</div><div class="pantry-layout"><aside class="cuisine-list" aria-label="Choose a cuisine">' +
     visible.map(p => '<a href="#pantry/' + p.id + '" class="cuisine-choice" ' + (p.id === item.id ? 'aria-current="true"' : '') + '><span class="emblem" aria-hidden="true">' + p.emblem + '</span><span>' + p.name + '</span>' + icon("arrow",16) + '</a>').join("") +
     '</aside><article class="pantry-content"><header class="detail-banner ' + item.color + '"><span class="emblem" aria-hidden="true">' + item.emblem + '</span><div><h2>' + item.name + ' pantry</h2><p>' + item.summary + '</p></div></header><div class="staples">' +
     item.staples.map(([name,desc,swap],i) => '<div class="staple" id="ingredient-' + i + '"><h3>' + name + '</h3>' + reading(name) + '<p>' + desc + '</p><p class="swap"><strong>Swap</strong> ' + swap + '</p></div>').join("") +
@@ -275,12 +288,11 @@ function restaurantCards(items, favorites, compact = false, source = "") {
       const names = sourceNames(r);
       const primary = selected ? publishers[source] : r.web ? names[0] : "Mise";
       const count = names.length + (r.web ? 0 : 1) - 1;
-      const external = selected ?? (r.web ? r.sources[0] : null);
       const footer = '<a href="' + recipeRoute(r) + '" aria-label="View recipe for ' + r.name + '">View recipe</a>';
       const detail = r.web ? (selected?.alias ?? r.desc) : r.cuisine;
       return '<article class="restaurant-recipe dish-card"><a class="library-card restaurant-card" href="' + recipeRoute(r) + '">' +
         dishPhoto(r,true,"") + '<div><div class="restaurant-origin">' + primary + (count > 0 ? ' <span>+ ' + count + '</span>' : '') +
-        (external?.minutes ? ' <small>· ' + duration(external.minutes) + '</small>' : '') +
+        (r.time ? ' <small>· ' + duration(r.time) + '</small>' : '') +
         '</div><h2>' + r.name + '</h2>' + (detail ? '<p>' + detail + '</p>' : '') +
         '</div></a>' + favoriteButton(r,favorites.has(r.id),true) +
         '<div class="dish-footer">' + footer + planButton(r) + '</div></article>';
@@ -344,13 +356,31 @@ const cookingPaths = [
 ];
 
 function cookingLevels() {
-  return '<section class="wrap page-body cooking-levels">' + cookingPaths.map(([cuisine, steps]) =>
-    '<section><h2>' + cuisine + '</h2><ol>' + steps.map(([name, url, skill, extra]) =>
-      '<li><a href="' + url + '">' + name + '</a>' +
-      (extra ? ' <a class="text-link" href="' + extra[1] + '">' + extra[0] + ' ↗</a>' : '') +
-      '<p>' + skill + '</p></li>'
-    ).join("") + '</ol></section>'
-  ).join("") + '</section>';
+  const reviews=read("reviews",{});
+  const rated=Object.keys(reviews).filter(id=>dailyIndex.has(id))
+    .sort((a,b)=>reviews[b].date.localeCompare(reviews[a].date) || reviews[b].taste-reviews[a].taste);
+  const done=url=>reviews[url.slice("#recipe/".length)]?.mastered;
+  const paths=cookingPaths.map(([cuisine,steps])=>{
+    const next=steps.findIndex(([,url])=>!done(url));
+    const count=steps.filter(([,url])=>done(url)).length;
+    return `<section><h2>${cuisine} <small>${count} / ${steps.length} mastered</small></h2><ol>
+      ${steps.map(([name,url,skill,extra],i)=>{
+        const mastered=done(url);
+        const locked=!mastered && i>next;
+        return `<li class="${locked?"locked":mastered?"mastered":"next"}">
+          ${locked ? `<strong>${name}</strong>`:`<a href="${url}">${name}</a>`}
+          <small>${mastered?"✓ Mastered":locked?"Unlock after "+steps[i-1][0]:"Up next"}</small>
+          <p>${skill}</p>${extra&&!locked?`<a class="text-link" href="${extra[1]}">${extra[0]} ↗</a>`:""}</li>`;
+      }).join("")}</ol></section>`;
+  }).join("");
+  const list=rated.map(id=>{
+    const r=dailyIndex.get(id);
+    const v=reviews[id];
+    const details=[v.taste&&v.taste+"/5 taste",v.difficulty,v.minutes&&v.minutes+" min",v.again&&"Make again · "+v.again,v.mastered&&"Mastered"].filter(Boolean);
+    return `<a class="review-row" href="${recipeRoute(r)}">${dishPhoto(r,true,"")}<span><b>${r.name}</b><small>${details.join(" · ")||"Tried"}</small></span>${icon("chevron-right",16)}</a>`;
+  }).join("");
+  return `<section class="wrap page-body cooking-levels">${paths}</section>
+    <section class="wrap review-history"><h2>My ratings</h2>${list||"<p>Rate a dish from its recipe or when you finish cook mode.</p>"}</section>`;
 }
 
 function restaurantPage(filter, region) {
@@ -358,7 +388,7 @@ function restaurantPage(filter, region) {
   const active = filters.some(([id]) => id === filter) ? filter : "all";
   if (active === "all") return recipeBrowser(filters, icon);
   if (active === "levels") {
-    return sectionIntro("Recipes","Cooking levels","Choose a cuisine and cook through the recipes from easier to harder.", "book") +
+    return sectionIntro("Recipes","Cooking levels","Mark a dish mastered in My rating to unlock the next step. Every dish is also available in Recipes.", "book") +
       '<div class="wrap pills"><a href="#restaurants">All recipes</a><a href="#restaurants/levels" aria-current="page">Cooking levels</a></div>' + cookingLevels();
   }
   const activeRegion = Object.hasOwn(chineseRegions,region) ? region : "all";
@@ -645,10 +675,10 @@ function showRecipe(r) {
     '</p><p>Chill within 2 hours, use within 3–4 days or freeze, and reheat cooked leftovers to 165°F / 74°C.</p></div></div>' + recipeSource(r) + mealRecipeLink(r);
   recipeDialog.innerHTML = '<div class="recipe-cover">' + dishPhoto(r,false) + watch + '<button class="icon-button" type="button" data-close aria-label="Close recipe">' + icon("x") + '</button></div><div class="recipe-content"><div class="eyebrow"><i></i> ' + byline.toUpperCase() + '</div><h2 id="recipe-title">' + r.name + '</h2>' +
     '<div class="recipe-toolbar">' + (recipeVersions[r.id]?.some(Boolean) ? '<div class="recipe-version-picker" role="group" aria-label="Recipe version">' + versions + '</div>' : "") +
-    '<div class="recipe-personal-actions">' + planButton(r, "Add to week") + favoriteButton(r,favoriteIds().has(r.id)) +
+    '<div class="recipe-personal-actions"><button class="button dark" type="button" data-cook>' + icon("play",15) + ' Cook mode</button>' + planButton(r, "Add to week") + favoriteButton(r,favoriteIds().has(r.id)) +
     '<button class="button light recipe-tried" type="button" data-tried-recipe="' + r.id + '" aria-pressed="' + triedIds().has(r.id) + '">' + icon("check",16) + ' Tried it</button>' +
-    '<button class="button light note-jump" type="button" data-jump-note aria-controls="personal-note">' + icon("note",16) + ' My notes</button></div></div><p class="reference" data-favorite-error role="status" hidden></p>' +
-    creatorCaption(r,video) + (r.web ? cooking + links : links + cooking) + recipeNoteSection() + notes +
+    '<button class="button light" type="button" data-rate>Rate</button><button class="button light note-jump" type="button" data-jump-note aria-controls="personal-note">' + icon("note",16) + ' My notes</button></div></div><p class="reference" data-favorite-error role="status" hidden></p>' +
+    '<p class="reference" role="status" data-cook-status></p>' + creatorCaption(r,video) + (r.web ? cooking + links : links + cooking) + ratingSection(r,read) + recipeNoteSection() + notes +
     (r.sauce ? '<a class="text-link recipe-sauce" href="#sauces/' + r.sauce + '">Related sauce calculator</a>' : '') + '</div>';
   recipeDialog.scrollTop = 0;
   const note = read(recipeNoteKey(r), "");
@@ -733,7 +763,8 @@ searchResults.addEventListener("click", event => {
 
 function renderRoute(reset = false, requestedFocus = "") {
   const [section, id, sub] = location.hash.slice(1).split("?")[0].split("/");
-  const route = ["plan","home","restaurants","pantry","sauces","lunches","meat","nutrition","haul"].includes(section) ? section : "plan";
+  if (cookDialog.open) cookDialog.close();
+  const route = ["today","plan","home","restaurants","pantry","sauces","lunches","meat","nutrition","haul"].includes(section) ? section : "today";
   if (section === "recipe") {
     const r = byId(allRecipes,id);
     if (r) {
@@ -763,6 +794,11 @@ function renderRoute(reset = false, requestedFocus = "") {
   const restoringRecipe = closedRecipe && currentRoute === hash;
   currentRoute = hash;
   hero.hidden = route !== "home";
+  if (restoringRecipe && route === "today" && (id==="tonight" || id==="soon") &&
+      view.querySelector("#daily-page")?.dataset.date===dateKey(new Date())) {
+    document.title = "Cook tonight — Mise";
+    return;
+  }
   if (restoringRecipe && route === "plan") {
     document.title = "This Week — Mise";
     return;
@@ -776,7 +812,9 @@ function renderRoute(reset = false, requestedFocus = "") {
   let animal;
   let active;
   let target;
-  if (route === "plan") {
+  if (route === "today") {
+    markup = '<section class="wrap daily" id="daily-page"></section>';
+  } else if (route === "plan") {
     markup = plannerPage(icon);
   } else if (route === "haul") {
     haul = buildHaul(id === "week" ? 7 : 1);
@@ -818,6 +856,10 @@ function renderRoute(reset = false, requestedFocus = "") {
     markup = home();
   }
   view.innerHTML = markup;
+  if (route==="today") showToday(view.querySelector("#daily-page"),{
+    index:dailyIndex,recipes:allRecipes,ingredients:recipeIngredients,read,write,notice,icon,dishPhoto,numberLabel,
+    duration,weekRecipes,triedIds,favoriteIds
+  },id);
   planner = route === "plan" ? mountPlanner(view.querySelector("#planner-page"), allRecipes, {icon, read, write, notice, recipeIngredients, recipeRoute, dishPhoto, duration, weekRecipes, numberLabel, measure, copyText, favoriteIds, triedIds}) : null;
   if (route === "restaurants" && view.querySelector("#library-results")) {
     const first = byId(allRecipes,"lions-head-meatballs");
@@ -835,6 +877,16 @@ function renderRoute(reset = false, requestedFocus = "") {
     if (meal) planner.openSchedule(meal,plannedServings);
     plannedServings=undefined;
   }
+  if (route==="plan" && ["smart","pick","groceries"].includes(id)) {
+    currentRoute="plan";
+    history.replaceState(null,"","#plan");
+    if (id==="smart") planner.openSmart();
+    if (id==="pick") planner.pickToday(sub);
+    if (id==="groceries") {
+      planner.groceries();
+      reset=false;
+    }
+  }
   if (haul) mountHaul(view.querySelector("#haul-page"),haul,{read,write,notice,measure,stopReading});
   if (route === "plan" && id === "haul") {
     planner.openTemplates("asian-haul");
@@ -848,7 +900,7 @@ function renderRoute(reset = false, requestedFocus = "") {
     if (link.hash === "#" + route) link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
   });
-  document.title = ({"plan":"This Week — Mise","haul":"Asian grocery haul — Mise","home":"Mise — The home cook’s field guide","restaurants":"Recipe library — Mise","pantry":"Pantry staples — Mise","sauces":"Sauce calculator — Mise","lunches":"5 Days of High-Protein Asian Lunches — Mise","meat":"Meat & cuts — Mise","nutrition":"Nutrition & longevity — Mise"})[route];
+  document.title = ({"today":id==="tonight"||id==="soon"?"Cook tonight — Mise":"Today — Mise","plan":"This Week — Mise","haul":"Asian grocery haul — Mise","home":"Mise — The home cook’s field guide","restaurants":"Recipe library — Mise","pantry":"Pantry staples — Mise","sauces":"Sauce calculator — Mise","lunches":"5 Days of High-Protein Asian Lunches — Mise","meat":"Meat & cuts — Mise","nutrition":"Nutrition & longevity — Mise"})[route];
   if (route === "restaurants" && id === "breakfast") document.title = "Breakfast meals — Mise";
   if (route === "restaurants" && id === "black-sesame") document.title = "Black sesame recipes — Mise";
   if (route === "restaurants" && id === "saved-recipes") document.title = "Saved recipes — Mise";
@@ -866,6 +918,7 @@ function renderRoute(reset = false, requestedFocus = "") {
   }
   if (haul && !viewChanged && !restoringRecipe) view.querySelector(".haul-range [aria-current]").focus({preventScroll:true});
   if (route === "nutrition" && !viewChanged && !restoringRecipe) view.querySelector('.health-nav a[aria-current="page"]')?.focus({preventScroll:true});
+  if (reset && route==="today" && !restoringRecipe) window.scrollTo(0,0);
   if (reset && target) {
     const el = view.querySelector(target);
     el?.classList.add("target");
@@ -881,9 +934,22 @@ window.addEventListener("hashchange", () => {
 window.addEventListener("pagehide", stopReading);
 document.addEventListener("close", stopReading, true);
 window.addEventListener("storage", event => {
+  if (currentRoute==="today" && !document.querySelector("dialog[open]") && !view.querySelector(".add-task:not([hidden])") &&
+    (event.key===null || /^mise-(?:meal-calendar|week|protein-goal|reviews|inventory|prep-|tried-recipes)/.test(event.key))) {
+    selected=Object.assign({},read("week",{}));
+    renderRoute(false);
+  }
   if (event.key === "mise-" + favoriteRecipesKey || event.key === null) refreshFavorites();
   if (event.key === "mise-" + triedRecipesKey || event.key === null) refreshTried();
 });
+mountCooking(recipeDialog,cookDialog,{read,write,triedIds,refreshTried,current:()=>displayedRecipe,icon,stopReading});
+function refreshDay() {
+  const page=view.querySelector("#daily-page");
+  if (page && !document.hidden && !document.querySelector("dialog[open]") && page.dataset.date!==dateKey(new Date())) renderRoute(false);
+}
+document.addEventListener("visibilitychange",refreshDay);
+window.addEventListener("pageshow",refreshDay);
+setInterval(refreshDay,60000);
 recipeDialog.addEventListener("close", () => {
   if (!recipeDialog.open) recipeDialog.querySelectorAll("iframe").forEach(frame=>frame.remove());
   if (location.hash.startsWith("#recipe/") && !recipeDialog.open) location.hash = returnRoute;
@@ -940,11 +1006,13 @@ function escapeDialog(event, dialog) {
 }
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape" || event.isComposing) return;
+  if (moreNav.open) { moreNav.open=false;moreNav.querySelector("summary").focus();return; }
+  if (cookDialog.open) { event.preventDefault();cookDialog.querySelector("[data-exit]").click();return; }
   const dialog = document.querySelector("dialog[open]");
   if (dialog) escapeDialog(event,dialog);
 }, true);
 document.addEventListener("cancel", event => {
-  if (event.target.matches("dialog[open]")) escapeDialog(event,event.target);
+  if (!event.defaultPrevented && event.target.matches("dialog[open]")) escapeDialog(event,event.target);
 }, true);
 document.addEventListener("input", event => {
   if (event.target.id === "pantry-search") updatePantrySearch(event.target);
@@ -998,7 +1066,7 @@ document.addEventListener("click", event => {
       planner.openSchedule(byId(allRecipes,d.planDish),recipePortions);
     } else {
       const r=byId(allRecipes,d.planDish);
-      if (recipeDialog.open && r.web && !r.batchOnly) plannedServings=recipePortions;
+      if (recipeDialog.open && !r.batchOnly && (r.web || recipePortions!==(r.servings??1))) plannedServings=recipePortions;
       location.hash = "plan/add/" + d.planDish;
     }
     return;
@@ -1103,4 +1171,10 @@ mountKitchenData({
     notice("Kitchen data restored");
   }
 });
+// Existing installations may still launch from the previous manifest's #plan URL.
+// Leave in-app links, browser bookmarks, history and explicit reloads intact.
+if (location.hash==="#plan" && (navigator.standalone || matchMedia("(display-mode: standalone)").matches) &&
+    performance.getEntriesByType("navigation")[0]?.type==="navigate") {
+  history.replaceState(null,"","#today");
+}
 renderRoute(true);

@@ -1,3 +1,4 @@
+import { timeFilter, inTime } from "./meal-ideas.js";
 import { dishFilters, publishers, searchRecipes } from "./recipe-directory.js";
 
 const sources = [["","All sources"],["mise","Mise kitchen"],...Object.entries(publishers)];
@@ -12,6 +13,7 @@ export function recipeBrowser(collections,icon) {
     <div class="catalog-filter">
       <label class="field-search">${icon("search",19)}<input type="search" autocomplete="off" aria-label="Search recipe library" id="library-query" placeholder="Search dishes, ingredients or cooks"></label>
       <select aria-label="Dish type" id="library-type"><option value="">All dish types</option>${dishFilters.map(type=>'<option>'+type+'</option>').join("")}</select>
+      ${timeFilter("library-time")}
       <select aria-label="More collections" id="library-collections"><option value="">More collections</option>${collections.slice(4).map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join("")}</select>
     </div>
     <div class="pills catalog-sources" role="group" aria-label="Filter by source">
@@ -32,6 +34,7 @@ export function mountRecipeBrowser(root,recipes,cards,updateRoute) {
   const params = new URLSearchParams(location.hash.split("?")[1]);
   const input = root.querySelector("#library-query");
   const type = root.querySelector("#library-type");
+  const time = root.querySelector("#library-time");
   const filters = root.querySelectorAll("[data-publisher]");
   const results = root.querySelector("#library-results");
   const status = root.querySelector("#library-count");
@@ -40,6 +43,7 @@ export function mountRecipeBrowser(root,recipes,cards,updateRoute) {
   let source = sources.find(([id])=>id===params.get("source"))?.[0] ?? "";
   input.value = params.get("q") ?? "";
   if (dishFilters.includes(params.get("type"))) type.value = params.get("type");
+  if (["15","30","60"].includes(params.get("time"))) time.value = params.get("time");
   let matches;
   let shown;
   function next() {
@@ -56,21 +60,23 @@ export function mountRecipeBrowser(root,recipes,cards,updateRoute) {
     if (source) nextParams.set("source",source);
     if (input.value.trim()) nextParams.set("q",input.value.trim());
     if (type.value) nextParams.set("type",type.value);
+    if (time.value) nextParams.set("time",time.value);
     clear.hidden = !nextParams.toString();
     if (writeURL) updateRoute("restaurants" + (clear.hidden ? "" : "?" + nextParams));
-    matches = searchRecipes(recipes,input.value,source,type.value);
+    matches = searchRecipes(recipes,input.value,source,type.value).filter(r=>inTime(r,time.value));
     shown = 0;
     results.innerHTML = matches.length ? "" : '<p class="favorites-empty">No dishes match. Try another name or clear the filters.</p>';
     next();
   }
   input.addEventListener("input",()=>filter());
+  time.addEventListener("change",()=>filter());
   type.addEventListener("change",()=>filter());
   root.querySelector("#library-collections").addEventListener("change",event=>{
     if (event.target.value) location.hash = "restaurants/"+event.target.value;
   });
   for (const b of filters) b.addEventListener("click",()=>{ source = b.dataset.publisher; filter(); });
   clear.addEventListener("click",()=>{
-    source = input.value = type.value = "";
+    source = input.value = type.value = time.value = "";
     filter();
     input.focus();
   });

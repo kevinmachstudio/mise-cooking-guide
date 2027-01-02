@@ -208,9 +208,32 @@ export function parseInventory(text) {
   return items;
 }
 
+// The library and planner share normalized ingredient names. Cache the static
+// recipe side so editing the fridge does not reparse 33,000 lines per keystroke.
+const partCache = new WeakMap();
+export function ingredientParts(recipe, recipeIngredients) {
+  const cached = partCache.get(recipe);
+  if (cached?.source===recipeIngredients) return cached.parts;
+  const parts = [];
+  for (const [,unit,label] of recipeIngredients(recipe)) {
+    const name = shoppingName(label);
+    const canned = unit === "can" && aliases.get("canned " + cleanIngredient(name));
+    const keys = canned ? [canned] : ingredientKeys(name);
+    if (keys.includes("water")) continue;
+    const weight = keys.some(key => substantial.has(key)) ? 3 : 1;
+    parts.push({name,keys,weight});
+  }
+  partCache.set(recipe,{source:recipeIngredients,parts});
+  return parts;
+}
+
+export function possibleIngredients(inventory) {
+  return new Set([...inventory].flatMap(key => Object.hasOwn(broadChoices,key) ? broadChoices[key] : []));
+}
+
 export function matchInventory(text, recipes, recipeIngredients, assumeStaples = true) {
   const inventory = parseInventory(text);
-  const checkKeys = new Set([...inventory].flatMap(key => broadChoices[key] ?? []));
+  const checkKeys = possibleIngredients(inventory);
   // A generic stock recipe can use either poultry or beef stock.
   if (inventory.has("chicken stock") || inventory.has("beef stock")) inventory.add("stock");
   if (inventory.has("lime") && inventory.has("fish sauce") && (assumeStaples || inventory.has("sugar"))) inventory.add("lime and fish sauce dressing");
@@ -221,12 +244,7 @@ export function matchInventory(text, recipes, recipeIngredients, assumeStaples =
     let matched = 0;
     let total = 0;
     let explicit = 0;
-    for (const [,unit,label] of recipeIngredients(recipe)) {
-      const name = shoppingName(label);
-      const canned = unit === "can" && aliases.get("canned " + cleanIngredient(name));
-      const keys = canned ? [canned] : ingredientKeys(name);
-      if (keys.includes("water")) continue;
-      const weight = keys.some(key => substantial.has(key)) ? 3 : 1;
+    for (const {name,keys,weight} of ingredientParts(recipe,recipeIngredients)) {
       total += weight;
       const exact = keys.some(key => inventory.has(key));
       if (exact || (assumeStaples && keys.some(key => essentials.has(key)))) {

@@ -11,6 +11,16 @@ For restaurant and activity updates, edit `lib/places.ts` on `bites-and-detours`
 
 A static field guide for home cooking. Plan meals for the week, match recipes to the ingredients you have, browse regional and restaurant-inspired recipes, and look up pantry staples.
 
+## Daily cooking
+
+Mise opens on **Today**. The meals and portions come from **This Week**. Tap an empty slot to pick a recipe, or open a planned dish to cook it. Check off prep tasks for today and see what you may need to thaw in the fridge for tomorrow. Your daily suggestion skips recipes you’ve tried or scheduled this week.
+
+- **Plan my week** previews seven days for one person. Tap the protein ring to change the default goal of 160 g. Suggestions use the 17 recipes with protein estimates, prioritize shared groceries and skip dishes rated “Make again? No”. The preview keeps scheduled meals by default. If a dish has no estimate, the remaining meals aim for their share of the daily goal. The total only counts known estimates. Use **Undo** in the calendar to reverse the last edit.
+- **Cook tonight** ranks dishes against ingredients on hand. Add optional use-by dates, prioritize the next three days or look for ingredients shared with the weekly plan. An ingredient past its date stays visible until you remove it, and no longer counts toward matches. Check quantities and food safety before cooking. Both this view and **Recipes** offer 15, 30 and 60 minute filters.
+- **Cook mode** shows one step at a time, with adjustable timers and screen wake lock on supported devices. Keep cook mode open for timer alerts. **Finish & rate** fills in elapsed minutes and opens the personal rating form. Mark a dish mastered to progress through **Cooking levels**. All dishes stay searchable in **Recipes**.
+
+Ratings, prep checklists, the goal and inventory dates are local to this browser and included in **More → Kitchen data** backups.
+
 ## Run locally
 
 ```sh

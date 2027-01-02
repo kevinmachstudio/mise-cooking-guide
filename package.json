@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-offline.mjs",
-    "test": "node scripts/check-directory.mjs && node scripts/check-published.mjs && node scripts/check-cantonese.mjs && node scripts/check-haul.mjs"
+    "test": "node scripts/check-directory.mjs && node scripts/check-published.mjs && node scripts/check-cantonese.mjs && node scripts/check-haul.mjs && node scripts/check-daily.mjs"
   },
   "dependencies": {
     "cheerio": "1.2.0"

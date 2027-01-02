@@ -1,3 +1,4 @@
+import { validGoal } from "./meal-ideas.js";
 const prefix = "mise-";
 const mealSlot = /^\d{4}-\d{2}-\d{2}\|(?:breakfast|lunch|dinner)$/;
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -7,7 +8,7 @@ export const favoriteRecipesKey = "favorite-recipes";
 export const triedRecipesKey = "tried-recipes";
 
 function backupKey(key) {
-  return key === favoriteRecipesKey || key === triedRecipesKey || /^(?:week|portions|sauce-portions|inventory|meal-calendar|grocery-grouping|recipe-note-[a-z0-9-]+|weekly-grocery-\d{4}-\d{2}-\d{2}|groceries-[a-z0-9-]+-[1-8])$/.test(key);
+  return key === favoriteRecipesKey || key === triedRecipesKey || /^(?:reviews|protein-goal|prep-\d{4}-\d{2}-\d{2}|week|portions|sauce-portions|inventory|meal-calendar|grocery-grouping|recipe-note-[a-z0-9-]+|weekly-grocery-\d{4}-\d{2}-\d{2}|groceries-[a-z0-9-]+-[1-8])$/.test(key);
 }
 
 export function makeBackup(storage) {
@@ -29,7 +30,14 @@ export function parseBackup(text, recipes, storedMeal) {
     if (key === "grocery-grouping") return value === "aisle" || value === "cuisine";
     if (key === "week") return entriesMatch(value,(day,id) => /^[0-4]$/.test(day) && byId.get(id)?.day === Number(day));
     if (key === "portions" || key === "sauce-portions") return Number.isInteger(value) && value >= 1 && value <= (key === "portions" ? 8 : 12);
-    if (key === "inventory") return isRecord(value) && typeof value.input === "string" && typeof value.assumeStaples === "boolean";
+    if (key === "protein-goal") return validGoal(value);
+    if (key === "reviews") return entriesMatch(value,(id,row)=>byId.has(id) && isRecord(row) &&
+      [1,2,3,4,5,null].includes(row.taste) && ["","easy","medium","hard"].includes(row.difficulty) &&
+      (row.minutes===null || Number.isInteger(row.minutes) && row.minutes>=1 && row.minutes<=10080) &&
+      ["","yes","maybe","no"].includes(row.again) && typeof row.mastered==="boolean" && typeof row.date==="string" && /^\d{4}-\d\d-\d\d$/.test(row.date));
+    if (key.startsWith("prep-")) return isRecord(value) && [value.done,value.extra].every(list=>Array.isArray(list) && list.every(t=>typeof t==="string"));
+    if (key === "inventory") return isRecord(value) && typeof value.input === "string" && typeof value.assumeStaples === "boolean" &&
+      (value.dates===undefined || entriesMatch(value.dates,(name,date)=>typeof date==="string" && /^\d{4}-\d\d-\d\d$/.test(date)));
     if (key === "meal-calendar") return entriesMatch(value,(slot,item) => {
       const meal = storedMeal(item);
       return mealSlot.test(slot) && (item === null || (byId.has(meal?.id) && (meal.leftoverOf === undefined || (typeof meal.leftoverOf === "string" && mealSlot.test(meal.leftoverOf)))));
@@ -46,7 +54,7 @@ export function restoreBackup(storage, data) {
   const changes = Object.entries(data).map(([key,value]) => {
     const fullKey = prefix + key;
     const before = storage.getItem(fullKey);
-    const merge = key === "week" || key === "meal-calendar";
+    const merge = key === "reviews" || key === "week" || key === "meal-calendar";
     const after = JSON.stringify(merge ? {...JSON.parse(before), ...value} : value);
     return {fullKey,before,after};
   }).filter(({before,after}) => before !== after);
@@ -82,7 +90,7 @@ export function mountKitchenData({read, recipes, storedMeal, icon, copyText, onR
         <button type="button" class="button light" data-copy-all-notes${count ? "" : " disabled"}>${icon("copy",16)} Copy all notes</button>
         <textarea class="transfer-text" rows="5" aria-label="All recipe notes" data-copy-notes-text readonly hidden></textarea><p role="status" data-bulk-copy-status></p>
       </section>
-      <section class="transfer-section"><h3>Backup and restore</h3><p>Save your notes, favorites, tried recipes, calendar edits, ingredient list, grocery checks, and settings in a file you can restore in another browser.</p>
+      <section class="transfer-section"><h3>Backup and restore</h3><p>Save your notes, ratings, cooking progress, prep tasks, favorites, tried recipes, calendar edits, dated ingredients, grocery checks, and settings in a file you can restore in another browser.</p>
         <button class="button light" type="button" data-download-backup>Download backup</button>
         <label class="backup-file">Choose a Mise backup <input type="file" accept=".json,application/json" data-backup-file></label>
         <p role="status" data-backup-status></p><button class="button dark" type="button" data-restore-backup hidden>Restore backup</button>
