@@ -42,7 +42,7 @@ export const recommended: PassportEntry[] = [
   { type: "Food", name: "Better Buzz Coffee", city: "San Diego", category: "Coffee shop", website: "https://betterbuzzcoffee.com/" },
   { type: "Food", name: "Bird Rock Coffee Roasters", location: "Bird Rock · La Jolla", city: "San Diego", category: "Coffee roaster", address: "5627 La Jolla Blvd, La Jolla, CA 92037", website: "https://www.birdrockcoffee.com/" },
   { type: "Food", name: "Bi-Rite Creamery", city: "San Francisco", category: "Ice cream", website: "https://biritemarket.com/creamery/" },
-  { type: "Food", name: "Breadbelly (Dogpatch)", city: "San Francisco", location: "Dogpatch · San Francisco", category: "Bakery and café", order: "Persimmon twice-baked croissant", menu: "https://www.breadbellysf.com/menu", website: "https://www.breadbellysf.com/" },
+  { type: "Food", name: "Breadbelly (Dogpatch)", city: "San Francisco", location: "Dogpatch · San Francisco", category: "Bakery and café", order: "Pear hazelnut Danish and persimmon twice-baked croissant", menu: "https://www.breadbellysf.com/menu", website: "https://www.breadbellysf.com/" },
   { type: "Food", name: "Blue Sky Cafe", city: "Belmont", category: "Hong Kong-style Cantonese", address: "1625 El Camino Real #9, Belmont, CA 94002" },
   { type: "Food", name: "Bobboi Natural Gelato", location: "La Jolla", city: "San Diego", category: "Gelato", address: "8008 Girard Ave, La Jolla, CA 92037", website: "https://www.bobboi.com/" },
   { type: "Food", name: "Brodard Restaurant", location: "Fountain Valley · Orange County", city: "Fountain Valley", category: "Vietnamese", address: "16105 Brookhurst St, Fountain Valley, CA 92708", website: "https://www.brodardrestaurant.net/" },
