@@ -12,6 +12,7 @@ const roots = {
   maangchi:"https://www.maangchi.com/recipe/",
   dooby:"https://doobydobap.com/recipe/",
   lau:"https://www.madewithlau.com/recipes/",
+  joc:"https://www.justonecookbook.com/",
   w2:"https://www.youtube.com/watch?v=",
   ding:"https://www.youtube.com/watch?v="
 };
@@ -57,6 +58,7 @@ for (const {id,name,sources} of recipeIndex) {
     [url,title,image].forEach(safeText);
     if (alias) safeText(alias);
     if (s.note) safeText(s.note);
+    if (s.shopping) safeText(s.shopping);
     if (s.reference) assert.equal(s.reference,"https://www.aveceric.com/all-recipes/anthony-bourdains-seafood-stew");
     ingredients?.forEach(safeText);
     if (minutes!==undefined) assert.ok(Number.isFinite(minutes) && minutes>0);
@@ -114,7 +116,16 @@ assert.equal(lion.sources[0].url,"https://thewoksoflife.com/lions-head-meatballs
 for (const term of ["lion's head meatball","lion head meatballs","獅子頭","狮子头","shizitou","water chestnuts"]) {
   assert.equal(search(term,"woks","Pork")[0]?.id,lion.id,term);
 }
-assert.deepEqual(search("mapo tofu").slice(0,2).map(r=>r.id),["sichuan-mapo-tofu","w2-shiitake-mapo-tofu"]);
+assert.deepEqual(search("mapo tofu").slice(0,3).map(r=>r.id),["sichuan-mapo-tofu","joc-mapo-tofu","w2-shiitake-mapo-tofu"]);
+assert.ok(counts.joc>=1026);
+const custard=recipes.get("joc-chawanmushi");
+assert.equal(search("茶碗蒸し","joc")[0],custard);
+assert.equal(search("chawanmushi","joc","Eggs & breakfast")[0],custard);
+assert.equal(search("tableware","joc").length,22);
+assert.equal(search("oyakodon","joc")[0]?.id,"woks-oyakodon");
+assert.equal(custard.servings,4);
+assert.equal(custard.items.length,11);
+assert.deepEqual(recipes.get("joc-shoyu-ramen").sources.map(s=>s.url),[roots.joc+"shoyu-ramen/",roots.joc+"shoyu-ramen-jp/"]);
 for (const [q,site] of [["Evan Yu","w2"],["W2Kitchen","w2"],["李家鼎","ding"],["鼎爺","ding"]]) {
   const ids=rows=>new Set(rows.map(r=>r.id));
   assert.deepEqual(ids(search(q)),ids(search("",site)),q);

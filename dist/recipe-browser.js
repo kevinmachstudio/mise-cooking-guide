@@ -17,6 +17,11 @@ export function recipeBrowser(collections,icon) {
     <div class="pills catalog-sources" role="group" aria-label="Filter by source">
       ${sources.map(([id,name])=>'<button type="button" data-publisher="'+id+'">'+name+'</button>').join("")}
     </div>
+    <p class="reference" data-joc hidden>
+      Try <a href="#recipe/joc-chawanmushi">chawanmushi</a> from the
+      <a href="https://www.justonecookbook.com/the-ultimate-guide-to-japanese-tableware/" target="_blank" rel="noopener noreferrer">tableware guide ↗</a>
+      or browse <a href="#restaurants?source=joc&amp;q=tableware">all 22 Mise picks</a>.
+    </p>
     <div class="catalog-status"><span id="library-count" role="status"></span><button class="text-link" id="library-clear" hidden>Clear filters</button></div>
     <div class="library-grid restaurant-grid catalog-results" id="library-results"></div>
     <button class="button light" type="button" id="library-more">Show more recipes</button>
@@ -46,6 +51,7 @@ export function mountRecipeBrowser(root,recipes,cards,updateRoute) {
   }
   function filter(writeURL = true) {
     for (const b of filters) b.setAttribute("aria-pressed", String(b.dataset.publisher===source));
+    root.querySelector("[data-joc]").hidden = source !== "joc";
     const nextParams = new URLSearchParams();
     if (source) nextParams.set("source",source);
     if (input.value.trim()) nextParams.set("q",input.value.trim());

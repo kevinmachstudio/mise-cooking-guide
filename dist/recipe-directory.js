@@ -6,7 +6,7 @@ import { normalizeText } from "./ingredient-match.js";
 
 export const publishers = {
   woks:"The Woks of Life", dooby:"Doobydobap", lau:"Made With Lau", maangchi:"Maangchi",
-  w2:"W2 Kitchen", ding:"Chef Lee · 鼎爺"
+  w2:"W2 Kitchen", ding:"Chef Lee · 鼎爺", joc:"Just One Cookbook"
 };
 const creatorTerms = {
   w2:"W2Kitchen Evan Yu W2 Kitchn",

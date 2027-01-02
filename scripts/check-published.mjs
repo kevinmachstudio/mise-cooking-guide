@@ -69,10 +69,28 @@ assert.deepEqual(groceries("dooby-gochujang-pasta-with-prawns",1).find(t=>t.name
 assert.deepEqual(groceries("lau-chicken-congee",2).find(t=>t.name==="Chicken").units,[["oz",6]]);
 assert.deepEqual(groceries("maangchi-kimchi-jjigae",2).find(t=>t.name==="Kimchi").units,[["lb",1]]);
 assert.equal(index.get("maangchi-bibimbap").items.length,20);
+const custard=groceries("joc-chawanmushi",2);
+assert.deepEqual(custard.find(t=>t.name==="Eggs").units,[["",1.5]]);
+assert.deepEqual(custard.find(t=>t.name==="Dashi").units,[["mL",187.5]]);
+// A single plan must not buy all the alternative batch sizes on the source page.
+assert.equal(index.get("joc-instant-pot-rice").groups.length,1);
+assert.equal(index.get("joc-how-to-make-sushi-rice").groups.length,2);
+const sushiRice=groceries("joc-how-to-make-sushi-rice",2);
+assert.deepEqual(sushiRice.find(t=>t.name==="Sugar").units,[["tsp",3]]);
+assert.deepEqual(sushiRice.find(t=>t.name==="Uncooked Japanese short-grain white rice").units,[["tsp",36]]);
+assert.ok(!sushiRice.some(t=>/water/i.test(t.name)));
 const batch = imported.find(r=>r.batchOnly);
 assert.deepEqual(groceries(batch.id,1),groceries(batch.id,2));
 const fixture='<div class="recipe-card-ingredients"><h2>Ingredients</h2><ul><li>1 cup rice</li><li>2 eggs</li></ul></div><div class="recipe-card-directions"><ol><li>Cook rice.</li><li>Cook and add eggs.</li></ol></div>';
 assert.equal(readCard(fixture,"maangchi").ingredients[0][1].length,2);
+const japanese=readCard(`<div class="wprm-recipe"><span class="wprm-recipe-servings">4</span>
+  <span class="wprm-recipe-servings-unit">servings</span>
+  <ul class="wprm-recipe-ingredients wprm-recipe-ingredient-group"><li class="wprm-recipe-ingredient">3 eggs</li></ul>
+  <div class="wprm-recipe-instruction-group"><div class="wprm-recipe-instruction-text">Beat eggs.</div></div>
+  </div>`,"joc");
+assert.equal(japanese.yield,"4 servings");
+assert.deepEqual(japanese.ingredients[0][1],["3 eggs"]);
+assert.deepEqual(japanese.method[0][1],["Beat eggs."]);
 const req=id=>new Request("https://example.org/?id="+id,{headers:{"X-Mise-Reader":"1"}});
 assert.equal((await reader(req("https://example.com/"))).status,404);
 assert.equal((await reader(req("maangchi-bibimbap&version=85"))).status,404);

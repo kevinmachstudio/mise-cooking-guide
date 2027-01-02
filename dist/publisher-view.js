@@ -25,7 +25,9 @@ async function localMethod(r) {
 // also be read on demand and saved locally, keyed to the same edition.
 async function fetchEdition(r) {
   const source = r.sources[0];
-  if (isCreatorVideo(source) || source.site==="maangchi" || r.id==="woks-pupu-platter" || r.id==="woks-duo-jiao-chinese-salted-pickled-chilies") return;
+  // Keep adapted directions in sync with the selected batch or filling.
+  if (isCreatorVideo(source) || source.site==="maangchi" || source.shopping || source.tags?.includes("Japanese tableware") ||
+      r.id==="woks-pupu-platter" || r.id==="woks-duo-jiao-chinese-salted-pickled-chilies") return;
   const key = new URL("saved-cards/"+r.id,document.baseURI).href;
   const cache = await globalThis.caches?.open("mise-personal-cards-v1").catch(()=>null);
   const stored = await cache?.match(key).catch(()=>null);
@@ -56,6 +58,8 @@ export function saveDirections(r) {
 }
 
 export function groceryBasis(r) {
+  const choice = r.sources[0].shopping;
+  if (choice) return "Groceries use "+choice+(r.batchOnly ? ", one batch per cooking slot." : ", scaled to your planned servings.");
   if (r.id==="dooby-7-korean-egg-dishes") return "This collection adds the ingredients for all seven preparations.";
   if (r.batchOnly) return "Groceries include one batch per cooking slot" + (r.yieldText ? " ("+r.yieldText+")" : "") + ".";
   if (/\d\s*(to|or|[–-])\s*\d/i.test(r.yieldText)) return "Groceries use "+r.servings+" servings per batch, the lower end of the range.";
